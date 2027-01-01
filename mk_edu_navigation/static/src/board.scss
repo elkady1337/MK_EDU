@@ -1,0 +1,57 @@
+.mk_nav_board {
+    background: #f3f7fa;
+    padding: clamp(12px, 3vw, 40px);
+    color: #173c50;
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 20px;
+        background: linear-gradient(110deg, #006d68, #15364d);
+        color: white;
+        div { flex: 1 1 320px; }
+        h2 { color: white; }
+        p { margin: 0; }
+        select { width: 100%; max-width: 290px; }
+        select.form-select, button.btn-light {
+            background-color: #fff;
+            border: 1px solid #d5e7ee;
+            color: #173c50;
+            border-radius: 8px;
+            padding-block: 9px;
+        }
+        button.btn-light:hover { background-color: #d7eee9; }
+        select:focus-visible, button:focus-visible { outline: 3px solid #ffdc72; }
+    }
+    .mk_grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(345px, 1fr));
+    }
+    @media (max-width: 575px) {
+        .mk_grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    section, .mk_metric {
+        background: white;
+        padding: 20px;
+        border: 1px solid #dce5eb;
+        border-radius: 16px;
+    }
+    .mk_stages { display: flex; gap: 5px; flex-wrap: wrap; }
+    .mk_stages button {
+        border: none;
+        background: #e8f4f4;
+        color: #14515c;
+        border-radius: 8px;
+        padding: 10px 6px;
+        flex: 1;
+    }
+    b { color: #006f68; }
+    .mk_stages b { display: block; font-size: 1.4rem; }
+    .mk_metric { display: flex; align-items: center; justify-content: space-between; font-size: 1.25rem; }
+    .mk_metric b { font-size: 2rem; }
+    .mk_stages button:hover, .mk_metric:hover { background: #d7eee9; }
+}

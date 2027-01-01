@@ -1,0 +1,92 @@
+<templates xml:space="preserve">
+    <t t-name="mk_edu_navigation.Board">
+        <main class="o_action mk_nav_board overflow-auto" dir="rtl">
+            <header t-if="this.library">
+                <div><h2>متابعة المكتبة</h2><p>اضغط على العدد لفتح النسخ أو الإعارات المرتبطة به.</p></div>
+                <button class="btn btn-secondary" t-on-click="() => this.load(false)">تحديث</button>
+            </header>
+            <header t-else="">
+                <div>
+                    <h2 t-out="this.intake ? 'سجل القبول والشواغر' : 'مؤشرات الفترة'"/>
+                    <p t-if="this.intake">اختر مرحلة لمتابعة الطلبات أو افتح الشعبة لمراجعة المقاعد.</p>
+                    <p t-elif="this.state.data.start">
+                        من <bdi t-out="this.state.data.start"/> إلى <bdi t-out="this.state.data.end"/>
+                    </p>
+                    <p t-else="">جميع التواريخ بما فيها المواعيد القادمة</p>
+                </div>
+                <select t-if="this.intake" aria-label="العام الدراسي" class="form-select"
+                        t-on-change="(ev) => this.load(ev.target.value)">
+                    <option t-foreach="this.state.data.years" t-as="year" t-key="year.id" t-att-value="year.id"
+                            t-att-selected="year.id === this.state.filter" t-out="year.name"/>
+                </select>
+                <select t-else="" aria-label="الفترة" class="form-select" t-on-change="(ev) => this.load(ev.target.value)">
+                    <option value="today">اليوم</option>
+                    <option value="week">آخر سبعة أيام</option>
+                    <option value="month" selected="selected">من بداية الشهر</option>
+                    <option value="year">من بداية السنة الميلادية</option>
+                    <option value="quarter">من بداية الربع</option>
+                    <option value="last_month">الشهر الماضي</option>
+                    <option value="last_quarter">الربع الماضي</option>
+                    <option value="last_year">السنة الماضية</option>
+                    <option value="all">جميع التواريخ</option>
+                </select>
+                <button class="btn btn-light" t-on-click="() => this.load(this.state.filter)">تحديث</button>
+            </header>
+            <div t-if="this.library" class="mk_grid">
+                <section t-foreach="this.state.data.cards" t-as="card" t-key="card.name" class="bg-white p-3 rounded border">
+                    <h3 t-out="card.name"/>
+                    <button t-foreach="card.counts" t-as="row" t-key="row.name" class="btn btn-light d-flex justify-content-between w-100 my-1"
+                            t-on-click="() => this.openMetric(row)">
+                        <span t-out="row.name"/><strong t-out="row.count"/>
+                    </button>
+                    <button class="btn btn-primary mt-2" t-on-click="() => this.addBook(card.media)">نسخة جديدة</button>
+                </section>
+            </div>
+            <t t-elif="this.intake">
+                <p t-if="!this.state.data.cards.length">لا توجد شعب لهذا العام.</p>
+                <div class="mk_grid">
+                    <section t-foreach="this.state.data.cards" t-as="card" t-key="card.id">
+                        <small t-out="card.campus || 'المدرسة'"/>
+                        <h3 t-out="card.name"/>
+                        <p>المتاح <b t-out="card.remaining"/> من <t t-out="card.capacity"/> مقعدًا</p>
+                        <p><span class="badge text-bg-success" t-if="card.published">مفعّل على الموقع</span>
+                            <span class="badge text-bg-secondary" t-else="">داخلي</span>
+                            <span t-if="card.template"> · <t t-out="card.template"/></span>
+                        </p>
+                        <p t-if="card.start || card.end"><bdi t-out="card.start || 'بداية مفتوحة'"/> — <bdi t-out="card.end || 'نهاية مفتوحة'"/></p>
+                        <p class="text-warning" t-if="card.needed">ينقص الشعبة <t t-out="card.needed"/> للوصول للحد الأدنى</p>
+                        <div class="mk_stages">
+                            <button t-foreach="card.stages" t-as="stage" t-key="stage.key"
+                                    t-on-click="() => this.openStage(card.id, stage.key)">
+                                <b t-out="stage.count"/><span t-out="stage.label"/>
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-primary" t-on-click="() => this.openStage(card.id, 'entries')">
+                                كل الطلبات · <t t-out="card.total"/>
+                            </button>
+                            <button class="btn btn-link" t-on-click="() => this.actions.doAction({
+                                type: 'ir.actions.act_window', res_model: 'mk.edu.section',
+                                res_id: card.id, views: [[false, 'form']] })">فتح الشعبة</button>
+                        </div>
+                    </section>
+                </div>
+            </t>
+            <div class="mk_grid" t-else="">
+                <section t-foreach="this.state.data.calculated" t-as="kpi" t-key="kpi.id">
+                    <div class="mk_metric p-0 border-0">
+                        <span t-out="kpi.name"/><b t-out="kpi.result"/>
+                    </div>
+                    <div class="mk_stages mt-3">
+                        <button t-on-click="() => this.openMetric(kpi.first)"><b t-out="kpi.first.count"/><t t-out="kpi.first.name"/></button>
+                        <button t-on-click="() => this.openMetric(kpi.second)"><b t-out="kpi.second.count"/><t t-out="kpi.second.name"/></button>
+                    </div>
+                </section>
+                <button class="mk_metric" t-foreach="this.state.data.metrics" t-as="row" t-key="row.name"
+                        t-on-click="() => this.openMetric(row)">
+                    <span t-out="row.name"/><b t-out="row.count"/>
+                </button>
+            </div>
+        </main>
+    </t>
+</templates>

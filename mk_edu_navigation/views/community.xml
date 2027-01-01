@@ -1,0 +1,167 @@
+<odoo>
+    <record id="online_admission" model="ir.ui.view">
+        <field name="name">mk.edu.section.online</field>
+        <field name="model">mk.edu.section</field>
+        <field name="inherit_id" ref="options_section"/>
+        <field name="arch" type="xml">
+            <field name="intake_terms" position="after">
+                <field name="intake_label"/>
+                <field name="intake_stage"/>
+                <field name="intake_message"/>
+                <field name="intake_public"/>
+            </field>
+        </field>
+    </record>
+    <record id="online_request" model="ir.ui.view">
+        <field name="name">mk.edu.admission.online</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="inherit_id" ref="options_admission"/>
+        <field name="arch" type="xml">
+            <field name="intake_terms" position="after">
+                <field name="inquiry_id"/>
+                <field name="inquiry_phone" invisible="not inquiry_id"/>
+            </field>
+        </field>
+    </record>
+    <record id="online_lead" model="ir.ui.view">
+        <field name="name">mk.edu.inquiry.online</field>
+        <field name="model">mk.edu.inquiry</field>
+        <field name="inherit_id" ref="mk_edu_school.inquiry_list"/>
+        <field name="arch" type="xml">
+            <field name="stage" position="after">
+                <field name="intake_id"/>
+                <button name="action_start_admission" type="object" string="فتح طلب التحاق" invisible="handled"/>
+            </field>
+        </field>
+    </record>
+    <template id="open_intakes" inherit_id="mk_edu_school.school_site">
+        <xpath expr="//form[@action='/school/inquiry#apply']" position="after">
+            <section class="box" t-if="windows and message != 'ok'">
+                <h2>دورات التقديم المتاحة</h2>
+                <details t-foreach="windows" t-as="w">
+                    <summary t-out="w['label']"/>
+                    <p t-out="w['info'] or ''"/>
+                    <p t-if="w['end']">ينتهي التقديم في <bdi t-out="w['end']"/></p>
+                    <form action="/school/window" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="intake" t-att-value="w['id']"/>
+                        <input type="text" name="fax" hidden="hidden" tabindex="-1" autocomplete="off"/>
+                        <label>اسم ولي الأمر<input name="contact" required="required" maxlength="80"/></label>
+                        <label>رقم التواصل<input type="tel" name="phone" required="required"/></label>
+                        <p t-if="w['intro']" t-out="w['intro']"/>
+                        <label t-foreach="w['questions']" t-as="q">
+                            <t t-out="q['label']"/>
+                            <select t-if="q['kind'] == 'select'" t-att-name="q['key']" t-att-required="q['mandatory']">
+                                <option value="">اختر</option>
+                                <option t-foreach="q['choices']" t-as="choice" t-out="choice" t-att-value="choice"/>
+                            </select>
+                            <input t-else="" t-att-type="q['kind']" t-att-name="q['key']" t-att-required="q.get('mandatory', True)" maxlength="160"/>
+                        </label>
+                        <button class="btn" t-out="w['submit'] or 'تسجيل اهتمام بهذه الدورة'"/>
+                    </form>
+                </details>
+            </section>
+        </xpath>
+    </template>
+    <record id="alumni_list" model="ir.ui.view">
+        <field name="name">mk.edu.alumni.list</field>
+        <field name="model">mk.edu.alumni</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="year_id"/><field name="fee"/></list>
+        </field>
+    </record>
+    <record id="alumni_form" model="ir.ui.view">
+        <field name="name">mk.edu.alumni.form</field>
+        <field name="model">mk.edu.alumni</field>
+        <field name="arch" type="xml">
+            <form class="mk_school">
+                <header>
+                    <button name="action_collect" type="object" string="إضافة خريجي العام" invisible="not id"/>
+                    <button name="action_invoice" type="object" string="إصدار مسودات المشاركة" class="btn-primary"
+                            groups="account.group_account_invoice" invisible="not id or not fee"
+                            confirm="إصدار مسودة فاتورة لكل مشارك لم تصدر له فاتورة من هذه الدفعة؟"/>
+                </header>
+                <sheet>
+                    <div class="mk_title"><h2>دفعة الخريجين</h2></div>
+                    <group>
+                        <field name="name"/><field name="year_id" readonly="id"/>
+                        <field name="event_ids" widget="many2many_tags"/><field name="discussion"/><field name="require_payment" invisible="not discussion"/>
+                        <field name="currency_id" invisible="1"/><field name="fee"/>
+                    </group>
+                    <notebook>
+                        <page string="المشاركون والشهادات">
+                            <field name="graduate_ids" domain="[('certificate','!=',False),('year_id','=',year_id)]">
+                                <list create="0"><field name="student_id"/><field name="section_id"/><field name="certificate"/></list>
+                            </field>
+                        </page>
+                        <page string="مراجعة المشاركات">
+                            <field name="post_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="create_date"/>
+                                    <field name="enrollment_id" readonly="1"/>
+                                    <field name="body" readonly="1"/>
+                                    <field name="reply"/>
+                                    <field name="published"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الفواتير" groups="account.group_account_invoice">
+                            <field name="invoice_ids" readonly="1">
+                                <list><field name="name"/><field name="partner_id"/><field name="state"/><field name="amount_total"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="alumni_action" model="ir.actions.act_window">
+        <field name="name">دفعات الخريجين</field>
+        <field name="res_model">mk.edu.alumni</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="alumni_menu" parent="mk_edu.school_menu" action="alumni_action" sequence="26" groups="mk_edu.group_manager"/>
+    <record id="preferences_list" model="ir.ui.view">
+        <field name="name">mk.edu.metric.preference.list</field>
+        <field name="model">mk.edu.metric.preference</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence,id">
+                <field name="sequence" widget="handle"/>
+                <field name="metric"/>
+                <field name="visible" widget="boolean_toggle"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="preferences_action" model="ir.actions.act_window">
+        <field name="name">ترتيب مؤشرات حسابي</field>
+        <field name="res_model">mk.edu.metric.preference</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p>أضف مؤشراتك المفضلة واسحب الصفوف لترتيبها. عطّل العرض لإخفاء مؤشر. تعود المؤشرات إلى ترتيبها الافتراضي عند حذف اختياراتك.</p>
+        </field>
+    </record>
+    <menuitem id="preferences_menu" parent="mk_edu.school_menu" action="preferences_action" sequence="27" groups="mk_edu.group_teacher"/>
+    <template id="graduate_board" inherit_id="mk_edu_school.school_portal">
+        <xpath expr="//section[@id='notices']" position="before">
+            <section id="graduates" class="box" t-if="c.get('boards')">
+                <h2>مناقشات الخريجين</h2>
+                <article t-foreach="c['boards']" t-as="board">
+                    <h3 t-out="board['name']"/>
+                    <p>تظهر المشاركة لأعضاء الدفعة دون اسمك بعد مراجعة المدرسة. لا تكتب معلومات شخصية.</p>
+                    <form t-att-action="'/my/student/alumni/%s/%s' % (c['id'], board['id'])" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <textarea name="body" maxlength="1200" required="required" placeholder="اكتب مشاركتك"/>
+                        <button class="btn">إرسال للمراجعة</button>
+                    </form>
+                    <div t-foreach="board['posts']" t-as="post">
+                        <p t-out="post[0]"/>
+                        <small t-if="not post[1]">بانتظار مراجعة المدرسة</small>
+                        <p t-if="post[2]">رد المدرسة · <t t-out="post[2]"/></p>
+                    </div>
+                </article>
+            </section>
+        </xpath>
+    </template>
+</odoo>

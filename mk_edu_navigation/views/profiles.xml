@@ -1,0 +1,286 @@
+<odoo>
+  <record id="teacher_list" model="ir.ui.view">
+    <field name="name">mk.edu.teacher.list</field>
+    <field name="model">mk.edu.teacher</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="user_id"/>
+        <field name="department"/>
+      </list>
+    </field>
+  </record>
+  <record id="teacher_form" model="ir.ui.view">
+    <field name="name">mk.edu.teacher.form</field>
+    <field name="model">mk.edu.teacher</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <sheet>
+          <div class="mk_title">
+            <h2>ملفات المدرسين</h2>
+          </div>
+          <group>
+            <field name="user_id"/>
+            <field name="department"/>
+            <field name="bio"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+          <notebook>
+            <page string="المواد والساعات">
+              <field name="subjects">
+                <list editable="bottom">
+                  <field name="name"/>
+                  <field name="code"/><field name="category"/><field name="department"/><field name="credits"/><field name="hours"/>
+                  <field name="product_id" groups="mk_edu.group_manager"/>
+                  <field name="currency_id" column_invisible="True"/>
+                  <field name="amount" groups="mk_edu.group_manager"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="teacher_action" model="ir.actions.act_window">
+    <field name="name">ملفات المدرسين</field>
+    <field name="res_model">mk.edu.teacher</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="teacher_menu" parent="mk_edu.school_menu" action="teacher_action" sequence="23"/>
+  <record id="subject_cost_list" model="ir.ui.view">
+    <field name="name">mk.edu.subject.cost.list</field>
+    <field name="model">mk.edu.subject.cost</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="teacher_id"/>
+        <field name="name"/>
+        <field name="code"/><field name="category"/><field name="department"/><field name="credits"/><field name="hours"/>
+        <field name="product_id" groups="mk_edu.group_manager"/>
+        <field name="currency_id" column_invisible="True"/>
+        <field name="amount" groups="mk_edu.group_manager"/>
+      </list>
+    </field>
+  </record>
+  <record id="subject_cost_form" model="ir.ui.view">
+    <field name="name">mk.edu.subject.cost.form</field>
+    <field name="model">mk.edu.subject.cost</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <sheet>
+          <div class="mk_title">
+            <h2>مواد المدرسين</h2>
+          </div>
+          <group>
+            <field name="teacher_id"/>
+            <field name="name"/>
+            <field name="code"/><field name="category"/><field name="department"/><field name="credits"/><field name="hours"/>
+            <field name="product_id" groups="mk_edu.group_manager"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="amount" groups="mk_edu.group_manager"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="subject_cost_action" model="ir.actions.act_window">
+    <field name="name">مواد المدرسين</field>
+    <field name="res_model">mk.edu.subject.cost</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="subject_cost_menu" parent="mk_edu_school.academic" action="subject_cost_action" sequence="23"/>
+  <record id="skill_list" model="ir.ui.view">
+    <field name="name">mk.edu.skill.list</field>
+    <field name="model">mk.edu.skill</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="student_id"/>
+        <field name="name"/>
+        <field name="category"/>
+        <field name="source"/><field name="level"/><field name="progress" widget="progressbar"/>
+      </list>
+    </field>
+  </record>
+  <record id="skill_form" model="ir.ui.view">
+    <field name="name">mk.edu.skill.form</field>
+    <field name="model">mk.edu.skill</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <sheet>
+          <div class="mk_title">
+            <h2>مهارات الطلاب</h2>
+          </div>
+          <group>
+            <field name="student_id"/>
+            <field name="name"/>
+            <field name="category"/>
+            <field name="source"/><field name="level"/><field name="progress" widget="progressbar"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="skill_action" model="ir.actions.act_window">
+    <field name="name">مهارات الطلاب</field>
+    <field name="res_model">mk.edu.skill</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="skill_menu" parent="mk_edu_school.family" action="skill_action" sequence="23"/>
+  <record id="project_report_list" model="ir.ui.view">
+    <field name="name">mk.edu.project.report.list</field>
+    <field name="model">mk.edu.project.report</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="project_id"/>
+        <field name="kind"/>
+        <field name="name"/>
+        <field name="deadline"/>
+        <field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="project_report_form" model="ir.ui.view">
+    <field name="name">mk.edu.project.report.form</field>
+    <field name="model">mk.edu.project.report</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <header>
+          <button name="action_accept" string="اعتماد" type="object" class="btn-primary" invisible="not id or state != 'draft'"/>
+          <button name="action_reject" string="رفض" type="object" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="mk_title">
+            <h2>متابعة مشروعات التخرج</h2>
+          </div>
+          <group>
+            <field name="project_id" readonly="state != 'draft'"/>
+            <field name="kind" readonly="state != 'draft'"/>
+            <field name="name" readonly="state != 'draft'"/>
+            <field name="note" readonly="state != 'draft'"/>
+            <field name="deadline" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="project_report_action" model="ir.actions.act_window">
+    <field name="name">متابعة مشروعات التخرج</field>
+    <field name="res_model">mk.edu.project.report</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="project_report_menu" parent="mk_edu_school.academic" action="project_report_action" sequence="23"/>
+  <record id="placement_application_list" model="ir.ui.view">
+    <field name="name">mk.edu.placement.application.list</field>
+    <field name="model">mk.edu.placement.application</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="placement_id"/>
+        <field name="student_id"/>
+        <field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="placement_application_form" model="ir.ui.view">
+    <field name="name">mk.edu.placement.application.form</field>
+    <field name="model">mk.edu.placement.application</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <header>
+          <button name="action_accept" string="اعتماد" type="object" class="btn-primary" invisible="not id or state != 'draft'"/>
+          <button name="action_reject" string="رفض" type="object" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="mk_title">
+            <h2>طلبات التدريب</h2>
+          </div>
+          <group>
+            <field name="placement_id" readonly="state != 'draft'"/>
+            <field name="student_id" readonly="state != 'draft'"/>
+            <field name="note" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="placement_application_action" model="ir.actions.act_window">
+    <field name="name">طلبات التدريب</field>
+    <field name="res_model">mk.edu.placement.application</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="placement_application_menu" parent="mk_edu_school.academic" action="placement_application_action" sequence="23"/>
+  <record id="agreement_list" model="ir.ui.view">
+    <field name="name">mk.edu.agreement.list</field>
+    <field name="model">mk.edu.agreement</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="enrollment_id"/>
+        <field name="vehicle_id"/>
+        <field name="name"/>
+        <field name="start"/>
+        <field name="end"/>
+        <field name="currency_id" column_invisible="True"/>
+        <field name="amount"/>
+        <field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="agreement_form" model="ir.ui.view">
+    <field name="name">mk.edu.agreement.form</field>
+    <field name="model">mk.edu.agreement</field>
+    <field name="arch" type="xml">
+      <form class="mk_school">
+        <header>
+          <button name="action_accept" string="اعتماد" type="object" class="btn-primary" invisible="not id or state != 'draft'"/>
+          <button name="action_reject" string="رفض" type="object" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="mk_title">
+            <h2>اشتراكات النقل</h2>
+          </div>
+          <group>
+            <field name="enrollment_id" readonly="state != 'draft'"/>
+            <field name="vehicle_id" readonly="state != 'draft'"/>
+            <field name="name" readonly="state != 'draft'"/>
+            <field name="start" readonly="state != 'draft'"/>
+            <field name="end" readonly="state != 'draft'"/>
+            <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+            <field name="amount" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="agreement_action" model="ir.actions.act_window">
+    <field name="name">اشتراكات النقل</field>
+    <field name="res_model">mk.edu.agreement</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="agreement_menu" parent="mk_edu_school.transport" action="agreement_action" sequence="23"/>
+  <record id="guardians_action" model="ir.actions.act_window">
+    <field name="name">ملفات أولياء الأمور</field>
+    <field name="res_model">mk.edu.delegation</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('role','=','guardian')]</field>
+    <field name="context">{'default_role':'guardian'}</field>
+  </record>
+  <menuitem id="guardians_menu" parent="mk_edu.school_menu" action="guardians_action" sequence="24"/>
+  <record id="admissions_open" model="ir.actions.client">
+    <field name="name">سجل القبول والشواغر</field>
+    <field name="tag">mk_edu_navigation.admissions</field>
+    <field name="path">school-intake</field>
+  </record>
+  <record id="analysis_open" model="ir.actions.client">
+    <field name="name">مؤشرات الفترة</field>
+    <field name="tag">mk_edu_navigation.analysis</field>
+    <field name="path">school-metrics</field>
+  </record>
+  <menuitem id="admissions_menu" parent="mk_edu.school_menu" action="admissions_open" groups="mk_edu.group_manager" sequence="9"/>
+  <menuitem id="analysis_menu" parent="mk_edu.school_menu" action="analysis_open" groups="mk_edu.group_teacher" sequence="25"/>
+</odoo>

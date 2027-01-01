@@ -1,0 +1,215 @@
+<odoo>
+    <record id="review_list" model="ir.ui.view">
+        <field name="name">mk.edu.review.list</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="grade_id"/>
+                <field name="subject"/>
+                <field name="assessment"/>
+                <field name="kind"/>
+                <field name="original"/>
+                <field name="new_score"/>
+                <field name="maximum"/>
+                <field name="decided_by"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="review_form" model="ir.ui.view">
+        <field name="name">mk.edu.review.form</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_accept" type="object" string="اعتماد الدرجة المقترحة" class="btn-primary"
+                            invisible="state != 'draft'" confirm="سيتم تحديث الدرجة المنشورة للأسرة. متابعة؟"/>
+                    <button name="action_reject" type="object" string="رفض الطلب" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="grade_id" readonly="id" options="{'no_create':True}"/>
+                            <field name="kind" readonly="id"/>
+                            <field name="subject"/>
+                            <field name="assessment"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group>
+                            <field name="original"/>
+                            <field name="maximum"/>
+                            <field name="new_score" readonly="state != 'draft'"/>
+                            <field name="decided_by"/>
+                            <field name="decided_on"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" readonly="id"/>
+                        <field name="response" readonly="state != 'draft'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="review_action" model="ir.actions.act_window">
+        <field name="name">التظلمات والدور الثاني</field>
+        <field name="res_model">mk.edu.review</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="review_menu" parent="academic" action="review_action" sequence="40"/>
+    <record id="grade_form_final" model="ir.ui.view">
+        <field name="name">mk.edu.grade.form.final</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="inherit_id" ref="mk_edu.grade_view_form"/>
+        <field name="arch" type="xml">
+            <field name="score" position="after">
+                <field name="final_score"/>
+            </field>
+        </field>
+    </record>
+    <record id="grade_list_final" model="ir.ui.view">
+        <field name="name">mk.edu.grade.list.final</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="inherit_id" ref="mk_edu.grade_view_list"/>
+        <field name="arch" type="xml">
+            <field name="score" position="after">
+                <field name="final_score"/>
+            </field>
+        </field>
+    </record>
+    <record id="service_tabs" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.services</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="inherit_id" ref="mk_edu.enrollment_view_form"/>
+        <field name="arch" type="xml">
+            <field name="seat" position="after">
+                <field name="service_count"/>
+            </field>
+            <xpath expr="//notebook" position="inside">
+                <page name="loan" string="إعارات الكتب" groups="mk_edu.group_manager">
+                    <field name="loan_ids" readonly="1">
+                        <list>
+                            <field name="book_id"/>
+                            <field name="issued"/>
+                            <field name="due"/>
+                            <field name="returned"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="passenger" string="النقل" groups="mk_edu.group_manager">
+                    <field name="passenger_ids" readonly="1">
+                        <list>
+                            <field name="trip_id"/>
+                            <field name="stop"/>
+                            <field name="seat"/>
+                            <field name="collector_id"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="stay" string="السكن" groups="mk_edu.group_manager">
+                    <field name="stay_ids" readonly="1">
+                        <list>
+                            <field name="room_id"/>
+                            <field name="bed"/>
+                            <field name="arrival"/>
+                            <field name="departure"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="meal" string="المقصف" groups="mk_edu.group_manager">
+                    <field name="meal_ids" readonly="1">
+                        <list>
+                            <field name="date"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="student_history_form" model="ir.ui.view">
+        <field name="name">mk.edu.student.history</field>
+        <field name="model">mk.edu.student</field>
+        <field name="inherit_id" ref="mk_edu.student_view_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header>
+                    <button name="action_history" string="كشف مسيرة الطالب" type="object" class="btn-primary"
+                            groups="mk_edu.group_manager" invisible="not id"/>
+                </header>
+            </sheet>
+        </field>
+    </record>
+    <record id="history_action" model="ir.actions.report">
+        <field name="name">كشف مسيرة الطالب</field>
+        <field name="model">mk.edu.student</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mk_edu_school.history</field>
+    </record>
+    <template id="history">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="summary" t-value="doc._history()"/>
+                <div dir="rtl" class="page p-4" style="text-align:right;color:#183346">
+                    <div class="d-flex justify-content-between border-bottom pb-3">
+                        <div>
+                            <h2>كشف مسيرة الطالب</h2>
+                            <h4 t-out="doc.name"/>
+                        </div>
+                        <div>
+                            <bdi dir="ltr" t-out="doc.number"/>
+                            <p t-if="summary['application'].interview">المقابلة · <span t-field="summary['application'].interview"/></p>
+                        </div>
+                    </div>
+                    <p t-if="not summary['records']">لا توجد قيود لهذا الطالب.</p>
+                    <section t-foreach="summary['records']" t-as="e" class="mt-4" style="break-inside:avoid">
+                        <div class="p-3 d-flex justify-content-between" style="background:#edf5f3;color:#14514b">
+                            <strong t-out="e.section_id.display_name"/>
+                            <span t-field="e.state"/>
+                            <strong t-if="e.published">المعدل <bdi dir="ltr"><span t-out="'%.2f' % e.average"/>%</bdi></strong>
+                            <span t-else="">نتيجة غير منشورة</span>
+                        </div>
+                        <p class="mt-2">أيام مسجلة <span t-out="len(e.attendance_ids)"/>
+                            · غياب دون عذر <span t-out="len(e.attendance_ids.filtered_domain([('status','=','absent')]))"/>
+                            · خدمات مفتوحة <span t-field="e.service_count"/>
+                        </p>
+                        <table t-if="e.grade_ids" class="table table-sm">
+                            <t t-set="weights" t-value="e.section_id._weights()"/>
+                            <thead><tr><th>المادة</th><th>التقييم</th><th>الرصد الأول</th><th>المعتمد</th><th>النهاية الكبرى</th>
+                                <th t-if="weights">الوزن</th><th t-if="weights">نقاط المعدل</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="e.grade_ids" t-as="g">
+                                    <td t-out="g.subject"/><td t-out="g.assessment"/><td t-out="g.score"/>
+                                    <td t-out="g.final_score"/><td t-out="g.maximum"/>
+                                    <t t-if="weights">
+                                        <t t-set="weight" t-value="weights.get((g.subject, g.assessment), 0)"/>
+                                        <td><bdi dir="ltr"><span t-out="'%.2f' % weight"/>%</bdi></td>
+                                        <td t-out="'%.2f' % (g.final_score * weight / g.maximum)"/>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>النقل <span t-out="len(e.passenger_ids)"/> · الكتب <span t-out="len(e.loan_ids)"/>
+                            · الإقامة <span t-out="len(e.stay_ids)"/> · الوجبات <span t-out="len(e.meal_ids)"/></p>
+                        <t t-if="summary['finance']">
+                            <t t-set="bill" t-value="e.invoice_id"/>
+                            <p t-if="bill">فاتورة <bdi t-out="bill.name"/> · الإجمالي <span t-field="bill.amount_total"/>
+                                · المتبقي <span t-field="bill.amount_residual"/> · <span t-field="bill.payment_state"/></p>
+                            <p t-elif="e.tuition and e.discount &lt; 100">لم تُصدر الفاتورة بعد.</p>
+                            <p t-else="">لا توجد رسوم دراسية مستحقة.</p>
+                        </t>
+                        <p t-if="e.certificate" style="color:#14514b">شهادة التخرج <bdi dir="ltr" t-out="e.certificate"/>
+                            · <span t-field="e.graduated_on"/></p>
+                    </section>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+project_company,project company,mk.edu.project,,crud,"[('company_id','in',company_ids)]"
+project_manager,project manager,mk.edu.project,mk_edu.group_manager,cru,
+sheet_company,sheet company,mk.edu.sheet,,crud,"[('company_id','in',company_ids)]"
+sheet_manager,sheet manager,mk.edu.sheet,mk_edu.group_manager,cru,
+placement_company,placement company,mk.edu.placement,,crud,"[('company_id','in',company_ids)]"
+placement_manager,placement manager,mk.edu.placement,mk_edu.group_manager,cru,
+document_company,document company,mk.edu.document,,crud,"[('company_id','in',company_ids)]"
+document_manager,document manager,mk.edu.document,mk_edu.group_manager,cru,

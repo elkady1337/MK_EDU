@@ -1,0 +1,31 @@
+<templates xml:space="preserve">
+    <t t-name="mk_edu_ui.Overview">
+        <main class="o_action mk_overview overflow-auto" dir="rtl">
+            <div class="mk_wrap">
+                <header>
+                    <div><small t-out="this.board.company"/><h1>لوحة المدرسة</h1></div>
+                    <i class="oi" data-icon="account_balance" aria-hidden="true"/>
+                    <button class="mk_week_link" t-on-click="() => this.actions.doAction('mk_edu_ui.week')">جدول الأسبوع</button>
+                </header>
+                <div class="mk_focus">
+                    <button t-foreach="this.board.queue" t-as="item" t-key="item.action"
+                            t-on-click="() => this.actions.doAction(item.action, { additionalContext: item.context })">
+                        <span t-out="item.label"/><b t-out="item.count"/>
+                    </button>
+                </div>
+                <section t-foreach="this.board.groups" t-as="group" t-key="group.title">
+                    <h2 t-out="group.title"/>
+                    <div class="mk_tiles">
+                        <button t-foreach="group.cards" t-as="card" t-key="card.key"
+                                t-att-data-menu="card.key" t-on-click="() => this.actions.doAction(card.action)">
+                            <i class="oi" t-att-data-icon="card.icon" aria-hidden="true"/>
+                            <span t-out="card.label"/>
+                            <b t-if="card.count !== null" t-out="card.count"/>
+                            <i t-else="" class="oi" data-icon="chevron_left" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </t>
+</templates>

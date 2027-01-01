@@ -1,0 +1,208 @@
+<odoo>
+    <record id="live_list" model="ir.ui.view">
+        <field name="name">mk.edu.live.list</field><field name="model">mk.edu.live</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-success="not ended">
+                <field name="lesson_id"/><field name="topic"/><field name="host_id"/><field name="started"/><field name="expires"/><field name="ended"/>
+            </list>
+        </field>
+    </record>
+    <record id="live_form" model="ir.ui.view">
+        <field name="name">mk.edu.live.form</field><field name="model">mk.edu.live</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0" class="mk_school">
+                <sheet><group>
+                    <field name="lesson_id"/><field name="topic"/><field name="host_id"/><field name="started"/><field name="expires"/><field name="ended"/>
+                </group>
+                <separator string="فتحوا الغرفة من البوابة"/>
+                <p>فتح الغرفة لا يثبت مدة المشاركة ولا يسجّل حضور الحصة.</p>
+                <field name="joined_ids"><list><field name="seat"/><field name="student_id"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="live_action" model="ir.actions.act_window">
+        <field name="name">الاجتماعات المرئية</field><field name="res_model">mk.edu.live</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="live_menu" parent="mk_edu_school.academic" action="live_action" sequence="15"/>
+    <data noupdate="1">
+        <record id="live_cron" model="ir.cron">
+            <field name="name">المدرسة · إنهاء الاجتماعات المنتهية</field>
+            <field name="model_id" ref="model_mk_edu_live"/>
+            <field name="state">code</field><field name="code">model._expire_rooms()</field>
+            <field name="interval_number">5</field><field name="interval_type">minutes</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+    </data>
+    <record id="lesson_live" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.live</field><field name="model">mk.edu.lesson</field>
+        <field name="inherit_id" ref="links_lesson"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="اللقاء المرئي">
+                    <field name="live_provider" readonly="has_live"/>
+                    <field name="live_subject" readonly="has_live"/>
+                    <field name="meet_url" invisible="live_provider != 'meet'" readonly="has_live" placeholder="https://meet.google.com/abc-defg-hij"/>
+                    <field name="meet_event_id" invisible="live_provider != 'meet' or not meet_event_id"/>
+                    <button name="action_plan_meet" type="object" string="تخطيط أو فتح موعد Google" invisible="not id or live_provider != 'meet' or meet_url or has_live" confirm="يتزامن موضوع اللقاء وتوقيته مع تقويم المدرس المتصل. متابعة؟"/>
+                    <div class="text-muted" invisible="live_provider != 'meet'">أنه المكالمة داخل Google Meet أيضًا. إغلاق الحصة يوقف الدخول عبر البوابة فقط.</div>
+                    <field name="live_start" readonly="has_live" placeholder="فارغ للبدء الفوري"/>
+                    <field name="live_duration" readonly="has_live"/>
+                    <field name="live_notes" readonly="has_live"/>
+                </group>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_live" type="object" string="بدء أو دخول اللقاء" invisible="not id" icon="fa-video-camera"/>
+                <button name="action_end_live" type="object" string="إنهاء اللقاء" invisible="not id or not has_live" confirm="إنهاء اللقاء وإغلاق الغرفة أمام المشاركين؟"/>
+                <field name="has_live" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <template id="teacher_live" inherit_id="teacher_periods">
+        <xpath expr="//section[@id='periods']//article/h3" position="after">
+            <div t-if="target == today" class="line">
+                <p t-if="lesson.live_start">الموعد <span t-field="lesson.live_start"/> · <t t-out="lesson.live_duration"/> دقيقة</p>
+                <form method="post" target="_blank" t-att-action="'/my/teacher/live/%s' % lesson.id">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button class="btn" t-out="'دخول اللقاء' if lesson.has_live else 'بدء لقاء مرئي'"/>
+                </form>
+                <form t-if="lesson.has_live" method="post" t-att-action="'/my/teacher/live/%s' % lesson.id">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="close" value="1"/>
+                    <button class="btn">إنهاء اللقاء</button>
+                </form>
+            </div>
+        </xpath>
+    </template>
+    <template id="learner_live" inherit_id="mk_edu_school.school_portal">
+        <xpath expr="//section[@id='attendance']" position="before">
+            <section t-if="c.get('rooms')" class="box">
+                <h2>حصص مباشرة الآن</h2>
+                <form t-foreach="c['rooms']" t-as="room" method="post" target="_blank"
+                      t-att-action="'/my/school/live/%s/%s' % (room[0], c['id'])">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <p t-if="room[3]" t-out="room[3]"/>
+                    <button class="btn">دخول الحصة <t t-out="room[2]"/> · <t t-out="room[1]"/></button>
+                </form>
+            </section>
+        </xpath>
+    </template>
+    <record id="mark_list" model="ir.ui.view">
+        <field name="name">mk.edu.exam.mark.list</field><field name="model">mk.edu.exam.mark</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-warning="status == 'pending'" decoration-danger="status == 'absent'">
+                <field name="task_id"/><field name="date"/><field name="section_id"/><field name="seat"/>
+                <field name="enrollment_id"/><field name="status"/><field name="note"/><field name="venue_id"/><field name="score_display"/><field name="result"/><field name="write_uid"/>
+            </list>
+        </field>
+    </record>
+    <record id="mark_form" model="ir.ui.view">
+        <field name="name">mk.edu.exam.mark.form</field><field name="model">mk.edu.exam.mark</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0"><sheet><group>
+                <field name="task_id" readonly="1"/><field name="date"/><field name="section_id"/>
+                <field name="seat" readonly="1"/><field name="enrollment_id" readonly="1"/>
+                <field name="locked" invisible="1"/><field name="status" readonly="locked"/>
+                <field name="note" readonly="locked" required="status == 'excused'"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="mark_action" model="ir.actions.act_window">
+        <field name="name">حضور الامتحانات</field><field name="res_model">mk.edu.exam.mark</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+    </record>
+    <menuitem id="mark_menu" parent="mk_edu_school.academic" action="mark_action" sequence="16"/>
+    <record id="minutes_view" model="ir.ui.view">
+        <field name="name">mk.edu.task.minutes</field><field name="model">mk.edu.task</field>
+        <field name="inherit_id" ref="deep_task"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="محضر الامتحان" invisible="kind != 'exam' or not id">
+                    <button name="action_prepare_exam" type="object" string="تجهيز أو تحديث الكشف" class="btn-primary" invisible="signed_at"/>
+                    <button name="action_sign_exam" type="object" string="اعتماد المحضر" groups="mk_edu.group_manager" invisible="signed_at or not exam_rows" confirm="تثبيت الحضور ومنع أي تعديل لاحق؟"/>
+                    <button name="action_print_minutes" type="object" string="طباعة المحضر" icon="fa-print" invisible="not exam_rows"/>
+                    <group><field name="roll_summary"/><field name="signed_by" invisible="not signed_at"/><field name="signed_at" invisible="not signed_at"/></group>
+                    <field name="exam_rows" readonly="signed_at">
+                        <list editable="bottom" create="0" delete="0" decoration-warning="status == 'pending'" decoration-danger="status == 'absent'">
+                            <field name="seat" readonly="1"/><field name="enrollment_id" readonly="1"/>
+                            <field name="status"/><field name="note" required="status == 'excused'"/><field name="score_display"/><field name="result"/>
+                        </list>
+                    </field>
+                    <group><field name="exam_notes" readonly="signed_at"/></group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="report_minutes" model="ir.actions.report">
+        <field name="name">محضر حضور الامتحان</field><field name="model">mk.edu.task</field>
+        <field name="report_type">qweb-html</field><field name="report_name">mk_edu_navigation.minutes_print</field>
+    </record>
+    <template id="minutes_print">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div t-if="o.kind == 'exam'" class="page" dir="rtl" style="text-align:right">
+                    <h2>محضر حضور الامتحان · <span t-field="o.name"/></h2>
+                    <p><span t-field="o.company_id"/> · <span t-field="o.section_id"/> · <span t-field="o.due"/> · <span t-field="o.venue_id"/></p>
+                    <p t-out="o.roll_summary"/>
+                    <p t-if="not o.signed_at">مسودة غير معتمدة</p>
+                    <table class="table table-bordered">
+                        <thead><tr><th>المقعد</th><th>الطالب</th><th>الحالة</th><th>ملاحظات</th><th>التوقيع</th></tr></thead>
+                        <tbody><tr t-foreach="o.exam_rows" t-as="line">
+                            <td><span t-field="line.seat"/></td><td><span t-field="line.enrollment_id.student_id.name"/></td>
+                            <td><span t-field="line.status"/></td><td><span t-field="line.note"/></td><td/>
+                        </tr></tbody>
+                    </table>
+                    <p><span t-field="o.exam_notes"/></p>
+                    <p t-if="o.signed_at">اعتمد المحضر <span t-field="o.signed_by"/> · <span t-field="o.signed_at"/></p>
+                    <p>توقيع المراقب ..................................</p>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="teacher_exam" inherit_id="teacher_periods">
+        <xpath expr="//section[@id='periods']" position="after">
+            <section id="exam-minutes" class="box" t-if="selected and target &lt;= today">
+                <h2>محاضر امتحانات اليوم المحدد</h2>
+                <t t-set="exams" t-value="selected._exam_day(target)"/>
+                <p t-if="not exams">لا توجد امتحانات للشعبة في هذا اليوم.</p>
+                <article t-foreach="exams" t-as="exam" t-att-id="'exam-%s' % exam.id">
+                    <h3 t-out="exam.name"/>
+                    <p t-out="exam.roll_summary"/>
+                    <p t-if="exam.signed_at">اعتمدت الإدارة محضر الامتحان.</p>
+                    <t t-else="">
+                        <form method="post" t-att-action="'/my/teacher/exam/%s' % exam.id">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="prepare" value="1"/>
+                            <button class="btn">تجهيز أو تحديث المحضر</button>
+                        </form>
+                        <form t-if="exam.exam_rows" method="post" t-att-action="'/my/teacher/exam/%s' % exam.id">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <fieldset t-foreach="exam.exam_rows" t-as="row" class="daily">
+                                <legend><t t-out="row.seat"/> · <t t-out="row.enrollment_id.student_id.name"/></legend>
+                                <select t-att-name="'status_%s' % row.id" aria-label="حالة حضور الامتحان">
+                                    <option t-foreach="exam._mark_choices()" t-as="choice" t-att-value="choice[0]"
+                                            t-att-selected="row.status == choice[0]" t-out="choice[1]"/>
+                                </select>
+                                <label>ملاحظة اللجنة، مطلوبة للعذر
+                                    <input type="text" maxlength="250" t-att-name="'note_%s' % row.id" t-att-value="row.note or ''"/>
+                                </label>
+                            </fieldset>
+                            <button class="btn">حفظ محضر الامتحان</button>
+                        </form>
+                    </t>
+                </article>
+            </section>
+        </xpath>
+    </template>
+    <template id="family_exam" inherit_id="mk_edu_school.school_portal">
+        <xpath expr="//section[@id='attendance']" position="inside">
+            <details t-if="c.get('exam_attendance')">
+                <summary>حضور الامتحانات المعتمد</summary>
+                <div class="line" t-foreach="c['exam_attendance']" t-as="row">
+                    <span t-out="row[0]"/><bdi t-out="row[1]"/><strong t-out="row[2]"/>
+                </div>
+            </details>
+        </xpath>
+    </template>
+</odoo>

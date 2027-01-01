@@ -1,0 +1,121 @@
+<odoo>
+    <record id="period_list" model="ir.ui.view">
+        <field name="name">mk.edu.period.attendance.list</field>
+        <field name="model">mk.edu.period.attendance</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0" decoration-danger="status == 'absent'" decoration-warning="status == 'late'">
+                <field name="date"/>
+                <field name="period"/>
+                <field name="section_id"/>
+                <field name="lesson_id" readonly="1"/>
+                <field name="enrollment_id" readonly="1"/>
+                <field name="status"/>
+                <field name="write_uid" string="آخر تعديل بواسطة"/>
+            </list>
+        </field>
+    </record>
+    <record id="period_action" model="ir.actions.act_window">
+        <field name="name">كشف حضور الحصص</field>
+        <field name="res_model">mk.edu.period.attendance</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+    <menuitem id="period_menu" parent="mk_edu_school.academic" action="period_action" sequence="12"/>
+    <record id="pending_lessons" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.pending</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="inherit_id" ref="mk_edu_school.lesson_list"/>
+        <field name="arch" type="xml">
+            <field name="period" position="after">
+                <field name="pending_count" decoration-warning="pending_count &gt; 0" widget="badge"/>
+            </field>
+        </field>
+    </record>
+    <record id="lesson_roll" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.period</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="inherit_id" ref="mk_edu_school.lesson_form"/>
+        <field name="arch" type="xml">
+            <field name="period" position="after">
+                <field name="pending_count" readonly="1"/>
+                <field name="pending_roll_ids" widget="many2many_tags" readonly="1" invisible="not pending_count"
+                       options="{'no_open': True}"/>
+            </field>
+            <button name="action_roll" position="attributes">
+                <attribute name="string">التحضير اليومي</attribute>
+                <attribute name="class">btn-secondary</attribute>
+            </button>
+            <button name="action_roll" position="before">
+                <button type="object" name="action_period_roll" string="تحضير هذه الحصة" invisible="not id" class="btn-primary"
+                        confirm="تسجيل غير المحضّرين كحاضرين لهذه الحصة فقط ثم فتح الكشف للتعديل؟"/>
+            </button>
+        </field>
+    </record>
+    <record id="agreement_billing" model="ir.ui.view">
+        <field name="name">mk.edu.agreement.billing</field>
+        <field name="model">mk.edu.agreement</field>
+        <field name="inherit_id" ref="agreement_form"/>
+        <field name="arch" type="xml">
+            <button name="action_accept" position="after">
+                <button name="action_bill_existing" type="object" string="فوترة اشتراك سابق" groups="account.group_account_invoice"
+                        invisible="state != 'done' or invoice_id or not amount" confirm="هل تحققت من عدم وجود فاتورة يدوية سابقة؟"/>
+            </button>
+            <field name="amount" position="after">
+                <field name="invoice_id" groups="account.group_account_invoice" invisible="not invoice_id"/>
+                <div colspan="2" invisible="state != 'draft' or not amount" class="text-muted">عند الاعتماد ستُنشأ مسودة فاتورة نقل لولي الأمر.</div>
+            </field>
+        </field>
+    </record>
+    <template id="teacher_periods" inherit_id="mk_edu_school.teacher_dashboard">
+        <xpath expr="//a[@t-foreach='lessons']" position="attributes">
+            <attribute name="t-att-href">'/my/teacher?section=%s&amp;day=%s#lesson-%s' % (l.section_id.id, l.date, l.id)</attribute>
+        </xpath>
+        <xpath expr="//nav/a[@href='#attendance']" position="before">
+            <a href="#periods">حضور الحصص</a>
+        </xpath>
+        <xpath expr="//section[@id='attendance']" position="before">
+            <section class="box" id="periods">
+                <h2>حضور الحصص · <bdi t-out="target"/></h2>
+                <p>اختَر الحصة من الجدول. لا يُغيّر هذا الكشف التحضير اليومي.</p>
+                <t t-foreach="lessons" t-as="lesson">
+                    <article t-if="lesson.section_id == selected and lesson.date == target" t-att-id="'lesson-%s' % lesson.id">
+                        <h3>الحصة <t t-out="lesson.period"/> · <t t-out="lesson.name"/></h3>
+                        <p t-if="target > today">يفتح التحضير يوم الحصة.</p>
+                        <form t-elif="roster" method="post" action="/my/teacher/period">
+                            <t t-call="mk_edu_school.teacher_fields"/>
+                            <input type="hidden" name="lesson" t-att-value="lesson.id"/>
+                            <t t-set="saved" t-value="lesson._period_values()"/>
+                            <p>تم تسجيل <t t-out="len(saved)"/> من <t t-out="len(roster)"/></p>
+                            <fieldset t-foreach="roster" t-as="reg" class="daily">
+                                <legend t-out="reg.student_id.name"/>
+                                <label t-foreach="statuses" t-as="state">
+                                    <input type="radio" t-att-name="'mark_%s' % reg.id" t-att-value="state" required="required"
+                                           t-att-checked="saved.get(reg.id) == state"/>
+                                    <span t-out="statuses[state]"/>
+                                </label>
+                            </fieldset>
+                            <button class="btn">حفظ حضور الحصة</button>
+                        </form>
+                    </article>
+                </t>
+            </section>
+        </xpath>
+    </template>
+    <template id="family_periods" inherit_id="mk_edu_school.school_portal">
+        <xpath expr="//section[@id='attendance']" position="inside">
+            <details t-if="c.get('periods')">
+                <summary>حضور الحصص حسب المادة</summary>
+                <div t-foreach="c['periods']" t-as="r" class="line">
+                    <bdi t-out="r[0]"/><span>الحصة <t t-out="r[1]"/> · <t t-out="r[2]"/></span><strong t-out="r[3]"/>
+                </div>
+            </details>
+        </xpath>
+        <xpath expr="//section[@id='fees']" position="inside">
+            <h3 t-if="c.get('bus_bills')">فواتير النقل</h3>
+            <div class="line" t-foreach="c.get('bus_bills', [])" t-as="bill">
+                <span><t t-out="bill[0]"/> · <bdi t-out="bill[1]"/></span>
+                <span>الإجمالي <t t-out="bill[2]"/> · المتبقي <t t-out="bill[3]"/> <t t-out="bill[4]"/></span>
+            </div>
+        </xpath>
+    </template>
+</odoo>
+

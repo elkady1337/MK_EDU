@@ -1,0 +1,170 @@
+<odoo>
+    <template id="teacher_fields">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <input type="hidden" name="section" t-att-value="selected.id"/>
+        <input type="hidden" name="day" t-att-value="target"/>
+    </template>
+    <template id="teacher_dashboard">
+        <t t-call="mk_edu_school.nile_layout">
+            <main class="wrap portal teacher">
+                <section t-if="error" class="box no-access">
+                    <h2>تعذّر الحفظ</h2><p role="alert" t-out="error"/>
+                    <a class="btn" t-att-href="'/my/teacher?section=%s' % selected.id">العودة إلى الشعبة</a>
+                </section>
+                <section t-elif="not classes" class="box no-access">
+                    <h1>بوابة المدرس</h1><p>لم تسند إليك أي شعبة بعد. تواصل مع إدارة المدرسة.</p>
+                </section>
+                <t t-else="">
+                    <aside>
+                        <section class="box identity">
+                            <div class="cover"></div><span class="avatar" t-out="request.env.user.name[0]"/>
+                            <h3 t-out="request.env.user.name"/><small>بوابة المدرس</small>
+                            <p t-out="selected.campus_id.name or 'مدرسة النيل'"/>
+                            <details><summary>شُعبي الدراسية · <t t-out="len(classes)"/></summary>
+                                <a t-foreach="classes" t-as="s" t-att-href="'/my/teacher?section=%s' % s.id"
+                                   t-att-class="'current' if s == selected else ''" t-out="s.display_name"/>
+                            </details>
+                        </section>
+                        <nav class="box links">
+                            <a href="#calendar"><i></i> الجدول الأسبوعي</a>
+                            <a href="#attendance"><i></i> التحضير اليومي</a>
+                            <a href="#task"><i></i> الواجبات والاختبارات</a>
+                            <a href="#mark"><i></i> التصحيح <b t-out="len(pending)"/></a>
+                            <a href="#grade"><i></i> دفتر الدرجات</a>
+                        </nav>
+                    </aside>
+                    <div class="workspace">
+                        <section class="welcome">
+                            <div><small>بوابة المدرس</small><h1 t-out="selected.name"/>
+                                <span t-out="selected.year_id.name"/></div>
+                            <a href="#task" t-if="not locked"><i></i> إضافة مهمة</a>
+                        </section>
+                        <div class="metrics">
+                            <a href="#attendance"><i></i><span>الطلاب المقيدون<strong t-out="len(roster)"/></span></a>
+                            <a href="#mark"><i></i><span>بانتظار التصحيح<strong t-out="len(pending)"/></span></a>
+                            <a href="#grade"><i></i><span>درجات مرصودة<strong t-out="len(grades)"/></span></a>
+                        </div>
+                        <section class="box" id="calendar">
+                            <div class="split"><h2>جدولي الأسبوعي</h2><small>جميع الشُعب · <bdi t-out="week"/> حتى <bdi t-out="end_week"/></small></div>
+                            <form method="get" action="/my/teacher#calendar" class="picker">
+                                <input type="hidden" name="section" t-att-value="selected.id"/>
+                                <label>اختر يومًا<input type="date" name="day" required="required" t-att-value="target"
+                                    t-att-min="selected.year_id.date_start" t-att-max="selected.year_id.date_end"/></label>
+                                <button class="soft">عرض الأسبوع</button>
+                                <a t-att-href="'/my/teacher?section=%s#calendar' % selected.id">اليوم</a>
+                            </form>
+                            <p class="empty" t-if="not lessons">لا توجد حصص مسجّلة هذا الأسبوع.</p>
+                            <div class="lesson-grid">
+                                <a t-foreach="lessons" t-as="l" t-att-class="'lesson chosen' if l.date == target else 'lesson'"
+                                   t-att-href="'/my/teacher?section=%s&amp;day=%s#attendance' % (l.section_id.id, l.date)">
+                                    <small><t t-out="['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][l.date.weekday()]"/>
+                                        <bdi t-out="l.date.strftime('%d/%m')"/> · الحصة <t t-out="l.period"/></small>
+                                    <strong t-out="l.name"/><small t-out="l.section_id.name"/><small t-out="l.room_id.name"/>
+                                </a>
+                            </div>
+                        </section>
+                        <section class="box" id="attendance">
+                            <div class="split"><h2>التحضير اليومي</h2><bdi t-out="target"/></div>
+                            <p class="empty" t-if="not roster">لا يوجد طلاب نشطون في هذه الشعبة.</p>
+                            <p class="empty" t-elif="target > today">يمكن تسجيل الحضور ابتداءً من يوم الحصة.</p>
+                            <form t-else="" action="/my/teacher/attendance" method="post">
+                                <t t-call="mk_edu_school.teacher_fields"/>
+                                <p>سجل واحد لكل طالب طوال اليوم. تم تسجيل <t t-out="len(entries)"/> من <t t-out="len(roster)"/>.</p>
+                                <fieldset t-foreach="roster" t-as="student" class="daily">
+                                    <legend><t t-out="student.seat"/> · <t t-out="student.student_id.name"/></legend>
+                                    <label t-foreach="statuses" t-as="state">
+                                        <input type="radio" t-att-name="'status_%s' % student.id" t-att-value="state" required="required"
+                                               t-att-checked="entries.get(student.id) == state"/>
+                                        <span t-out="statuses[state]"/>
+                                    </label>
+                                </fieldset>
+                                <button class="btn">حفظ الحضور والغياب</button>
+                            </form>
+                        </section>
+                        <section class="box" id="task">
+                            <div class="split"><h2>الواجبات والاختبارات</h2><small t-out="selected.name"/></div>
+                            <details class="new-task" t-if="not locked and today &lt;= selected.year_id.date_end">
+                                <summary>＋ إعداد مهمة جديدة</summary>
+                                <form action="/my/teacher/task" method="post">
+                                    <t t-call="mk_edu_school.teacher_fields"/>
+                                    <div class="duo">
+                                        <label>العنوان<input name="name" maxlength="120" required="required"/></label>
+                                        <label>المادة<input name="subject" maxlength="80" required="required"/></label>
+                                        <label>نوع المهمة<select name="kind"><option t-foreach="kinds" t-as="kind" t-att-value="kind" t-out="kinds[kind]"/></select></label>
+                                        <label>تاريخ التسليم أو الاختبار<input name="due" type="date" required="required"
+                                                t-att-min="max(today,selected.year_id.date_start)" t-att-max="selected.year_id.date_end"/></label>
+                                        <label>النهاية الكبرى<input name="maximum" type="number" step="0.01" min="0.01" value="10" required="required"/></label>
+                                        <label t-if="selected.weighted">الوزن %<input type="number" name="weight" min="0.01" max="100" step="0.01" required="required"/></label>
+                                    </div>
+                                    <label>التعليمات<textarea name="instructions" rows="3" maxlength="5000"></textarea></label>
+                                    <button class="btn">نشر للشعبة</button>
+                                </form>
+                            </details>
+                            <div class="lesson-grid">
+                                <article class="lesson" t-foreach="tasks" t-as="t">
+                                    <small><t t-out="kinds[t.kind]"/> · <t t-out="t.subject"/></small>
+                                    <strong t-out="t.name"/><small>الموعد <bdi t-out="t.due"/></small>
+                                    <small>النهاية الكبرى <t t-out="t.maximum"/></small>
+                                    <a t-if="waiting.get(t.id)" t-att-href="'#submission-%s' % waiting[t.id][0]">للتصحيح · <t t-out="len(waiting[t.id])"/> ←</a>
+                                    <a t-elif="t.kind != 'homework'" t-att-href="'#exam-%s' % t.id">رصد الدرجات ←</a>
+                                    <span t-else="" class="badge" t-out="'تم التصحيح' if t.id in corrected else 'بانتظار التسليم'"/>
+                                </article>
+                            </div>
+                        </section>
+                        <section class="box" id="mark">
+                            <div class="split"><h2>بانتظار التصحيح</h2><span class="badge" t-out="len(pending)"/></div>
+                            <p t-if="not pending" class="empty">لا توجد إجابات تنتظر التصحيح.</p>
+                            <article t-foreach="pending" t-as="sub" t-att-id="'submission-%s' % sub.id" class="review">
+                                <div class="split"><strong t-out="sub.task_id.name"/><small t-out="sub.enrollment_id.student_id.name"/></div>
+                                <small t-out="sub.task_id.instructions"/>
+                                <p class="empty" dir="auto" t-out="sub.answer"/>
+                                <form method="post" action="/my/teacher/mark">
+                                    <t t-call="mk_edu_school.teacher_fields"/>
+                                    <input type="hidden" name="submission" t-att-value="sub.id"/>
+                                    <label>تعليق للطالب وولي الأمر<textarea name="feedback" rows="2" maxlength="2000"></textarea></label>
+                                    <div class="picker">
+                                        <label>الدرجة من <t t-out="sub.task_id.maximum"/>
+                                            <input name="score" type="number" step="any" min="0" t-att-max="sub.task_id.maximum" required="required"/>
+                                        </label>
+                                        <button class="btn">تصحيح ورصد الدرجة</button>
+                                    </div>
+                                </form>
+                            </article>
+                        </section>
+                        <section class="box" id="grade">
+                            <h2>دفتر الدرجات</h2>
+                            <p>يظهر تعليق التصحيح للأسرة فورًا. تُعرض الدرجات بعد نشر النتيجة من الإدارة.</p>
+                            <article t-foreach="tasks" t-as="t" t-if="tasks" class="exam">
+                                <div t-if="t.kind != 'homework'" t-att-id="'exam-%s' % t.id">
+                                    <h3 t-out="t.name"/>
+                                    <small t-if="t.due > today">يبدأ الرصد في <bdi t-out="t.due"/></small>
+                                    <t t-else="">
+                                        <t t-foreach="roster" t-as="r">
+                                            <form t-if="(r.id, t.subject, t.name) not in marked and (r.id,t.id) not in received"
+                                                  method="post" action="/my/teacher/grade" class="picker">
+                                                <t t-call="mk_edu_school.teacher_fields"/>
+                                                <input type="hidden" name="enrollment" t-att-value="r.id"/>
+                                                <input type="hidden" name="task" t-att-value="t.id"/>
+                                                <span t-out="r.student_id.name"/>
+                                                <label>الدرجة من <t t-out="t.maximum"/>
+                                                    <input name="score" type="number" step="any" min="0" t-att-max="t.maximum" required="required"/>
+                                                </label>
+                                                <button class="soft">رصد الدرجة</button>
+                                            </form>
+                                        </t>
+                                    </t>
+                                </div>
+                            </article>
+                            <h3>الدرجات المسجّلة</h3>
+                            <p class="empty" t-if="not grades">لا توجد درجات مرصودة.</p>
+                            <div class="line" t-foreach="grades" t-as="g">
+                                <span><strong t-out="g.enrollment_id.student_id.name"/><small><t t-out="g.subject"/> · <t t-out="g.assessment"/></small></span>
+                                <bdi class="badge"><t t-out="g.final_score"/> / <t t-out="g.maximum"/></bdi>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>

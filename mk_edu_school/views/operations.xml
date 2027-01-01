@@ -1,0 +1,756 @@
+<odoo>
+    <record id="admission_list" model="ir.ui.view">
+        <field name="name">mk.edu.admission.list</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="number"/>
+                <field name="birth_date"/>
+                <field name="guardian_id"/>
+                <field name="section_id"/>
+                <field name="interview"/>
+                <field name="tuition"/>
+                <field name="discount"/>
+                <field name="term_id"/>
+                <field name="enrollment_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="admission_form" model="ir.ui.view">
+        <field name="name">mk.edu.admission.form</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_review" string="إحالة للمراجعة" invisible="not id or state != 'draft'" class="btn-primary"/>
+                    <button type="object" name="action_wait" string="انتظار" invisible="not id or state not in ['review']"/>
+                    <button type="object" name="action_accept" string="قبول وقيد" invisible="not id or state not in ['review', 'waiting']"/>
+                    <button type="object" name="action_reject" string="رفض" invisible="not id or state not in ['review', 'waiting']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="number"/>
+                        <field name="birth_date"/>
+                        <field name="guardian_id"/>
+                        <field name="section_id"/>
+                        <field name="interview"/>
+                        <field name="document"/>
+                        <field name="decision"/>
+                        <field name="tuition"/>
+                        <field name="currency_id" invisible="True"/>
+                        <field name="discount"/>
+                        <field name="term_id"/>
+                        <field name="enrollment_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="admission_action" model="ir.actions.act_window">
+        <field name="name">طلبات الالتحاق</field>
+        <field name="res_model">mk.edu.admission</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="campus_list" model="ir.ui.view">
+        <field name="name">mk.edu.campus.list</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="address"/>
+            </list>
+        </field>
+    </record>
+    <record id="campus_form" model="ir.ui.view">
+        <field name="name">mk.edu.campus.form</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="address"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="campus_action" model="ir.actions.act_window">
+        <field name="name">الفروع</field>
+        <field name="res_model">mk.edu.campus</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="term_list" model="ir.ui.view">
+        <field name="name">mk.edu.term.list</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="start"/>
+                <field name="end"/>
+            </list>
+        </field>
+    </record>
+    <record id="term_form" model="ir.ui.view">
+        <field name="name">mk.edu.term.form</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="year_id"/>
+                        <field name="start"/>
+                        <field name="end"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="term_action" model="ir.actions.act_window">
+        <field name="name">الفصول الدراسية</field>
+        <field name="res_model">mk.edu.term</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="room_list" model="ir.ui.view">
+        <field name="name">mk.edu.room.list</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="campus_id"/>
+                <field name="kind" readonly="1"/>
+                <field name="capacity"/>
+            </list>
+        </field>
+    </record>
+    <record id="room_form" model="ir.ui.view">
+        <field name="name">mk.edu.room.form</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="campus_id"/>
+                        <field name="kind" readonly="1"/>
+                        <field name="capacity"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="room_action" model="ir.actions.act_window">
+        <field name="name">القاعات</field>
+        <field name="res_model">mk.edu.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind','=','class')]</field>
+        <field name="context">{'default_kind':'class'}</field>
+    </record>
+    <record id="lesson_list" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.list</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="section_id" readonly="id"/>
+                <field name="teacher_id"/>
+                <field name="term_id"/>
+                <field name="date"/>
+                <field name="period"/>
+                <field name="room_id"/>
+                <field name="course_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="lesson_form" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.form</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_roll" string="تحضير الشعبة" invisible="not id" confirm="تسجيل حضور كل من لم يُسجَّل لهذا اليوم؟" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="section_id" readonly="id"/>
+                        <field name="teacher_id"/>
+                        <field name="term_id"/>
+                        <field name="date"/>
+                        <field name="period"/>
+                        <field name="room_id"/>
+                        <field name="plan"/>
+                        <field name="course_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="lesson_action" model="ir.actions.act_window">
+        <field name="name">جدول الحصص</field>
+        <field name="res_model">mk.edu.lesson</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="task_list" model="ir.ui.view">
+        <field name="name">mk.edu.task.list</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="kind"/>
+                <field name="section_id" readonly="id"/>
+                <field name="due"/>
+                <field name="maximum"/>
+                <field name="weight"/>
+                <field name="outcome"/>
+                <field name="quiz_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="task_form" model="ir.ui.view">
+        <field name="name">mk.edu.task.form</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_import_quiz" string="استيراد المحاولات للمراجعة"
+                            groups="mk_edu.group_manager" invisible="not quiz_id or kind != 'quiz'" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="subject"/>
+                        <field name="kind"/>
+                        <field name="section_id" readonly="id"/>
+                        <field name="due"/>
+                        <field name="maximum"/>
+                        <field name="weight" readonly="id"/>
+                        <field name="outcome"/>
+                        <field name="instructions"/>
+                        <field name="quiz_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="task_action" model="ir.actions.act_window">
+        <field name="name">الواجبات والامتحانات</field>
+        <field name="res_model">mk.edu.task</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="submission_list" model="ir.ui.view">
+        <field name="name">mk.edu.submission.list</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="task_id"/>
+                <field name="enrollment_id"/>
+                <field name="score"/>
+                <field name="grade_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="submission_form" model="ir.ui.view">
+        <field name="name">mk.edu.submission.form</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_mark" string="رصد الدرجة" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="task_id"/>
+                        <field name="enrollment_id"/>
+                        <field name="answer"/>
+                        <field name="score"/>
+                        <field name="feedback"/>
+                        <field name="grade_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="submission_action" model="ir.actions.act_window">
+        <field name="name">التسليم والتصحيح</field>
+        <field name="res_model">mk.edu.submission</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="delegation_list" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.list</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="partner_id"/>
+                <field name="role"/>
+                <field name="expires"/>
+                <field name="collect"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="delegation_form" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.form</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="partner_id"/>
+                        <field name="role"/>
+                        <field name="expires"/>
+                        <field name="collect"/>
+                        <field name="active"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="delegation_action" model="ir.actions.act_window">
+        <field name="name">تفويضات الأسرة</field>
+        <field name="res_model">mk.edu.delegation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="notice_list" model="ir.ui.view">
+        <field name="name">mk.edu.notice.list</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="section_id" readonly="id"/>
+                <field name="published"/>
+            </list>
+        </field>
+    </record>
+    <record id="notice_form" model="ir.ui.view">
+        <field name="name">mk.edu.notice.form</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="section_id" readonly="id"/>
+                        <field name="message"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="published"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="notice_action" model="ir.actions.act_window">
+        <field name="name">لوحة الإعلانات</field>
+        <field name="res_model">mk.edu.notice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="care_list" model="ir.ui.view">
+        <field name="name">mk.edu.care.list</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="enrollment_id"/>
+                <field name="kind"/>
+                <field name="date"/>
+                <field name="requester_id" optional="show"/>
+                <field name="response"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="care_form" model="ir.ui.view">
+        <field name="name">mk.edu.care.form</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_approve" string="اعتماد" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <button type="object" name="action_reject" string="رفض" invisible="not id or state not in ['draft']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="enrollment_id"/>
+                        <field name="kind" readonly="requester_id"/>
+                        <field name="date" readonly="requester_id"/>
+                        <field name="note" readonly="requester_id"/>
+                        <field name="requester_id" invisible="not requester_id"/>
+                        <field name="response"/>
+                        <div class="alert alert-info" role="status" invisible="not requester_id">سيظهر الرد لصاحب الطلب عند الاعتماد أو الرفض.</div>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="care_action" model="ir.actions.act_window">
+        <field name="name">الرعاية وشؤون الطلاب</field>
+        <field name="res_model">mk.edu.care</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="clinic_list" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.list</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="date"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="clinic_form" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.form</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_close" string="إغلاق" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="date"/>
+                        <field name="note"/>
+                        <field name="followup"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="clinic_action" model="ir.actions.act_window">
+        <field name="name">زيارات العيادة</field>
+        <field name="res_model">mk.edu.clinic</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="trip_list" model="ir.ui.view">
+        <field name="name">mk.edu.trip.list</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="supervisor_id"/>
+                <field name="departure"/>
+                <field name="capacity"/>
+            </list>
+        </field>
+    </record>
+    <record id="trip_form" model="ir.ui.view">
+        <field name="name">mk.edu.trip.form</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="vehicle_id"/>
+                        <field name="driver_id"/>
+                        <field name="supervisor_id"/>
+                        <field name="departure"/>
+                        <field name="capacity"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="trip_action" model="ir.actions.act_window">
+        <field name="name">الخطوط والرحلات</field>
+        <field name="res_model">mk.edu.trip</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="passenger_list" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.list</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="trip_id"/>
+                <field name="enrollment_id"/>
+                <field name="stop"/>
+                <field name="seat"/>
+                <field name="collector_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="passenger_form" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.form</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_board" string="صعود" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <button type="object" name="action_deliver" string="تسليم" invisible="not id or state not in ['aboard']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="trip_id"/>
+                        <field name="enrollment_id"/>
+                        <field name="stop"/>
+                        <field name="seat"/>
+                        <field name="collector_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="passenger_action" model="ir.actions.act_window">
+        <field name="name">الحجز والصعود والتسليم</field>
+        <field name="res_model">mk.edu.passenger</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="book_list" model="ir.ui.view">
+        <field name="name">mk.edu.book.list</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="barcode"/>
+                <field name="author"/>
+                <field name="shelf"/>
+            </list>
+        </field>
+    </record>
+    <record id="book_form" model="ir.ui.view">
+        <field name="name">mk.edu.book.form</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="barcode"/>
+                        <field name="author"/>
+                        <field name="shelf"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="book_action" model="ir.actions.act_window">
+        <field name="name">فهرس الكتب</field>
+        <field name="res_model">mk.edu.book</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="loan_list" model="ir.ui.view">
+        <field name="name">mk.edu.loan.list</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'draft' and due &lt; today">
+                <field name="book_id"/>
+                <field name="enrollment_id"/>
+                <field name="issued"/>
+                <field name="due"/>
+                <field name="returned"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="loan_form" model="ir.ui.view">
+        <field name="name">mk.edu.loan.form</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_return" string="إرجاع" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="book_id"/>
+                        <field name="enrollment_id"/>
+                        <field name="issued"/>
+                        <field name="due"/>
+                        <field name="returned"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="loan_action" model="ir.actions.act_window">
+        <field name="name">الإعارات والمرتجعات</field>
+        <field name="res_model">mk.edu.loan</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="resource_list" model="ir.ui.view">
+        <field name="name">mk.edu.resource.list</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="section_id" readonly="id"/>
+                <field name="url" widget="url"/>
+                <field name="published"/>
+            </list>
+        </field>
+    </record>
+    <record id="resource_form" model="ir.ui.view">
+        <field name="name">mk.edu.resource.form</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="category"/>
+                        <field name="section_id" readonly="id"/>
+                        <field name="url" widget="url"/>
+                        <field name="published"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="resource_action" model="ir.actions.act_window">
+        <field name="name">المصادر الرقمية</field>
+        <field name="res_model">mk.edu.resource</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="meal_list" model="ir.ui.view">
+        <field name="name">mk.edu.meal.list</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="enrollment_id"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="meal_form" model="ir.ui.view">
+        <field name="name">mk.edu.meal.form</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_serve" string="تسليم" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <button type="object" name="action_cancel" string="إلغاء" invisible="not id or state not in ['draft']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="enrollment_id"/>
+                        <field name="date"/>
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="meal_action" model="ir.actions.act_window">
+        <field name="name">طلبات الوجبات</field>
+        <field name="res_model">mk.edu.meal</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="bedroom_action" model="ir.actions.act_window">
+        <field name="name">غرف السكن</field>
+        <field name="res_model">mk.edu.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind','=','bed')]</field>
+        <field name="context">{'default_kind':'bed'}</field>
+    </record>
+    <record id="stay_list" model="ir.ui.view">
+        <field name="name">mk.edu.stay.list</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="enrollment_id"/>
+                <field name="room_id"/>
+                <field name="bed"/>
+                <field name="arrival"/>
+                <field name="departure"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="stay_form" model="ir.ui.view">
+        <field name="name">mk.edu.stay.form</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_leave" string="إخلاء" invisible="not id or state not in ['draft']" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="enrollment_id"/>
+                        <field name="room_id"/>
+                        <field name="bed"/>
+                        <field name="arrival"/>
+                        <field name="departure"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="stay_action" model="ir.actions.act_window">
+        <field name="name">التسكين والإخلاء</field>
+        <field name="res_model">mk.edu.stay</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <menuitem id="academic" name="الدراسة والتقييم" parent="mk_edu.school_menu" sequence="75"/>
+    <menuitem id="family" name="شؤون الطلاب والأسرة" parent="mk_edu.school_menu" sequence="76"/>
+    <menuitem id="transport" name="النقل المدرسي" sequence="7" web_icon="fleet,static/description/icon.png"/>
+    <menuitem id="library" name="المكتبة الورقية" sequence="8" web_icon="stock,static/description/icon.png"/>
+    <menuitem id="digital" name="المكتبة الرقمية" sequence="9" web_icon="website_slides,static/description/icon.png"/>
+    <menuitem id="canteen" name="المقصف المدرسي" sequence="10" web_icon="lunch,static/description/icon.png"/>
+    <menuitem id="housing" name="السكن الطلابي" sequence="11" web_icon="maintenance,static/description/icon.png"/>
+    <menuitem id="clinic_root" name="العيادة المدرسية" sequence="12" web_icon="hr,static/description/icon.png"/>
+    <menuitem id="admission_menu" parent="mk_edu.school_menu" action="admission_action" sequence="10"/>
+    <menuitem id="campus_menu" parent="academic" action="campus_action" sequence="11"/>
+    <menuitem id="term_menu" parent="academic" action="term_action" sequence="12"/>
+    <menuitem id="room_menu" parent="academic" action="room_action" sequence="13"/>
+    <menuitem id="lesson_menu" parent="academic" action="lesson_action" sequence="14"/>
+    <menuitem id="task_menu" parent="academic" action="task_action" sequence="15"/>
+    <menuitem id="submission_menu" parent="academic" action="submission_action" sequence="16"/>
+    <menuitem id="delegation_menu" parent="family" action="delegation_action" sequence="17"/>
+    <menuitem id="notice_menu" parent="family" action="notice_action" sequence="18"/>
+    <menuitem id="care_menu" parent="family" action="care_action" sequence="19"/>
+    <menuitem id="clinic_menu" parent="clinic_root" action="clinic_action" sequence="20"/>
+    <menuitem id="trip_menu" parent="transport" action="trip_action" sequence="21" groups="mk_edu.group_manager"/>
+    <menuitem id="passenger_menu" parent="transport" action="passenger_action" sequence="22" groups="mk_edu.group_manager"/>
+    <menuitem id="book_menu" parent="library" action="book_action" sequence="23" groups="mk_edu.group_manager"/>
+    <menuitem id="loan_menu" parent="library" action="loan_action" sequence="24" groups="mk_edu.group_manager"/>
+    <menuitem id="resource_menu" parent="digital" action="resource_action" sequence="25"/>
+    <menuitem id="meal_menu" parent="canteen" action="meal_action" sequence="26" groups="mk_edu.group_manager"/>
+    <menuitem id="bedroom_menu" parent="housing" action="bedroom_action" sequence="27" groups="mk_edu.group_manager"/>
+    <menuitem id="stay_menu" parent="housing" action="stay_action" sequence="28" groups="mk_edu.group_manager"/>
+</odoo>
+

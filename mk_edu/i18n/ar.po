@@ -1,0 +1,531 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mk_edu
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 05:56+0000\n"
+"PO-Revision-Date: 2026-12-29 05:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_attendance__status__absent
+msgid "Absent"
+msgstr "غائب"
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_year
+msgid "Academic year"
+msgstr "العام الدراسي"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_year_unique
+msgid "Academic year already exists."
+msgstr "العام الدراسي موجود بالفعل."
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.year_action
+#: model:ir.ui.menu,name:mk_edu.year_menu
+msgid "Academic years"
+msgstr "الأعوام الدراسية"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/activity.py:0
+msgid "An active enrollment and a date within its year are required."
+msgstr "يلزم قيد نشط وتاريخ داخل العام الدراسي."
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_enrollment
+msgid "Annual enrollment"
+msgstr "القيد السنوي"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_enrollment__state__draft
+msgid "Application"
+msgstr "طلب التحاق"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__name
+msgid "Arabic name"
+msgstr "الاسم بالعربية"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__assessment
+msgid "Assessment"
+msgstr "التقييم"
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_grade
+msgid "Assessment result"
+msgstr "نتيجة التقييم"
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.attendance_action
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__attendance_ids
+#: model:ir.ui.menu,name:mk_edu.attendance_menu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Attendance"
+msgstr "الحضور"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_attendance_daily
+msgid "Attendance already recorded."
+msgstr "تم تسجيل الحضور بالفعل."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__average
+msgid "Average (%)"
+msgstr "المعدل (%)"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__birth_date
+msgid "Birth Date"
+msgstr "تاريخ الميلاد"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/school.py:0
+msgid "Birth date must be in the past."
+msgstr "يجب أن يكون تاريخ الميلاد في الماضي."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__capacity
+msgid "Capacity"
+msgstr "السعة"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_section_capacity
+msgid "Capacity must be positive."
+msgstr "يجب أن تكون السعة موجبة."
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Check the tuition amount and existing invoice."
+msgstr "راجع قيمة المصروفات والفاتورة الموجودة."
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_section
+msgid "Class section"
+msgstr "الشعبة الدراسية"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_activity__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_record__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__company_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mk_edu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Complete year"
+msgstr "إنهاء العام"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_enrollment__state__done
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: mk_edu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Create invoice"
+msgstr "إنشاء فاتورة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__create_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__create_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__create_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__create_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__create_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__create_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__create_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__create_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__create_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__create_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_attendance
+msgid "Daily attendance"
+msgstr "الحضور اليومي"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_activity__date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__date_end
+msgid "Date End"
+msgstr "تاريخ النهاية"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__date_start
+msgid "Date Start"
+msgstr "تاريخ البداية"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_activity__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_record__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__display_name
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_grade_exam
+msgid "Duplicate assessment."
+msgstr "التقييم مكرر."
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_section_unique
+msgid "Duplicate section."
+msgstr "الشعبة مكررة."
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_student_number
+msgid "Duplicate student number."
+msgstr "رقم الطالب مكرر."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__english_name
+msgid "English Name"
+msgstr "الاسم بالإنجليزية"
+
+#. module: mk_edu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Enroll"
+msgstr "تأكيد القيد"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_enrollment__state__active
+msgid "Enrolled"
+msgstr "مقيد"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_activity__enrollment_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__enrollment_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__enrollment_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__enrollment_ids
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__enrollment_ids
+msgid "Enrollment"
+msgstr "القيد"
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.enrollment_action
+#: model:ir.ui.menu,name:mk_edu.enrollment_menu
+#: model_terms:ir.ui.view,arch_db:mk_edu.section_view_form
+#: model_terms:ir.ui.view,arch_db:mk_edu.student_view_form
+msgid "Enrollments"
+msgstr "قيود الطلاب"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_attendance__status__excused
+msgid "Excused"
+msgstr "غائب بعذر"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__grade_ids
+msgid "Grade"
+msgstr "الدرجة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__name
+msgid "Grade and section"
+msgstr "الصف والشعبة"
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.grade_action
+#: model:ir.ui.menu,name:mk_edu.grade_menu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Grades"
+msgstr "الدرجات"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__guardian_id
+msgid "Guardian"
+msgstr "ولي الأمر"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_activity__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_record__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_year_dates
+msgid "Invalid academic year dates."
+msgstr "تواريخ العام الدراسي غير صحيحة."
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Invalid enrollment stage."
+msgstr "مرحلة القيد غير صحيحة."
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_grade_range
+msgid "Invalid score."
+msgstr "الدرجة غير صحيحة."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Invoicing access required."
+msgstr "مطلوب صلاحية إصدار الفواتير."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__write_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__write_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__write_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__write_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__write_uid
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__write_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__write_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__write_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__write_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__write_date
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_attendance__status__late
+msgid "Late"
+msgstr "متأخر"
+
+#. module: mk_edu
+#: model_terms:ir.ui.view,arch_db:mk_edu.enrollment_view_form
+msgid "Lock attendance and grades?"
+msgstr "هل تريد إقفال الحضور والدرجات؟"
+
+#. module: mk_edu
+#: model:ir.module.module,shortdesc:base.module_mk_edu
+msgid "MK Schools"
+msgstr "مدارس MK"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__maximum
+msgid "Maximum"
+msgstr "النهاية الكبرى"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_year__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: mk_edu
+#: model:res.groups.privilege,placeholder:mk_edu.privilege_school
+msgid "No"
+msgstr "لا"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_enrollment_year
+msgid "Only one enrollment per student per year."
+msgstr "لا يمكن قيد الطالب أكثر من مرة في العام نفسه."
+
+#. module: mk_edu
+#: model:ir.model.fields.selection,name:mk_edu.selection__mk_edu_attendance__status__present
+msgid "Present"
+msgstr "حاضر"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Record attendance and grades first."
+msgstr "سجل الحضور والدرجات أولاً."
+
+#. module: mk_edu
+#: model:ir.module.module,summary:base.module_mk_edu
+msgid "School admissions, attendance, assessments and tuition"
+msgstr "القبول والحضور والتقييمات والمصروفات المدرسية"
+
+#. module: mk_edu
+#: model:res.groups,name:mk_edu.group_manager
+msgid "School manager"
+msgstr "مدير المدرسة"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "School manager access required."
+msgstr "مطلوب صلاحية مدير المدرسة."
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_record
+msgid "School record"
+msgstr "سجل مدرسي"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/school.py:0
+msgid "School record identifiers cannot be changed."
+msgstr "لا يمكن تغيير معرفات السجل المدرسي."
+
+#. module: mk_edu
+#: model:ir.ui.menu,name:mk_edu.school_menu
+#: model:res.groups.privilege,name:mk_edu.privilege_school
+msgid "Schools"
+msgstr "المدارس"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__score
+msgid "Score"
+msgstr "الدرجة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__seat
+msgid "Seat"
+msgstr "رقم المقعد"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_enrollment_seat
+msgid "Seat already taken."
+msgstr "المقعد محجوز بالفعل."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__section_id
+msgid "Section"
+msgstr "الشعبة"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Section is full."
+msgstr "اكتملت سعة الشعبة."
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.section_action
+#: model:ir.ui.menu,name:mk_edu.section_menu
+msgid "Sections"
+msgstr "الشعب"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_attendance__status
+msgid "Status"
+msgstr "حالة الحضور"
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_student
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__student_id
+msgid "Student"
+msgstr "الطالب"
+
+#. module: mk_edu
+#: model:ir.model,name:mk_edu.model_mk_edu_activity
+msgid "Student activity"
+msgstr "نشاط الطالب"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_student__number
+msgid "Student number"
+msgstr "رقم الطالب"
+
+#. module: mk_edu
+#: model:ir.actions.act_window,name:mk_edu.student_action
+#: model:ir.ui.menu,name:mk_edu.student_menu
+msgid "Students"
+msgstr "الطلاب"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_grade__subject
+msgid "Subject"
+msgstr "المادة"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__teacher_id
+#: model:res.groups,name:mk_edu.group_teacher
+msgid "Teacher"
+msgstr "المعلم"
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__tuition
+msgid "Tuition"
+msgstr "المصروفات الدراسية"
+
+#. module: mk_edu
+#: model:ir.model.constraint,message:mk_edu.constraint_mk_edu_enrollment_amount
+msgid "Tuition cannot be negative."
+msgstr "لا يمكن أن تكون المصروفات سالبة."
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Tuition for %s"
+msgstr "مصروفات دراسية للطالب %s"
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Tuition is locked after enrollment."
+msgstr "لا يمكن تغيير المصروفات بعد تأكيد القيد."
+
+#. module: mk_edu
+#. odoo-python
+#: code:addons/mk_edu/models/enrollment.py:0
+msgid "Use the enrollment actions."
+msgstr "استخدم أزرار القيد."
+
+#. module: mk_edu
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_enrollment__year_id
+#: model:ir.model.fields,field_description:mk_edu.field_mk_edu_section__year_id
+msgid "Year"
+msgstr "العام الدراسي"

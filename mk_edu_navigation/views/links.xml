@@ -1,0 +1,1208 @@
+<odoo>
+  <record id="links_student" model="ir.ui.view">
+    <field name="name">mk.edu.student.school.links</field>
+    <field name="model">mk.edu.student</field>
+    <field name="inherit_id" ref="mk_edu.student_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'exam_attendance'}" invisible="not id or edu_exam_attendance_count &lt; 0">
+            <field name="edu_exam_attendance_count" widget="statinfo" string="حضور الامتحانات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'inquiries'}" invisible="not id or edu_inquiries_count &lt; 0">
+            <field name="edu_inquiries_count" widget="statinfo" string="استفسارات القبول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'enrolled'}" invisible="not id or edu_enrolled_count &lt; 0">
+            <field name="edu_enrolled_count" widget="statinfo" string="القيود"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'presence'}" invisible="not id or edu_presence_count &lt; 0">
+            <field name="edu_presence_count" widget="statinfo" string="الحضور"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'work'}" invisible="not id or edu_work_count &lt; 0">
+            <field name="edu_work_count" widget="statinfo" string="التسليمات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'marks'}" invisible="not id or edu_marks_count &lt; 0">
+            <field name="edu_marks_count" widget="statinfo" string="الدرجات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'admissions'}" invisible="not id or edu_admissions_count &lt; 0">
+            <field name="edu_admissions_count" widget="statinfo" string="القبول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-address-book" context="{'school_link': 'family'}" invisible="not id or edu_family_count &lt; 0">
+            <field name="edu_family_count" widget="statinfo" string="الأسرة والتفويضات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'bills'}" invisible="not id or edu_bills_count &lt; 0">
+            <field name="edu_bills_count" widget="statinfo" string="الفواتير"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-credit-card" context="{'school_link': 'terms'}" invisible="not id or edu_terms_count &lt; 0">
+            <field name="edu_terms_count" widget="statinfo" string="الأقساط"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'skills'}" invisible="not id or edu_skills_count &lt; 0">
+            <field name="edu_skills_count" widget="statinfo" string="المهارات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'achievements'}" invisible="not id or edu_achievements_count &lt; 0">
+            <field name="edu_achievements_count" widget="statinfo" string="الإنجازات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'activities'}" invisible="not id or edu_activities_count &lt; 0">
+            <field name="edu_activities_count" widget="statinfo" string="الأنشطة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'discipline'}" invisible="not id or edu_discipline_count &lt; 0">
+            <field name="edu_discipline_count" widget="statinfo" string="السلوك"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'books'}" invisible="not id or edu_books_count &lt; 0">
+            <field name="edu_books_count" widget="statinfo" string="الإعارات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'library'}" invisible="not id or edu_library_count &lt; 0">
+            <field name="edu_library_count" widget="statinfo" string="المكتبة الرقمية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'placements'}" invisible="not id or edu_placements_count &lt; 0">
+            <field name="edu_placements_count" widget="statinfo" string="فرص التدريب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'applications'}" invisible="not id or edu_applications_count &lt; 0">
+            <field name="edu_applications_count" widget="statinfo" string="طلبات التدريب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-briefcase" context="{'school_link': 'projects'}" invisible="not id or edu_projects_count &lt; 0">
+            <field name="edu_projects_count" widget="statinfo" string="المشروعات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-medkit" context="{'school_link': 'medical'}" invisible="not id or edu_medical_count &lt; 0">
+            <field name="edu_medical_count" widget="statinfo" string="العيادة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-files-o" context="{'school_link': 'papers'}" invisible="not id or edu_papers_count &lt; 0">
+            <field name="edu_papers_count" widget="statinfo" string="المستندات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'rides'}" invisible="not id or edu_rides_count &lt; 0">
+            <field name="edu_rides_count" widget="statinfo" string="النقل"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'stay'}" invisible="not id or edu_stay_count &lt; 0">
+            <field name="edu_stay_count" widget="statinfo" string="السكن"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'meals'}" invisible="not id or edu_meals_count &lt; 0">
+            <field name="edu_meals_count" widget="statinfo" string="الوجبات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'period_roll'}" invisible="not id or edu_period_roll_count &lt; 0">
+            <field name="edu_period_roll_count" widget="statinfo" string="حضور الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'bus_bills'}" invisible="not id or edu_bus_bills_count &lt; 0">
+            <field name="edu_bus_bills_count" widget="statinfo" string="فواتير النقل"/>
+          </button>
+        </div>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <notebook groups="mk_edu.group_manager">
+          <page string="الطوارئ والمكتبة">
+            <group>
+              <field name="emergency_contact"/>
+              <field name="library_card"/>
+            </group>
+          </page>
+          <page string="المهارات">
+            <field name="skill_ids">
+              <list editable="bottom">
+                <field name="category"/>
+                <field name="name"/>
+                <field name="progress" widget="progressbar"/>
+              </list>
+            </field>
+          </page>
+        </notebook>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_teacher" model="ir.ui.view">
+    <field name="name">mk.edu.teacher.school.links</field>
+    <field name="model">mk.edu.teacher</field>
+    <field name="inherit_id" ref="mk_edu_navigation.teacher_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'live'}" invisible="not id or edu_live_count &lt; 0">
+            <field name="edu_live_count" widget="statinfo" string="الاجتماعات المرئية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'faculty_health'}" invisible="not id or edu_faculty_health_count &lt; 0">
+            <field name="edu_faculty_health_count" widget="statinfo" string="عيادة المدرس"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'faculty_loans'}" invisible="not id or edu_faculty_loans_count &lt; 0">
+            <field name="edu_faculty_loans_count" widget="statinfo" string="إعارات المدرس"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'monthly'}" invisible="not id or edu_monthly_count &lt; 0">
+            <field name="edu_monthly_count" widget="statinfo" string="كشوف الشهور"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+            <field name="edu_sections_count" widget="statinfo" string="الشعب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'subjects'}" invisible="not id or edu_subjects_count &lt; 0">
+            <field name="edu_subjects_count" widget="statinfo" string="المواد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-tasks" context="{'school_link': 'tasks'}" invisible="not id or edu_tasks_count &lt; 0">
+            <field name="edu_tasks_count" widget="statinfo" string="التكليفات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'week'}" invisible="not id or edu_week_count &lt; 0">
+            <field name="edu_week_count" widget="statinfo" string="جدول الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-users" context="{'school_link': 'students'}" invisible="not id or edu_students_count &lt; 0">
+            <field name="edu_students_count" widget="statinfo" string="الطلاب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'lessons'}" invisible="not id or edu_lessons_count &lt; 0">
+            <field name="edu_lessons_count" widget="statinfo" string="سجل الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'pending'}" invisible="not id or edu_pending_count &lt; 0">
+            <field name="edu_pending_count" widget="statinfo" string="بانتظار التصحيح"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'courses'}" invisible="not id or edu_courses_count &lt; 0">
+            <field name="edu_courses_count" widget="statinfo" string="المقررات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'library'}" invisible="not id or edu_library_count &lt; 0">
+            <field name="edu_library_count" widget="statinfo" string="المصادر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-briefcase" context="{'school_link': 'projects'}" invisible="not id or edu_projects_count &lt; 0">
+            <field name="edu_projects_count" widget="statinfo" string="الإشراف"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'hr'}" invisible="not id or edu_hr_count &lt; 0">
+            <field name="edu_hr_count" widget="statinfo" string="الموظف"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'meetings'}" invisible="not id or edu_meetings_count &lt; 0">
+            <field name="edu_meetings_count" widget="statinfo" string="اجتماعات الشعب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'period_roll'}" invisible="not id or edu_period_roll_count &lt; 0">
+            <field name="edu_period_roll_count" widget="statinfo" string="حضور الحصص"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_delegation" model="ir.ui.view">
+    <field name="name">mk.edu.delegation.school.links</field>
+    <field name="model">mk.edu.delegation</field>
+    <field name="inherit_id" ref="mk_edu_school.delegation_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-users" context="{'school_link': 'children'}" invisible="not id or edu_children_count &lt; 0">
+            <field name="edu_children_count" widget="statinfo" string="الأبناء المفوضون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-address-book" context="{'school_link': 'access'}" invisible="not id or edu_access_count &lt; 0">
+            <field name="edu_access_count" widget="statinfo" string="التفويضات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'active'}" invisible="not id or edu_active_count &lt; 0">
+            <field name="edu_active_count" widget="statinfo" string="القيود الحالية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'requests'}" invisible="not id or edu_requests_count &lt; 0">
+            <field name="edu_requests_count" widget="statinfo" string="طلبات الأسرة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'fees'}" invisible="not id or edu_fees_count &lt; 0">
+            <field name="edu_fees_count" widget="statinfo" string="فواتير الأسرة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'bus_bills'}" invisible="not id or edu_bus_bills_count &lt; 0">
+            <field name="edu_bus_bills_count" widget="statinfo" string="فواتير النقل"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_admission" model="ir.ui.view">
+    <field name="name">mk.edu.admission.school.links</field>
+    <field name="model">mk.edu.admission</field>
+    <field name="inherit_id" ref="mk_edu_school.admission_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'similar'}" invisible="not id or edu_similar_count &lt; 0">
+            <field name="edu_similar_count" widget="statinfo" string="طلبات مشابهة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-files-o" context="{'school_link': 'files'}" invisible="not id or edu_files_count &lt; 0">
+            <field name="edu_files_count" widget="statinfo" string="المستندات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'seats'}" invisible="not id or edu_seats_count &lt; 0">
+            <field name="edu_seats_count" widget="statinfo" string="قيود الشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'family'}" invisible="not id or edu_family_count &lt; 0">
+            <field name="edu_family_count" widget="statinfo" string="طلبات الأسرة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'enrolled'}" invisible="not id or edu_enrolled_count &lt; 0">
+            <field name="edu_enrolled_count" widget="statinfo" string="القيد الناتج"/>
+          </button>
+        </div>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <notebook>
+          <page string="التعليم السابق">
+            <group>
+              <field name="previous_school"/>
+              <field name="previous_program"/>
+              <field name="previous_result"/>
+            </group>
+          </page>
+          <page string="مصدر التقديم">
+            <group>
+              <field name="intake_origin"/>
+              <field name="intake_referrer" required="intake_origin == 'referral'"/>
+              <field name="intake_campaign"/>
+              <field name="intake_medium"/>
+              <field name="intake_location"/>
+            </group>
+          </page>
+          <page string="المتطلبات">
+            <field name="requirements"/>
+          </page>
+        </notebook>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_section" model="ir.ui.view">
+    <field name="name">mk.edu.section.school.links</field>
+    <field name="model">mk.edu.section</field>
+    <field name="inherit_id" ref="mk_edu.section_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'exam_attendance'}" invisible="not id or edu_exam_attendance_count &lt; 0">
+            <field name="edu_exam_attendance_count" widget="statinfo" string="حضور الامتحانات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'live'}" invisible="not id or edu_live_count &lt; 0">
+            <field name="edu_live_count" widget="statinfo" string="الاجتماعات المرئية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'monthly'}" invisible="not id or edu_monthly_count &lt; 0">
+            <field name="edu_monthly_count" widget="statinfo" string="كشوف الشهور"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'active'}" invisible="not id or edu_active_count &lt; 0">
+            <field name="edu_active_count" widget="statinfo" string="القيود النشطة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-graduation-cap" context="{'school_link': 'teaching'}" invisible="not id or edu_teaching_count &lt; 0">
+            <field name="edu_teaching_count" widget="statinfo" string="المدرس"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'schedule'}" invisible="not id or edu_schedule_count &lt; 0">
+            <field name="edu_schedule_count" widget="statinfo" string="الجدول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-tasks" context="{'school_link': 'tasks'}" invisible="not id or edu_tasks_count &lt; 0">
+            <field name="edu_tasks_count" widget="statinfo" string="التقييمات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'entries'}" invisible="not id or edu_entries_count &lt; 0">
+            <field name="edu_entries_count" widget="statinfo" string="كل طلبات القبول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'draft'}" invisible="not id or edu_draft_count &lt; 0">
+            <field name="edu_draft_count" widget="statinfo" string="التقديم"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'review'}" invisible="not id or edu_review_count &lt; 0">
+            <field name="edu_review_count" widget="statinfo" string="المراجعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'waiting'}" invisible="not id or edu_waiting_count &lt; 0">
+            <field name="edu_waiting_count" widget="statinfo" string="الانتظار"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'accepted'}" invisible="not id or edu_accepted_count &lt; 0">
+            <field name="edu_accepted_count" widget="statinfo" string="المقبولون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'refused'}" invisible="not id or edu_refused_count &lt; 0">
+            <field name="edu_refused_count" widget="statinfo" string="المرفوضون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'grades'}" invisible="not id or edu_grades_count &lt; 0">
+            <field name="edu_grades_count" widget="statinfo" string="تحليل الدرجات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'absence'}" invisible="not id or edu_absence_count &lt; 0">
+            <field name="edu_absence_count" widget="statinfo" string="الغياب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'graduates'}" invisible="not id or edu_graduates_count &lt; 0">
+            <field name="edu_graduates_count" widget="statinfo" string="الخريجون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'notices'}" invisible="not id or edu_notices_count &lt; 0">
+            <field name="edu_notices_count" widget="statinfo" string="الإعلانات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'digital'}" invisible="not id or edu_digital_count &lt; 0">
+            <field name="edu_digital_count" widget="statinfo" string="المصادر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'events'}" invisible="not id or edu_events_count &lt; 0">
+            <field name="edu_events_count" widget="statinfo" string="الفعاليات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'calendar'}" invisible="not id or edu_calendar_count &lt; 0">
+            <field name="edu_calendar_count" widget="statinfo" string="الاجتماعات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-users" context="{'school_link': 'students'}" invisible="not id or edu_students_count &lt; 0">
+            <field name="edu_students_count" widget="statinfo" string="طلاب الشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'period_roll'}" invisible="not id or edu_period_roll_count &lt; 0">
+            <field name="edu_period_roll_count" widget="statinfo" string="حضور الحصص"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_enrollment" model="ir.ui.view">
+    <field name="name">mk.edu.enrollment.school.links</field>
+    <field name="model">mk.edu.enrollment</field>
+    <field name="inherit_id" ref="mk_edu.enrollment_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'attendance'}" invisible="not id or edu_attendance_count &lt; 0">
+            <field name="edu_attendance_count" widget="statinfo" string="الحضور"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'results'}" invisible="not id or edu_results_count &lt; 0">
+            <field name="edu_results_count" widget="statinfo" string="الدرجات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'review'}" invisible="not id or edu_review_count &lt; 0">
+            <field name="edu_review_count" widget="statinfo" string="التظلمات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'tasks'}" invisible="not id or edu_tasks_count &lt; 0">
+            <field name="edu_tasks_count" widget="statinfo" string="التسليمات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'family'}" invisible="not id or edu_family_count &lt; 0">
+            <field name="edu_family_count" widget="statinfo" string="طلبات الأسرة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'loans'}" invisible="not id or edu_loans_count &lt; 0">
+            <field name="edu_loans_count" widget="statinfo" string="الكتب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'transport'}" invisible="not id or edu_transport_count &lt; 0">
+            <field name="edu_transport_count" widget="statinfo" string="اشتراكات النقل"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-briefcase" context="{'school_link': 'projects'}" invisible="not id or edu_projects_count &lt; 0">
+            <field name="edu_projects_count" widget="statinfo" string="المشروعات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'fees'}" invisible="not id or edu_fees_count &lt; 0">
+            <field name="edu_fees_count" widget="statinfo" string="الفاتورة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'meetings'}" invisible="not id or edu_meetings_count &lt; 0">
+            <field name="edu_meetings_count" widget="statinfo" string="فعاليات الشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'period_roll'}" invisible="not id or edu_period_roll_count &lt; 0">
+            <field name="edu_period_roll_count" widget="statinfo" string="حضور الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'bus_bills'}" invisible="not id or edu_bus_bills_count &lt; 0">
+            <field name="edu_bus_bills_count" widget="statinfo" string="فواتير النقل"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_year" model="ir.ui.view">
+    <field name="name">mk.edu.year.school.links</field>
+    <field name="model">mk.edu.year</field>
+    <field name="inherit_id" ref="mk_edu.year_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+            <field name="edu_sections_count" widget="statinfo" string="الشعب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'terms'}" invisible="not id or edu_terms_count &lt; 0">
+            <field name="edu_terms_count" widget="statinfo" string="الفصول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'alumni'}" invisible="not id or edu_alumni_count &lt; 0">
+            <field name="edu_alumni_count" widget="statinfo" string="الخريجون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'quality'}" invisible="not id or edu_quality_count &lt; 0">
+            <field name="edu_quality_count" widget="statinfo" string="الجودة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'events'}" invisible="not id or edu_events_count &lt; 0">
+            <field name="edu_events_count" widget="statinfo" string="فعاليات العام"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list" context="{'school_link': 'intake'}" invisible="not id or edu_intake_count &lt; 0">
+            <field name="edu_intake_count" widget="statinfo" string="طلبات العام"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_term" model="ir.ui.view">
+    <field name="name">mk.edu.term.school.links</field>
+    <field name="model">mk.edu.term</field>
+    <field name="inherit_id" ref="mk_edu_school.term_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'lessons'}" invisible="not id or edu_lessons_count &lt; 0">
+            <field name="edu_lessons_count" widget="statinfo" string="الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+            <field name="edu_sections_count" widget="statinfo" string="شعب العام"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_lesson" model="ir.ui.view">
+    <field name="name">mk.edu.lesson.school.links</field>
+    <field name="model">mk.edu.lesson</field>
+    <field name="inherit_id" ref="mk_edu_school.lesson_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_excused'}" invisible="not id or edu_roll_excused_count &lt; 0">
+            <field name="edu_roll_excused_count" widget="statinfo" string="بعذر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_late'}" invisible="not id or edu_roll_late_count &lt; 0">
+            <field name="edu_roll_late_count" widget="statinfo" string="متأخر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_absent'}" invisible="not id or edu_roll_absent_count &lt; 0">
+            <field name="edu_roll_absent_count" widget="statinfo" string="غائب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_present'}" invisible="not id or edu_roll_present_count &lt; 0">
+            <field name="edu_roll_present_count" widget="statinfo" string="حاضر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'live'}" invisible="not id or edu_live_count &lt; 0">
+            <field name="edu_live_count" widget="statinfo" string="الاجتماعات المرئية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_month'}" invisible="not id or edu_roll_month_count &lt; 0">
+            <field name="edu_roll_month_count" widget="statinfo" string="كشف الشهر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-graduation-cap" context="{'school_link': 'teacher'}" invisible="not id or edu_teacher_count &lt; 0">
+            <field name="edu_teacher_count" widget="statinfo" string="المدرس"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'daily'}" invisible="not id or edu_daily_count &lt; 0">
+            <field name="edu_daily_count" widget="statinfo" string="كشف اليوم"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'roster'}" invisible="not id or edu_roster_count &lt; 0">
+            <field name="edu_roster_count" widget="statinfo" string="المقيدون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'venue'}" invisible="not id or edu_venue_count &lt; 0">
+            <field name="edu_venue_count" widget="statinfo" string="جدول القاعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'period_roll'}" invisible="not id or edu_period_roll_count &lt; 0">
+            <field name="edu_period_roll_count" widget="statinfo" string="حضور الحصص"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_task" model="ir.ui.view">
+    <field name="name">mk.edu.task.school.links</field>
+    <field name="model">mk.edu.task</field>
+    <field name="inherit_id" ref="mk_edu_school.task_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_pending'}" invisible="kind != 'exam' or not id or edu_roll_pending_count &lt; 0">
+            <field name="edu_roll_pending_count" widget="statinfo" string="بانتظار الرصد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_excused'}" invisible="kind != 'exam' or not id or edu_roll_excused_count &lt; 0">
+            <field name="edu_roll_excused_count" widget="statinfo" string="بعذر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_late'}" invisible="kind != 'exam' or not id or edu_roll_late_count &lt; 0">
+            <field name="edu_roll_late_count" widget="statinfo" string="متأخر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_absent'}" invisible="kind != 'exam' or not id or edu_roll_absent_count &lt; 0">
+            <field name="edu_roll_absent_count" widget="statinfo" string="غائب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'roll_present'}" invisible="kind != 'exam' or not id or edu_roll_present_count &lt; 0">
+            <field name="edu_roll_present_count" widget="statinfo" string="حاضر"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'exam_attendance'}" invisible="kind != 'exam' or not id or edu_exam_attendance_count &lt; 0">
+            <field name="edu_exam_attendance_count" widget="statinfo" string="حضور الامتحان"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'answers'}" invisible="not id or edu_answers_count &lt; 0">
+            <field name="edu_answers_count" widget="statinfo" string="التسليمات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'waiting'}" invisible="not id or edu_waiting_count &lt; 0">
+            <field name="edu_waiting_count" widget="statinfo" string="بانتظار التصحيح"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'missing'}" invisible="not id or edu_missing_count &lt; 0 or kind != 'homework'">
+            <field name="edu_missing_count" widget="statinfo" string="لم يسلّموا"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'grades'}" invisible="not id or edu_grades_count &lt; 0">
+            <field name="edu_grades_count" widget="statinfo" string="الرصد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'stats'}" invisible="not id or edu_stats_count &lt; 0">
+            <field name="edu_stats_count" widget="statinfo" string="الإحصائيات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'forms'}" invisible="not id or edu_forms_count &lt; 0 or kind == 'homework'">
+            <field name="edu_forms_count" widget="statinfo" string="نماذج الإجابة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'scans'}" invisible="not id or edu_scans_count &lt; 0 or kind == 'homework'">
+            <field name="edu_scans_count" widget="statinfo" string="أوراق الطلاب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'quiz'}" invisible="not id or edu_quiz_count &lt; 0 or kind != 'quiz'">
+            <field name="edu_quiz_count" widget="statinfo" string="بنك الاختبارات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-clock-o" context="{'school_link': 'past_due'}" invisible="not id or edu_past_due_count &lt; 0">
+            <field name="edu_past_due_count" widget="statinfo" string="تجاوزوا الموعد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list" context="{'school_link': 'unmarked'}" invisible="not id or edu_unmarked_count &lt; 0">
+            <field name="edu_unmarked_count" widget="statinfo" string="دون درجة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check" context="{'school_link': 'attempts'}" invisible="not id or edu_attempts_count &lt; 0">
+            <field name="edu_attempts_count" widget="statinfo" string="المحاولات المكتملة"/>
+          </button>
+        </div>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="تنظيم التقييم">
+          <field name="reviewer_id"/>
+          <field name="exam_session_id" invisible="kind != 'exam'" domain="[('section_id','=',section_id)]"/>
+          <field name="quiz_policy" invisible="kind != 'quiz'"/>
+          <field name="target_ids" widget="many2many_tags" invisible="kind != 'homework'" domain="[('section_id','=',section_id),('state','=','active')]" placeholder="كل الشعبة"/>
+          <field name="grace_days" invisible="kind != 'homework'"/>
+          <field name="extra_tries" invisible="kind != 'homework'"/>
+          <field name="venue_id" invisible="kind == 'homework'"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_submission" model="ir.ui.view">
+    <field name="name">mk.edu.submission.school.links</field>
+    <field name="model">mk.edu.submission</field>
+    <field name="inherit_id" ref="mk_edu_school.submission_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-tasks" context="{'school_link': 'task'}" invisible="not id or edu_task_count &lt; 0">
+            <field name="edu_task_count" widget="statinfo" string="التكليف"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'record'}" invisible="not id or edu_record_count &lt; 0">
+            <field name="edu_record_count" widget="statinfo" string="القيد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'grade'}" invisible="not id or edu_grade_count &lt; 0">
+            <field name="edu_grade_count" widget="statinfo" string="الدرجة"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_attendance" model="ir.ui.view">
+    <field name="name">mk.edu.attendance.school.links</field>
+    <field name="model">mk.edu.attendance</field>
+    <field name="inherit_id" ref="mk_edu.attendance_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'history'}" invisible="not id or edu_history_count &lt; 0">
+            <field name="edu_history_count" widget="statinfo" string="سجل الطالب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'same'}" invisible="not id or edu_same_count &lt; 0">
+            <field name="edu_same_count" widget="statinfo" string="كشف اليوم"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'leave'}" invisible="not id or edu_leave_count &lt; 0">
+            <field name="edu_leave_count" widget="statinfo" string="أعذار اليوم"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_grade" model="ir.ui.view">
+    <field name="name">mk.edu.grade.school.links</field>
+    <field name="model">mk.edu.grade</field>
+    <field name="inherit_id" ref="mk_edu.grade_view_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'results'}" invisible="not id or edu_results_count &lt; 0">
+            <field name="edu_results_count" widget="statinfo" string="درجات القيد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'appeal'}" invisible="not id or edu_appeal_count &lt; 0">
+            <field name="edu_appeal_count" widget="statinfo" string="طلبات المراجعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'answers'}" invisible="not id or edu_answers_count &lt; 0">
+            <field name="edu_answers_count" widget="statinfo" string="الإجابات"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_sheet" model="ir.ui.view">
+    <field name="name">mk.edu.sheet.school.links</field>
+    <field name="model">mk.edu.sheet</field>
+    <field name="inherit_id" ref="mk_edu_ui.sheet_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'scans'}" invisible="not id or edu_scans_count &lt; 0">
+            <field name="edu_scans_count" widget="statinfo" string="الأوراق"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'draft'}" invisible="not id or edu_draft_count &lt; 0">
+            <field name="edu_draft_count" widget="statinfo" string="بانتظار المسح"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'review'}" invisible="not id or edu_review_count &lt; 0">
+            <field name="edu_review_count" widget="statinfo" string="للمراجعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'ready'}" invisible="not id or edu_ready_count &lt; 0">
+            <field name="edu_ready_count" widget="statinfo" string="جاهزة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-qrcode" context="{'school_link': 'posted'}" invisible="not id or edu_posted_count &lt; 0">
+            <field name="edu_posted_count" widget="statinfo" string="تم الرصد"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_scan" model="ir.ui.view">
+    <field name="name">mk.edu.scan.school.links</field>
+    <field name="model">mk.edu.scan</field>
+    <field name="inherit_id" ref="mk_edu_omr.scan_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'sheet'}" invisible="not id or edu_sheet_count &lt; 0">
+            <field name="edu_sheet_count" widget="statinfo" string="النموذج"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'grade'}" invisible="not id or edu_grade_count &lt; 0">
+            <field name="edu_grade_count" widget="statinfo" string="الدرجة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'submission'}" invisible="not id or edu_submission_count &lt; 0">
+            <field name="edu_submission_count" widget="statinfo" string="التسليم"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_campus" model="ir.ui.view">
+    <field name="name">mk.edu.campus.school.links</field>
+    <field name="model">mk.edu.campus</field>
+    <field name="inherit_id" ref="mk_edu_school.campus_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'subjects'}" invisible="not id or edu_subjects_count &lt; 0">
+            <field name="edu_subjects_count" widget="statinfo" string="المواد المجدولة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'profiles'}" invisible="not id or edu_profiles_count &lt; 0">
+            <field name="edu_profiles_count" widget="statinfo" string="ملفات الطلاب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'courses'}" invisible="not id or edu_courses_count &lt; 0">
+            <field name="edu_courses_count" widget="statinfo" string="المقررات المستخدمة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'branches'}" invisible="not id or edu_branches_count &lt; 0">
+            <field name="edu_branches_count" widget="statinfo" string="الفروع التابعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'rooms'}" invisible="not id or edu_rooms_count &lt; 0">
+            <field name="edu_rooms_count" widget="statinfo" string="المرافق"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+            <field name="edu_sections_count" widget="statinfo" string="الشعب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'students'}" invisible="not id or edu_students_count &lt; 0">
+            <field name="edu_students_count" widget="statinfo" string="القيود النشطة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-graduation-cap" context="{'school_link': 'teachers'}" invisible="not id or edu_teachers_count &lt; 0">
+            <field name="edu_teachers_count" widget="statinfo" string="المدرسون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'lessons'}" invisible="not id or edu_lessons_count &lt; 0">
+            <field name="edu_lessons_count" widget="statinfo" string="الحصص"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'quality'}" invisible="not id or edu_quality_count &lt; 0">
+            <field name="edu_quality_count" widget="statinfo" string="مراجعات الجودة"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_room" model="ir.ui.view">
+    <field name="name">mk.edu.room.school.links</field>
+    <field name="model">mk.edu.room</field>
+    <field name="inherit_id" ref="mk_edu_school.room_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'subrooms'}" invisible="not id or edu_subrooms_count &lt; 0">
+            <field name="edu_subrooms_count" widget="statinfo" string="المرافق الفرعية"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'schedule'}" invisible="not id or edu_schedule_count &lt; 0 or kind != 'class'">
+            <field name="edu_schedule_count" widget="statinfo" string="الحجوزات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-tasks" context="{'school_link': 'exams'}" invisible="not id or edu_exams_count &lt; 0 or kind != 'class'">
+            <field name="edu_exams_count" widget="statinfo" string="الاختبارات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'beds'}" invisible="not id or edu_beds_count &lt; 0 or kind != 'bed'">
+            <field name="edu_beds_count" widget="statinfo" string="الإقامة الحالية"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_trip" model="ir.ui.view">
+    <field name="name">mk.edu.trip.school.links</field>
+    <field name="model">mk.edu.trip</field>
+    <field name="inherit_id" ref="mk_edu_school.trip_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'riders'}" invisible="not id or edu_riders_count &lt; 0">
+            <field name="edu_riders_count" widget="statinfo" string="الركاب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'awaiting'}" invisible="not id or edu_awaiting_count &lt; 0">
+            <field name="edu_awaiting_count" widget="statinfo" string="المحجوز"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'boarded'}" invisible="not id or edu_boarded_count &lt; 0">
+            <field name="edu_boarded_count" widget="statinfo" string="على الحافلة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'delivered'}" invisible="not id or edu_delivered_count &lt; 0">
+            <field name="edu_delivered_count" widget="statinfo" string="تم التسليم"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'contracts'}" invisible="not id or edu_contracts_count &lt; 0">
+            <field name="edu_contracts_count" widget="statinfo" string="اشتراكات الحافلة"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_passenger" model="ir.ui.view">
+    <field name="name">mk.edu.passenger.school.links</field>
+    <field name="model">mk.edu.passenger</field>
+    <field name="inherit_id" ref="mk_edu_school.passenger_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'journey'}" invisible="not id or edu_journey_count &lt; 0">
+            <field name="edu_journey_count" widget="statinfo" string="الرحلة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bus" context="{'school_link': 'rides'}" invisible="not id or edu_rides_count &lt; 0">
+            <field name="edu_rides_count" widget="statinfo" string="رحلات القيد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-address-book" context="{'school_link': 'permits'}" invisible="not id or edu_permits_count &lt; 0">
+            <field name="edu_permits_count" widget="statinfo" string="مفوضو الاستلام"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_book" model="ir.ui.view">
+    <field name="name">mk.edu.book.school.links</field>
+    <field name="model">mk.edu.book</field>
+    <field name="inherit_id" ref="mk_edu_school.book_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'all'}" invisible="not id or edu_all_count &lt; 0">
+            <field name="edu_all_count" widget="statinfo" string="الإعارات"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'open'}" invisible="not id or edu_open_count &lt; 0">
+            <field name="edu_open_count" widget="statinfo" string="معار"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'overdue'}" invisible="not id or edu_overdue_count &lt; 0">
+            <field name="edu_overdue_count" widget="statinfo" string="متأخر"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_loan" model="ir.ui.view">
+    <field name="name">mk.edu.loan.school.links</field>
+    <field name="model">mk.edu.loan</field>
+    <field name="inherit_id" ref="mk_edu_school.loan_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'book'}" invisible="not id or edu_book_count &lt; 0">
+            <field name="edu_book_count" widget="statinfo" string="النسخة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-book" context="{'school_link': 'others'}" invisible="not id or edu_others_count &lt; 0">
+            <field name="edu_others_count" widget="statinfo" string="إعارات القيد"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_resource" model="ir.ui.view">
+    <field name="name">mk.edu.resource.school.links</field>
+    <field name="model">mk.edu.resource</field>
+    <field name="inherit_id" ref="mk_edu_school.resource_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'published'}" invisible="not id or edu_published_count &lt; 0">
+            <field name="edu_published_count" widget="statinfo" string="متاح للشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'category'}" invisible="not id or edu_category_count &lt; 0">
+            <field name="edu_category_count" widget="statinfo" string="نفس التصنيف"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_notice" model="ir.ui.view">
+    <field name="name">mk.edu.notice.school.links</field>
+    <field name="model">mk.edu.notice</field>
+    <field name="inherit_id" ref="mk_edu_school.notice_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'students'}" invisible="not id or edu_students_count &lt; 0">
+            <field name="edu_students_count" widget="statinfo" string="المقيدون"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'all'}" invisible="not id or edu_all_count &lt; 0">
+            <field name="edu_all_count" widget="statinfo" string="إعلانات الشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check" context="{'school_link': 'receipts'}" invisible="not id or edu_receipts_count &lt; 0">
+            <field name="edu_receipts_count" widget="statinfo" string="تأكيدات الاطلاع"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_care" model="ir.ui.view">
+    <field name="name">mk.edu.care.school.links</field>
+    <field name="model">mk.edu.care</field>
+    <field name="inherit_id" ref="mk_edu_school.care_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'open'}" invisible="not id or edu_open_count &lt; 0">
+            <field name="edu_open_count" widget="statinfo" string="طلبات القيد المفتوحة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-comments" context="{'school_link': 'history'}" invisible="not id or edu_history_count &lt; 0">
+            <field name="edu_history_count" widget="statinfo" string="سجل المتابعة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar-check-o" context="{'school_link': 'attendance'}" invisible="not id or edu_attendance_count &lt; 0">
+            <field name="edu_attendance_count" widget="statinfo" string="حضور اليوم المحدد"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_project" model="ir.ui.view">
+    <field name="name">mk.edu.project.school.links</field>
+    <field name="model">mk.edu.project</field>
+    <field name="inherit_id" ref="mk_edu_ui.project_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'reports'}" invisible="not id or edu_reports_count &lt; 0">
+            <field name="edu_reports_count" widget="statinfo" string="تقارير التقدم"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'extensions'}" invisible="not id or edu_extensions_count &lt; 0">
+            <field name="edu_extensions_count" widget="statinfo" string="طلبات التمديد"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-graduation-cap" context="{'school_link': 'teacher'}" invisible="not id or edu_teacher_count &lt; 0">
+            <field name="edu_teacher_count" widget="statinfo" string="المشرف"/>
+          </button>
+        </div>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="لجنة المناقشة">
+          <field name="committee_ids" widget="many2many_tags"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_placement" model="ir.ui.view">
+    <field name="name">mk.edu.placement.school.links</field>
+    <field name="model">mk.edu.placement</field>
+    <field name="inherit_id" ref="mk_edu_ui.placement_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'requests'}" invisible="not id or edu_requests_count &lt; 0">
+            <field name="edu_requests_count" widget="statinfo" string="طلبات التدريب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-users" context="{'school_link': 'accepted'}" invisible="not id or edu_accepted_count &lt; 0">
+            <field name="edu_accepted_count" widget="statinfo" string="المتدربون"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_document" model="ir.ui.view">
+    <field name="name">mk.edu.document.school.links</field>
+    <field name="model">mk.edu.document</field>
+    <field name="inherit_id" ref="mk_edu_ui.document_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-users" context="{'school_link': 'student'}" invisible="not id or edu_student_count &lt; 0">
+            <field name="edu_student_count" widget="statinfo" string="ملف الطالب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-inbox" context="{'school_link': 'request'}" invisible="not id or edu_request_count &lt; 0">
+            <field name="edu_request_count" widget="statinfo" string="طلب القبول"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-files-o" context="{'school_link': 'related'}" invisible="not id or edu_related_count &lt; 0">
+            <field name="edu_related_count" widget="statinfo" string="وثائق مرتبطة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'expiring'}" invisible="not id or edu_expiring_count &lt; 0">
+            <field name="edu_expiring_count" widget="statinfo" string="تنتهي خلال شهر"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_quality" model="ir.ui.view">
+    <field name="name">mk.edu.quality.school.links</field>
+    <field name="model">mk.edu.quality</field>
+    <field name="inherit_id" ref="mk_edu_school.quality_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'campus'}" invisible="not id or edu_campus_count &lt; 0">
+            <field name="edu_campus_count" widget="statinfo" string="مراجعات الفرع"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'year'}" invisible="not id or edu_year_count &lt; 0">
+            <field name="edu_year_count" widget="statinfo" string="مراجعات العام"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_review" model="ir.ui.view">
+    <field name="name">mk.edu.review.school.links</field>
+    <field name="model">mk.edu.review</field>
+    <field name="inherit_id" ref="mk_edu_school.review_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-bar-chart" context="{'school_link': 'grade'}" invisible="not id or edu_grade_count &lt; 0">
+            <field name="edu_grade_count" widget="statinfo" string="الدرجة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'history'}" invisible="not id or edu_history_count &lt; 0">
+            <field name="edu_history_count" widget="statinfo" string="المراجعات"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_meal" model="ir.ui.view">
+    <field name="name">mk.edu.meal.school.links</field>
+    <field name="model">mk.edu.meal</field>
+    <field name="inherit_id" ref="mk_edu_school.meal_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'orders'}" invisible="not id or edu_orders_count &lt; 0">
+            <field name="edu_orders_count" widget="statinfo" string="وجبات القيد"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_stay" model="ir.ui.view">
+    <field name="name">mk.edu.stay.school.links</field>
+    <field name="model">mk.edu.stay</field>
+    <field name="inherit_id" ref="mk_edu_school.stay_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'beds'}" invisible="not id or edu_beds_count &lt; 0">
+            <field name="edu_beds_count" widget="statinfo" string="شاغلو الغرفة"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_clinic" model="ir.ui.view">
+    <field name="name">mk.edu.clinic.school.links</field>
+    <field name="model">mk.edu.clinic</field>
+    <field name="inherit_id" ref="mk_edu_school.clinic_form"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-medkit" context="{'school_link': 'visits'}" invisible="not id or edu_visits_count &lt; 0">
+            <field name="edu_visits_count" widget="statinfo" string="الزيارات"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_hr_employee" model="ir.ui.view">
+    <field name="name">hr.employee.school.links</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="mk_edu_ui.people_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'staff_rides'}" invisible="not id or edu_staff_rides_count &lt; 0">
+            <field name="edu_staff_rides_count" widget="statinfo" string="نقل الموظف"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-graduation-cap" context="{'school_link': 'teachers'}" invisible="not id or edu_teachers_count &lt; 0">
+          <field name="edu_teachers_count" widget="statinfo" string="الملف الأكاديمي"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+          <field name="edu_sections_count" widget="statinfo" string="الشعب"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_fleet_vehicle" model="ir.ui.view">
+    <field name="name">fleet.vehicle.school.links</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="mk_edu_ui.fleet_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'routes'}" invisible="not id or edu_routes_count &lt; 0">
+            <field name="edu_routes_count" widget="statinfo" string="خطوط النقل"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'staff_rides'}" invisible="not id or edu_staff_rides_count &lt; 0">
+            <field name="edu_staff_rides_count" widget="statinfo" string="نقل الموظفين"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'trips'}" invisible="not id or edu_trips_count &lt; 0">
+          <field name="edu_trips_count" widget="statinfo" string="الرحلات المدرسية"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'contracts'}" invisible="not id or edu_contracts_count &lt; 0">
+          <field name="edu_contracts_count" widget="statinfo" string="الاشتراكات"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_event_event" model="ir.ui.view">
+    <field name="name">event.event.school.links</field>
+    <field name="model">event.event</field>
+    <field name="inherit_id" ref="mk_edu_ui.events_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'expected'}" invisible="not id or edu_expected_count &lt; 0">
+            <field name="edu_expected_count" widget="statinfo" string="بانتظار الحضور"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'checked_in'}" invisible="not id or edu_checked_in_count &lt; 0">
+            <field name="edu_checked_in_count" widget="statinfo" string="الحضور الفعلي"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'roster'}" invisible="not id or edu_roster_count &lt; 0">
+          <field name="edu_roster_count" widget="statinfo" string="طلاب الشعبة"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'school'}" invisible="not id or edu_school_count &lt; 0">
+          <field name="edu_school_count" widget="statinfo" string="الشعبة"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group groups="mk_edu.group_manager">
+          <field name="school_section_id"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_slide_channel" model="ir.ui.view">
+    <field name="name">slide.channel.school.links</field>
+    <field name="model">slide.channel</field>
+    <field name="inherit_id" ref="mk_edu_ui.courses_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-calendar" context="{'school_link': 'lessons'}" invisible="not id or edu_lessons_count &lt; 0">
+          <field name="edu_lessons_count" widget="statinfo" string="الحصص المدرسية"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'sections'}" invisible="not id or edu_sections_count &lt; 0">
+          <field name="edu_sections_count" widget="statinfo" string="الشعب"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_survey_survey" model="ir.ui.view">
+    <field name="name">survey.survey.school.links</field>
+    <field name="model">survey.survey</field>
+    <field name="inherit_id" ref="mk_edu_ui.surveys_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-tasks" context="{'school_link': 'tasks'}" invisible="not id or edu_tasks_count &lt; 0">
+          <field name="edu_tasks_count" widget="statinfo" string="الاختبارات المدرسية"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check-square-o" context="{'school_link': 'submissions'}" invisible="not id or edu_submissions_count &lt; 0">
+          <field name="edu_submissions_count" widget="statinfo" string="التسليمات"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_calendar_event" model="ir.ui.view">
+    <field name="name">calendar.event.school.links</field>
+    <field name="model">calendar.event</field>
+    <field name="inherit_id" ref="mk_edu_ui.meetings_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-sitemap" context="{'school_link': 'school'}" invisible="not id or edu_school_count &lt; 0">
+            <field name="edu_school_count" widget="statinfo" string="الشعبة"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-id-card" context="{'school_link': 'roster'}" invisible="not id or edu_roster_count &lt; 0">
+            <field name="edu_roster_count" widget="statinfo" string="طلاب الشعبة"/>
+          </button>
+        </div>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group groups="mk_edu.group_manager">
+          <field name="school_section_id"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_account_journal" model="ir.ui.view">
+    <field name="name">account.journal.school.links</field>
+    <field name="model">account.journal</field>
+    <field name="inherit_id" ref="mk_edu_ui.accounts_details"/>
+    <field name="priority">95</field>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'bus_charges'}" invisible="not id or edu_bus_charges_count &lt; 0">
+            <field name="edu_bus_charges_count" widget="statinfo" string="فواتير نقل الطلاب"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-list-alt" context="{'school_link': 'staff_charges'}" invisible="not id or edu_staff_charges_count &lt; 0">
+            <field name="edu_staff_charges_count" widget="statinfo" string="فواتير نقل الموظفين"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'tuition'}" invisible="not id or edu_tuition_count &lt; 0">
+          <field name="edu_tuition_count" widget="statinfo" string="فواتير المدرسة"/>
+        </button>
+        <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'due'}" invisible="not id or edu_due_count &lt; 0">
+          <field name="edu_due_count" widget="statinfo" string="غير المسدد"/>
+        </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-check" context="{'school_link': 'settled'}" invisible="not id or edu_settled_count &lt; 0">
+            <field name="edu_settled_count" widget="statinfo" string="مسدد بالكامل"/>
+          </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="links_agreement" model="ir.ui.view">
+    <field name="name">mk.edu.agreement.school.links</field>
+    <field name="model">mk.edu.agreement</field>
+    <field name="inherit_id" ref="agreement_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <div class="oe_button_box" name="button_box">
+          <button type="object" class="oe_stat_button" icon="fa-id-card" name="action_school_link" context="{'school_link':'student'}" invisible="not id or edu_student_count &lt; 0">
+            <field name="edu_student_count" widget="statinfo" string="القيد"/>
+          </button>
+          <button type="object" class="oe_stat_button" icon="fa-bus" name="action_school_link" context="{'school_link':'passengers'}" invisible="not id or edu_passengers_count &lt; 0">
+            <field name="edu_passengers_count" widget="statinfo" string="رحلات الاشتراك"/>
+          </button>
+          <button name="action_school_link" type="object" class="oe_stat_button" icon="fa-money" context="{'school_link': 'bus_bills'}" invisible="not id or edu_bus_bills_count &lt; 0">
+            <field name="edu_bus_bills_count" widget="statinfo" string="فواتير النقل"/>
+          </button>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <template id="read_notice" inherit_id="mk_edu_school.school_portal">
+    <xpath expr="//article[@t-as='n'][@t-foreach]" position="inside">
+      <t t-if="c.get('receipt_rows')">
+        <small t-if="c['receipt_rows'][n_index][1]" class="text-success">تم تأكيد الاطلاع</small>
+        <form t-else="" action="/my/school/ack" method="post">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <input type="hidden" name="enrollment" t-att-value="c['id']"/>
+          <input type="hidden" name="notice" t-att-value="c['receipt_rows'][n_index][0]"/>
+          <button type="submit" class="btn btn-primary btn-sm">تأكيد الاطلاع</button>
+        </form>
+      </t>
+    </xpath>
+  </template>
+  <record id="receipt_list" model="ir.ui.view">
+    <field name="name">mk.edu.receipt.list</field>
+    <field name="model">mk.edu.receipt</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0"><field name="notice_id"/><field name="enrollment_id"/><field name="partner_id"/><field name="create_date" string="وقت التأكيد"/></list>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,172 @@
+<odoo>
+    <record id="staff_form" model="ir.ui.view">
+        <field name="name">mk.edu.staff.ride.form</field>
+        <field name="model">mk.edu.staff.ride</field>
+        <field name="arch" type="xml">
+            <form class="mk_school">
+                <header>
+                    <button name="action_accept" type="object" string="تأكيد الاشتراك" class="btn-primary" invisible="state != 'draft'" confirm="حجز المقعد وإنشاء مسودة فاتورة للموظف إذا كان الاشتراك مدفوعًا؟"/>
+                    <button name="action_reject" type="object" string="رفض" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet><group>
+                    <field name="route_id" readonly="id"/>
+                    <field name="employee_id" readonly="id"/>
+                    <field name="pickup_point" readonly="state != 'draft'"/>
+                    <field name="currency_id" invisible="1"/><field name="amount"/>
+                    <field name="invoice_id" groups="account.group_account_invoice"/>
+                </group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="staff_list" model="ir.ui.view">
+        <field name="name">mk.edu.staff.ride.list</field>
+        <field name="model">mk.edu.staff.ride</field>
+        <field name="arch" type="xml">
+            <list><field name="employee_id"/><field name="route_id"/><field name="pickup_point"/><field name="state"/><field name="invoice_id" groups="account.group_account_invoice"/></list>
+        </field>
+    </record>
+    <record id="staff_action" model="ir.actions.act_window">
+        <field name="name">نقل الموظفين</field><field name="res_model">mk.edu.staff.ride</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="staff_menu" parent="mk_edu_school.transport" action="staff_action" sequence="8" groups="mk_edu.group_manager"/>
+    <record id="month_section" model="ir.ui.view">
+        <field name="name">mk.edu.section.roll</field><field name="model">mk.edu.section</field>
+        <field name="inherit_id" ref="links_section"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="متابعة الحصص" groups="mk_edu.group_manager">
+                    <field name="monthly_roll"/>
+                    <button name="action_month" type="object" string="فتح أو إنشاء كشف الشهر الحالي" invisible="not id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="roll_open" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.saved</field><field name="model">mk.edu.lesson</field>
+        <field name="inherit_id" ref="lesson_roll"/>
+        <field name="arch" type="xml">
+            <button name="action_period_roll" position="before">
+                <button name="action_saved_marks" type="object" string="عرض الحضور المسجل" invisible="not id"/>
+            </button>
+        </field>
+    </record>
+    <record id="month_form" model="ir.ui.view">
+        <field name="name">mk.edu.roll.month.form</field><field name="model">mk.edu.roll.month</field>
+        <field name="arch" type="xml">
+            <form class="mk_school">
+                <header><button name="action_marks" type="object" string="الحضور المسجل" class="btn-primary" invisible="not id"/></header>
+                <sheet>
+                    <group><field name="section_id" readonly="id"/><field name="month" readonly="id"/>
+                        <field name="lesson_count"/><field name="missing"/>
+                    </group>
+                    <p>النواقص محسوبة للطلاب النشطين حاليًا حتى اليوم. افتح الحصة لمراجعتها قبل التحضير.</p>
+                    <field name="lesson_ids" readonly="1"><list>
+                        <field name="date"/><field name="period"/><field name="name"/><field name="teacher_id"/>
+                        <field name="pending_count"/><button name="action_saved_marks" type="object" string="الكشف"/>
+                    </list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="month_list" model="ir.ui.view">
+        <field name="name">mk.edu.roll.month.list</field><field name="model">mk.edu.roll.month</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="missing &gt; 0"><field name="month"/><field name="section_id"/><field name="lesson_count"/><field name="missing"/></list>
+        </field>
+    </record>
+    <record id="month_action" model="ir.actions.act_window">
+        <field name="name">كشوف الحصص الشهرية</field><field name="res_model">mk.edu.roll.month</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="month_menu" parent="mk_edu_school.academic" action="month_action" sequence="13"/>
+    <data noupdate="1">
+        <record id="month_cron" model="ir.cron">
+            <field name="name">المدرسة · تجهيز كشوف الحصص الشهرية</field>
+            <field name="model_id" ref="mk_edu.model_mk_edu_section"/>
+            <field name="state">code</field><field name="code">model._generate_months()</field>
+            <field name="interval_number">1</field><field name="interval_type">days</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+    </data>
+    <record id="faculty_loan_form" model="ir.ui.view">
+        <field name="name">mk.edu.loan.faculty</field><field name="model">mk.edu.loan</field>
+        <field name="inherit_id" ref="links_loan"/>
+        <field name="arch" type="xml">
+            <field name="enrollment_id" position="attributes">
+                <attribute name="required">not faculty_id</attribute>
+                <attribute name="readonly">id or faculty_id</attribute>
+            </field>
+            <field name="enrollment_id" position="after">
+                <field name="faculty_id" required="not enrollment_id" readonly="id or enrollment_id"/>
+            </field>
+        </field>
+    </record>
+    <record id="faculty_loan_list" model="ir.ui.view">
+        <field name="name">mk.edu.loan.faculty.list</field><field name="model">mk.edu.loan</field>
+        <field name="inherit_id" ref="mk_edu_school.loan_list"/>
+        <field name="arch" type="xml">
+            <field name="enrollment_id" position="after"><field name="faculty_id"/></field>
+        </field>
+    </record>
+    <record id="faculty_visit_form" model="ir.ui.view">
+        <field name="name">mk.edu.faculty.visit.form</field><field name="model">mk.edu.faculty.visit</field>
+        <field name="arch" type="xml">
+            <form class="mk_school">
+                <header>
+                    <button name="action_close" string="إغلاق الزيارة" type="object" class="btn-primary" invisible="not id or state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet><group>
+                    <field name="user_id" readonly="id"/><field name="date" readonly="id"/>
+                    <field name="note" readonly="state == 'done'"/><field name="followup" readonly="state == 'done'"/>
+                </group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="faculty_visit_list" model="ir.ui.view">
+        <field name="name">mk.edu.faculty.visit.list</field><field name="model">mk.edu.faculty.visit</field>
+        <field name="arch" type="xml">
+            <list><field name="date"/><field name="user_id"/><field name="state"/></list>
+        </field>
+    </record>
+    <record id="faculty_visit_action" model="ir.actions.act_window">
+        <field name="name">زيارات المدرسين</field><field name="res_model">mk.edu.faculty.visit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="faculty_visit_menu" parent="mk_edu_school.clinic_root" action="faculty_visit_action" sequence="21" groups="mk_edu_school.group_clinic"/>
+    <record id="faculty_cards" model="ir.ui.view">
+        <field name="name">mk.edu.loan.faculty.cards</field><field name="model">mk.edu.loan</field>
+        <field name="inherit_id" ref="mk_edu_ui.loan_cards"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='enrollment_id']/.." position="replace">
+                <div class="mk_line" t-if="record.faculty_id.raw_value">
+                    <span>المدرس</span><field name="faculty_id"/>
+                </div>
+                <div class="mk_line" t-else="">
+                    <span>قيد الطالب</span><field name="enrollment_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="faculty_search" model="ir.ui.view">
+        <field name="name">mk.edu.loan.faculty.search</field><field name="model">mk.edu.loan</field>
+        <field name="inherit_id" ref="mk_edu_ui.loan_search"/>
+        <field name="arch" type="xml">
+            <field name="enrollment_id" position="after"><field name="faculty_id"/></field>
+            <filter name="today" position="before">
+                <filter name="faculty_only" string="إعارات المدرسين" domain="[('faculty_id','!=',False)]"/>
+                <filter name="students_only" string="إعارات الطلاب" domain="[('enrollment_id','!=',False)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+    <record id="faculty_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.loan.faculty.calendar</field><field name="model">mk.edu.loan</field>
+        <field name="inherit_id" ref="mk_edu_ui.loan_calendar"/>
+        <field name="arch" type="xml">
+            <field name="enrollment_id" position="after"><field name="faculty_id"/></field>
+        </field>
+    </record>
+</odoo>

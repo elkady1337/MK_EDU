@@ -1,0 +1,3177 @@
+<odoo>
+    <record id="admission_cards" model="ir.ui.view">
+        <field name="name">mk.edu.admission.admission_cards</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_admission" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="inbox" role="img" aria-label="طلبات الالتحاق"/>
+                                <div>
+                                    <small>طلبات الالتحاق</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>رقم الملف</span>
+                                <field name="number"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المقابلة</span>
+                                <field name="interview"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="admission_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.admission.admission_calendar</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <calendar string="طلبات الالتحاق" date_start="interview" mode="month" color="section_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="number"/>
+                <field name="section_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="admission_search" model="ir.ui.view">
+        <field name="name">mk.edu.admission.admission_search</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="number"/>
+                <field name="section_id"/>
+                <field name="state"/>
+                <filter name="period" date="interview" string="الفترة"/>
+                <separator/>
+                <filter name="review" string="قيد المراجعة" domain="[('state','=','review')]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="section_id" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="admission_form" model="ir.ui.view">
+        <field name="name">mk.edu.admission.admission_form</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_admission" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="inbox" role="img" aria-label="طلبات الالتحاق"/>
+                    <div>
+                        <span>طلبات الالتحاق</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.admission_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="admission_list" model="ir.ui.view">
+        <field name="name">mk.edu.admission.admission_list</field>
+        <field name="model">mk.edu.admission</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_admission" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.admission_list"/>
+    </record>
+    <record id="mk_edu_school.admission_action" model="ir.actions.act_window">
+        <field name="name">طلبات الالتحاق</field>
+        <field name="res_model">mk.edu.admission</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="admission_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ابدأ بتسجيل ملف المتقدم وتحديد الشعبة المطلوبة</p>
+        </field>
+    </record>
+    <record id="student_cards" model="ir.ui.view">
+        <field name="name">mk.edu.student.student_cards</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_student" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <field name="photo" widget="image" class="mk_photo" options="{'size':[56,56]}"/>
+                                <div>
+                                    <small>ملفات الطلاب</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>رقم الملف</span>
+                                <field name="number"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>بالإنجليزية</span>
+                                <field name="english_name"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الميلاد</span>
+                                <field name="birth_date"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu.enrollment_action)d" context="{'search_default_student_id':id,'default_student_id':id}" class="btn btn-link" string="القيود" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="student_search" model="ir.ui.view">
+        <field name="name">mk.edu.student.student_search</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="number"/>
+                <group>
+                    <filter name="by_number" string="رقم الملف" context="{'group_by':'number'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="student_form" model="ir.ui.view">
+        <field name="name">mk.edu.student.student_form</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_student" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="person" role="img" aria-label="ملفات الطلاب"/>
+                    <div>
+                        <span>ملفات الطلاب</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <field name="photo" widget="image" class="oe_avatar"/>
+                <button type="action" name="%(mk_edu.enrollment_action)d" context="{'search_default_student_id':id,'default_student_id':id}" class="btn btn-link" string="القيود" invisible="not id"/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.student_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="student_list" model="ir.ui.view">
+        <field name="name">mk.edu.student.student_list</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_student" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.student_view_list"/>
+    </record>
+    <record id="mk_edu.student_action" model="ir.actions.act_window">
+        <field name="name">ملفات الطلاب</field>
+        <field name="res_model">mk.edu.student</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="student_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف بيانات الطالب وصورته وولي الأمر</p>
+        </field>
+    </record>
+    <record id="section_cards" model="ir.ui.view">
+        <field name="name">mk.edu.section.section_cards</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_section" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="account_tree" role="img" aria-label="الشعب الدراسية"/>
+                                <div>
+                                    <small>الشعب الدراسية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>العام</span>
+                                <field name="year_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المعلم</span>
+                                <field name="teacher_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>مستخدم</span>
+                                <field name="occupied"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>متاح</span>
+                                <field name="remaining"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu.enrollment_action)d" context="{'search_default_section_id':id,'default_section_id':id}" class="btn btn-link" string="القيود" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="section_search" model="ir.ui.view">
+        <field name="name">mk.edu.section.section_search</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="teacher_id"/>
+                <field name="campus_id"/>
+                <group>
+                    <filter name="by_year_id" string="العام" context="{'group_by':'year_id'}"/>
+                    <filter name="by_campus_id" string="الفرع" context="{'group_by':'campus_id'}"/>
+                    <filter name="by_teacher_id" string="المعلم" context="{'group_by':'teacher_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="section_form" model="ir.ui.view">
+        <field name="name">mk.edu.section.section_form</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_section" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="account_tree" role="img" aria-label="الشعب الدراسية"/>
+                    <div>
+                        <span>الشعب الدراسية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <button type="action" name="%(mk_edu.enrollment_action)d" context="{'search_default_section_id':id,'default_section_id':id}" class="btn btn-link" string="القيود" invisible="not id"/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.section_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="section_list" model="ir.ui.view">
+        <field name="name">mk.edu.section.section_list</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_section" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.section_view_list"/>
+    </record>
+    <record id="mk_edu.section_action" model="ir.actions.act_window">
+        <field name="name">الشعب الدراسية</field>
+        <field name="res_model">mk.edu.section</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="section_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ شعبة وحدد سعتها ومعلمها</p>
+        </field>
+    </record>
+    <record id="enrollment_cards" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.enrollment_cards</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_enrollment" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="school" role="img" aria-label="القيود الدراسية"/>
+                                <div>
+                                    <small>القيود الدراسية</small>
+                                    <strong>
+                                        <field name="student_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>العام</span>
+                                <field name="year_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المقعد</span>
+                                <field name="seat"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="enrollment_search" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.enrollment_search</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="section_id"/>
+                <field name="year_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <separator/>
+                <filter name="published" string="النتائج المنشورة" domain="[('published','=',True)]"/>
+                <group>
+                    <filter name="by_year_id" string="العام" context="{'group_by':'year_id'}"/>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="enrollment_form" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.enrollment_form</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_enrollment" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="school" role="img" aria-label="القيود الدراسية"/>
+                    <div>
+                        <span>القيود الدراسية</span>
+                        <h2>
+                            <field name="student_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.enrollment_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="enrollment_list" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.enrollment_list</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_enrollment" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.enrollment_view_list"/>
+    </record>
+    <record id="mk_edu.enrollment_action" model="ir.actions.act_window">
+        <field name="name">القيود الدراسية</field>
+        <field name="res_model">mk.edu.enrollment</field>
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
+        <field name="search_view_id" ref="enrollment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الطالب والشعبة لبدء القيد</p>
+        </field>
+    </record>
+    <record id="year_cards" model="ir.ui.view">
+        <field name="name">mk.edu.year.year_cards</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_year" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="calendar_today" role="img" aria-label="الأعوام الدراسية"/>
+                                <div>
+                                    <small>الأعوام الدراسية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>البداية</span>
+                                <field name="date_start"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النهاية</span>
+                                <field name="date_end"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="year_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.year.year_calendar</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <calendar string="الأعوام الدراسية" date_start="date_start" mode="month" color="name" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="date_end"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="year_search" model="ir.ui.view">
+        <field name="name">mk.edu.year.year_search</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="today" string="اليوم" domain="[('date_start', '=', context_today().strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+    <record id="year_form" model="ir.ui.view">
+        <field name="name">mk.edu.year.year_form</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_year" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="calendar_today" role="img" aria-label="الأعوام الدراسية"/>
+                    <div>
+                        <span>الأعوام الدراسية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.year_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="year_list" model="ir.ui.view">
+        <field name="name">mk.edu.year.year_list</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_year" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.year_view_list"/>
+    </record>
+    <record id="mk_edu.year_action" model="ir.actions.act_window">
+        <field name="name">الأعوام الدراسية</field>
+        <field name="res_model">mk.edu.year</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="year_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد بداية العام الدراسي ونهايته</p>
+        </field>
+    </record>
+    <record id="attendance_cards" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.attendance_cards</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_attendance" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="status">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="checklist" role="img" aria-label="سجل الحضور"/>
+                                <div>
+                                    <small>سجل الحضور</small>
+                                    <strong>
+                                        <field name="enrollment_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>التاريخ</span>
+                                <field name="date"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحضور</span>
+                                <field name="status" widget="badge"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>ملاحظات</span>
+                                <field name="note"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="attendance_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.attendance_calendar</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <calendar string="سجل الحضور" date_start="date" mode="week" color="status" quick_create="0" event_open_popup="true">
+                <field name="enrollment_id"/>
+                <field name="status"/>
+                <field name="note"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="attendance_search" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.attendance_search</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="enrollment_id"/>
+                <field name="date"/>
+                <field name="status"/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="missing" string="غياب اليوم" domain="[('date','=',context_today().strftime('%Y-%m-%d')),('status','=','absent')]"/>
+                <separator/>
+                <filter name="absent" string="الغائبون" domain="[('status','=','absent')]"/>
+                <group>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                    <filter name="by_status" string="الحضور" context="{'group_by':'status'}"/>
+                    <filter name="by_enrollment_id" string="قيد الطالب" context="{'group_by':'enrollment_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="status" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="attendance_form" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.attendance_form</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_attendance" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="checklist" role="img" aria-label="سجل الحضور"/>
+                    <div>
+                        <span>سجل الحضور</span>
+                        <h2>
+                            <field name="enrollment_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.attendance_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="attendance_list" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.attendance_list</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_attendance" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.attendance_view_list"/>
+    </record>
+    <record id="mk_edu.attendance_action" model="ir.actions.act_window">
+        <field name="name">سجل الحضور</field>
+        <field name="res_model">mk.edu.attendance</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="attendance_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">افتح الحصة لتحضير الشعبة أو سجّل حضور طالب</p>
+        </field>
+    </record>
+    <record id="grade_cards" model="ir.ui.view">
+        <field name="name">mk.edu.grade.grade_cards</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_grade" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="subject">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="star" role="img" aria-label="دفتر الدرجات"/>
+                                <div>
+                                    <small>دفتر الدرجات</small>
+                                    <strong>
+                                        <field name="assessment"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>قيد الطالب</span>
+                                <field name="enrollment_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المادة</span>
+                                <field name="subject"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الدرجة المعتمدة</span>
+                                <field name="final_score"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النهاية الكبرى</span>
+                                <field name="maximum"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="grade_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.grade.grade_calendar</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <calendar string="دفتر الدرجات" date_start="date" mode="month" color="enrollment_id" quick_create="0" event_open_popup="true">
+                <field name="assessment"/>
+                <field name="enrollment_id"/>
+                <field name="subject"/>
+                <field name="final_score"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="grade_search" model="ir.ui.view">
+        <field name="name">mk.edu.grade.grade_search</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="assessment"/>
+                <field name="enrollment_id"/>
+                <field name="subject"/>
+                <field name="date"/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_subject" string="المادة" context="{'group_by':'subject'}"/>
+                    <filter name="by_enrollment_id" string="قيد الطالب" context="{'group_by':'enrollment_id'}"/>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="grade_form" model="ir.ui.view">
+        <field name="name">mk.edu.grade.grade_form</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_grade" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="star" role="img" aria-label="دفتر الدرجات"/>
+                    <div>
+                        <span>دفتر الدرجات</span>
+                        <h2>
+                            <field name="assessment" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.grade_view_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="grade_list" model="ir.ui.view">
+        <field name="name">mk.edu.grade.grade_list</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_grade" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu.grade_view_list"/>
+    </record>
+    <record id="mk_edu.grade_action" model="ir.actions.act_window">
+        <field name="name">دفتر الدرجات</field>
+        <field name="res_model">mk.edu.grade</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="grade_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ابدأ برصد درجة تقييم للطالب</p>
+        </field>
+    </record>
+    <record id="campus_cards" model="ir.ui.view">
+        <field name="name">mk.edu.campus.campus_cards</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_campus" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="account_balance" role="img" aria-label="الفروع المدرسية"/>
+                                <div>
+                                    <small>الفروع المدرسية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>العنوان</span>
+                                <field name="address"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>مقاعد مستخدمة</span>
+                                <field name="learners"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu.section_action)d" context="{'search_default_campus_id':id,'default_campus_id':id}" class="btn btn-link" string="الشعب" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="campus_search" model="ir.ui.view">
+        <field name="name">mk.edu.campus.campus_search</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <group>
+                    <filter name="by_name" string="الاسم" context="{'group_by':'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="campus_form" model="ir.ui.view">
+        <field name="name">mk.edu.campus.campus_form</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_campus" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="account_balance" role="img" aria-label="الفروع المدرسية"/>
+                    <div>
+                        <span>الفروع المدرسية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <button type="action" name="%(mk_edu.section_action)d" context="{'search_default_campus_id':id,'default_campus_id':id}" class="btn btn-link" string="الشعب" invisible="not id"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="الشعب">
+                        <field name="section_ids" readonly="1"/>
+                    </page>
+                    <page string="القاعات والغرف">
+                        <field name="room_ids" readonly="1"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.campus_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="campus_list" model="ir.ui.view">
+        <field name="name">mk.edu.campus.campus_list</field>
+        <field name="model">mk.edu.campus</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_campus" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.campus_list"/>
+    </record>
+    <record id="mk_edu_school.campus_action" model="ir.actions.act_window">
+        <field name="name">الفروع المدرسية</field>
+        <field name="res_model">mk.edu.campus</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="campus_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف الفرع ثم اربط به القاعات والشعب</p>
+        </field>
+    </record>
+    <record id="room_cards" model="ir.ui.view">
+        <field name="name">mk.edu.room.room_cards</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_room" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="account_balance" role="img" aria-label="القاعات والمرافق"/>
+                                <div>
+                                    <small>القاعات والمرافق</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الفرع</span>
+                                <field name="campus_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النوع</span>
+                                <field name="kind"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>السعة</span>
+                                <field name="capacity"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="room_search" model="ir.ui.view">
+        <field name="name">mk.edu.room.room_search</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="campus_id"/>
+                <field name="kind"/>
+                <group>
+                    <filter name="by_campus_id" string="الفرع" context="{'group_by':'campus_id'}"/>
+                    <filter name="by_kind" string="النوع" context="{'group_by':'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="room_form" model="ir.ui.view">
+        <field name="name">mk.edu.room.room_form</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_room" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="account_balance" role="img" aria-label="القاعات والمرافق"/>
+                    <div>
+                        <span>القاعات والمرافق</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.room_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="room_list" model="ir.ui.view">
+        <field name="name">mk.edu.room.room_list</field>
+        <field name="model">mk.edu.room</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_room" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.room_list"/>
+    </record>
+    <record id="mk_edu_school.room_action" model="ir.actions.act_window">
+        <field name="name">القاعات والمرافق</field>
+        <field name="res_model">mk.edu.room</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="room_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد نوع المرفق وسعته والفرع</p>
+        </field>
+    </record>
+    <record id="term_cards" model="ir.ui.view">
+        <field name="name">mk.edu.term.term_cards</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_term" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="event_available" role="img" aria-label="الفصول الدراسية"/>
+                                <div>
+                                    <small>الفصول الدراسية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>العام</span>
+                                <field name="year_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>البداية</span>
+                                <field name="start"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النهاية</span>
+                                <field name="end"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="term_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.term.term_calendar</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <calendar string="الفصول الدراسية" date_start="start" mode="month" color="year_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="end"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="term_search" model="ir.ui.view">
+        <field name="name">mk.edu.term.term_search</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="year_id"/>
+                <filter name="today" string="اليوم" domain="[('start', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_year_id" string="العام" context="{'group_by':'year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="term_form" model="ir.ui.view">
+        <field name="name">mk.edu.term.term_form</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_term" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="event_available" role="img" aria-label="الفصول الدراسية"/>
+                    <div>
+                        <span>الفصول الدراسية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.term_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="term_list" model="ir.ui.view">
+        <field name="name">mk.edu.term.term_list</field>
+        <field name="model">mk.edu.term</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_term" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.term_list"/>
+    </record>
+    <record id="mk_edu_school.term_action" model="ir.actions.act_window">
+        <field name="name">الفصول الدراسية</field>
+        <field name="res_model">mk.edu.term</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="term_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف فصلاً ضمن العام الدراسي</p>
+        </field>
+    </record>
+    <record id="lesson_cards" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.lesson_cards</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_lesson" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="schedule" role="img" aria-label="جدول الحصص"/>
+                                <div>
+                                    <small>جدول الحصص</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحصة</span>
+                                <field name="period"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المكان</span>
+                                <field name="room_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>التاريخ</span>
+                                <field name="date"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="lesson_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.lesson_calendar</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <calendar string="جدول الحصص" date_start="date" mode="week" color="teacher_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="period"/>
+                <field name="section_id"/>
+                <field name="room_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="lesson_search" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.lesson_search</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="section_id"/>
+                <field name="room_id"/>
+                <field name="teacher_id"/>
+                <field name="date"/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_teacher_id" string="المعلم" context="{'group_by':'teacher_id'}"/>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_room_id" string="المكان" context="{'group_by':'room_id'}"/>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                </group>
+                <searchpanel>
+                    <field name="section_id" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="lesson_form" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.lesson_form</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_lesson" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="schedule" role="img" aria-label="جدول الحصص"/>
+                    <div>
+                        <span>جدول الحصص</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.lesson_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="lesson_list" model="ir.ui.view">
+        <field name="name">mk.edu.lesson.lesson_list</field>
+        <field name="model">mk.edu.lesson</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_lesson" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.lesson_list"/>
+    </record>
+    <record id="mk_edu_school.lesson_action" model="ir.actions.act_window">
+        <field name="name">جدول الحصص</field>
+        <field name="res_model">mk.edu.lesson</field>
+        <field name="view_mode">calendar,kanban,list,form</field>
+        <field name="search_view_id" ref="lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الشعبة والقاعة ورقم الحصة</p>
+        </field>
+    </record>
+    <record id="task_cards" model="ir.ui.view">
+        <field name="name">mk.edu.task.task_cards</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_task" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="sticky_note_2" role="img" aria-label="التكليفات والتقييمات"/>
+                                <div>
+                                    <small>التكليفات والتقييمات</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>المادة</span>
+                                <field name="subject"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الاستحقاق</span>
+                                <field name="due"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>بانتظار التصحيح</span>
+                                <field name="pending_count"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu_school.submission_action)d" context="{'search_default_task_id':id,'default_task_id':id}" class="btn btn-link" string="التسليمات" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="task_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.task.task_calendar</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <calendar string="التكليفات والتقييمات" date_start="due" mode="month" color="section_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="section_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="task_search" model="ir.ui.view">
+        <field name="name">mk.edu.task.task_search</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="section_id"/>
+                <field name="kind"/>
+                <filter name="today" string="اليوم" domain="[('due', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_subject" string="المادة" context="{'group_by':'subject'}"/>
+                    <filter name="by_kind" string="النوع" context="{'group_by':'kind'}"/>
+                </group>
+                <searchpanel>
+                    <field name="section_id" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="task_form" model="ir.ui.view">
+        <field name="name">mk.edu.task.task_form</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_task" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="sticky_note_2" role="img" aria-label="التكليفات والتقييمات"/>
+                    <div>
+                        <span>التكليفات والتقييمات</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <button type="action" name="%(mk_edu_school.submission_action)d" context="{'search_default_task_id':id,'default_task_id':id}" class="btn btn-link" string="التسليمات" invisible="not id"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="التسليمات">
+                        <field name="submission_ids" readonly="1"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.task_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="task_list" model="ir.ui.view">
+        <field name="name">mk.edu.task.task_list</field>
+        <field name="model">mk.edu.task</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_task" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.task_list"/>
+    </record>
+    <record id="mk_edu_school.task_action" model="ir.actions.act_window">
+        <field name="name">التكليفات والتقييمات</field>
+        <field name="res_model">mk.edu.task</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="task_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد المادة والموعد والدرجة النهائية</p>
+        </field>
+    </record>
+    <record id="submission_cards" model="ir.ui.view">
+        <field name="name">mk.edu.submission.submission_cards</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_submission" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="edit" role="img" aria-label="التسليم والتصحيح"/>
+                                <div>
+                                    <small>التسليم والتصحيح</small>
+                                    <strong>
+                                        <field name="task_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>قيد الطالب</span>
+                                <field name="enrollment_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الدرجة</span>
+                                <field name="score"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="submission_search" model="ir.ui.view">
+        <field name="name">mk.edu.submission.submission_search</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="task_id"/>
+                <field name="enrollment_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="draft" string="بانتظار التصحيح" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_task_id" string="التكليف" context="{'group_by':'task_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="submission_form" model="ir.ui.view">
+        <field name="name">mk.edu.submission.submission_form</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_submission" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="edit" role="img" aria-label="التسليم والتصحيح"/>
+                    <div>
+                        <span>التسليم والتصحيح</span>
+                        <h2>
+                            <field name="task_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.submission_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="submission_list" model="ir.ui.view">
+        <field name="name">mk.edu.submission.submission_list</field>
+        <field name="model">mk.edu.submission</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_submission" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.submission_list"/>
+    </record>
+    <record id="mk_edu_school.submission_action" model="ir.actions.act_window">
+        <field name="name">التسليم والتصحيح</field>
+        <field name="res_model">mk.edu.submission</field>
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
+        <field name="search_view_id" ref="submission_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ستظهر إجابات الطلاب بعد التسليم</p>
+        </field>
+    </record>
+    <record id="notice_cards" model="ir.ui.view">
+        <field name="name">mk.edu.notice.notice_cards</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_notice" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="campaign" role="img" aria-label="لوحة الإعلانات"/>
+                                <div>
+                                    <small>لوحة الإعلانات</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النشر</span>
+                                <field name="published" widget="boolean" readonly="1"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>تاريخ التسجيل</span>
+                                <field name="create_date"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="notice_search" model="ir.ui.view">
+        <field name="name">mk.edu.notice.notice_search</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="section_id"/>
+                <field name="published"/>
+                <group>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_published" string="النشر" context="{'group_by':'published'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="notice_form" model="ir.ui.view">
+        <field name="name">mk.edu.notice.notice_form</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_notice" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="campaign" role="img" aria-label="لوحة الإعلانات"/>
+                    <div>
+                        <span>لوحة الإعلانات</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.notice_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="notice_list" model="ir.ui.view">
+        <field name="name">mk.edu.notice.notice_list</field>
+        <field name="model">mk.edu.notice</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_notice" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.notice_list"/>
+    </record>
+    <record id="mk_edu_school.notice_action" model="ir.actions.act_window">
+        <field name="name">لوحة الإعلانات</field>
+        <field name="res_model">mk.edu.notice</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="notice_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الشعبة وأعد نص الإعلان</p>
+        </field>
+    </record>
+    <record id="care_cards" model="ir.ui.view">
+        <field name="name">mk.edu.care.care_cards</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_care" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="check_circle" role="img" aria-label="طلبات شؤون الطلاب"/>
+                                <div>
+                                    <small>طلبات شؤون الطلاب</small>
+                                    <strong>
+                                        <field name="enrollment_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>النوع</span>
+                                <field name="kind"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>التاريخ</span>
+                                <field name="date"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="care_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.care.care_calendar</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <calendar string="طلبات شؤون الطلاب" date_start="date" mode="month" color="state" quick_create="0" event_open_popup="true">
+                <field name="enrollment_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="care_search" model="ir.ui.view">
+        <field name="name">mk.edu.care.care_search</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="enrollment_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+                <field name="date"/>
+                <field name="requester_id"/>
+                <filter name="family_pending" string="طلبات الأسر المفتوحة" domain="[('requester_id','!=',False),('state','=','draft')]"/>
+                <separator/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="طلبات مفتوحة" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_kind" string="النوع" context="{'group_by':'kind'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="care_form" model="ir.ui.view">
+        <field name="name">mk.edu.care.care_form</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_care" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="check_circle" role="img" aria-label="طلبات شؤون الطلاب"/>
+                    <div>
+                        <span>طلبات شؤون الطلاب</span>
+                        <h2>
+                            <field name="enrollment_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.care_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="care_list" model="ir.ui.view">
+        <field name="name">mk.edu.care.care_list</field>
+        <field name="model">mk.edu.care</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_care" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.care_list"/>
+    </record>
+    <record id="mk_edu_school.care_action" model="ir.actions.act_window">
+        <field name="name">طلبات شؤون الطلاب</field>
+        <field name="res_model">mk.edu.care</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="care_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف طلباً لتتمكن الإدارة من مراجعته</p>
+        </field>
+    </record>
+    <record id="delegation_cards" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.delegation_cards</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_delegation" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="group" role="img" aria-label="تفويضات الأسرة"/>
+                                <div>
+                                    <small>تفويضات الأسرة</small>
+                                    <strong>
+                                        <field name="student_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الجهة</span>
+                                <field name="partner_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الصفة</span>
+                                <field name="role"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>انتهاء الصلاحية</span>
+                                <field name="expires"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="delegation_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.delegation_calendar</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <calendar string="تفويضات الأسرة" date_start="expires" mode="month" color="partner_id" quick_create="0" event_open_popup="true">
+                <field name="student_id"/>
+                <field name="partner_id"/>
+                <field name="role"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="delegation_search" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.delegation_search</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="partner_id"/>
+                <field name="role"/>
+                <filter name="today" string="اليوم" domain="[('expires', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_role" string="الصفة" context="{'group_by':'role'}"/>
+                    <filter name="by_partner_id" string="الجهة" context="{'group_by':'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="delegation_form" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.delegation_form</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_delegation" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="group" role="img" aria-label="تفويضات الأسرة"/>
+                    <div>
+                        <span>تفويضات الأسرة</span>
+                        <h2>
+                            <field name="student_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.delegation_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="delegation_list" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.delegation_list</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_delegation" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.delegation_list"/>
+    </record>
+    <record id="mk_edu_school.delegation_action" model="ir.actions.act_window">
+        <field name="name">تفويضات الأسرة</field>
+        <field name="res_model">mk.edu.delegation</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="delegation_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد المفوّض وتاريخ انتهاء الصلاحية</p>
+        </field>
+    </record>
+    <record id="clinic_cards" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.clinic_cards</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_clinic" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="medical_services" role="img" aria-label="زيارات العيادة"/>
+                                <div>
+                                    <small>زيارات العيادة</small>
+                                    <strong>
+                                        <field name="student_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>التاريخ</span>
+                                <field name="date"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="clinic_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.clinic_calendar</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <calendar string="زيارات العيادة" date_start="date" mode="month" color="state" quick_create="0" event_open_popup="true">
+                <field name="student_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="clinic_search" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.clinic_search</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="state"/>
+                <field name="date"/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="clinic_form" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.clinic_form</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_clinic" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="medical_services" role="img" aria-label="زيارات العيادة"/>
+                    <div>
+                        <span>زيارات العيادة</span>
+                        <h2>
+                            <field name="student_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.clinic_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="clinic_list" model="ir.ui.view">
+        <field name="name">mk.edu.clinic.clinic_list</field>
+        <field name="model">mk.edu.clinic</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_clinic" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.clinic_list"/>
+    </record>
+    <record id="mk_edu_school.clinic_action" model="ir.actions.act_window">
+        <field name="name">زيارات العيادة</field>
+        <field name="res_model">mk.edu.clinic</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="clinic_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">سجّل زيارة للعيادة</p>
+        </field>
+    </record>
+    <record id="trip_cards" model="ir.ui.view">
+        <field name="name">mk.edu.trip.trip_cards</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_trip" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="directions_bus" role="img" aria-label="النقل المدرسي"/>
+                                <div>
+                                    <small>النقل المدرسي</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>التحرك</span>
+                                <field name="departure"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المركبة</span>
+                                <field name="vehicle_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>مقاعد شاغرة</span>
+                                <field name="available"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>السعة</span>
+                                <field name="capacity"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu_school.passenger_action)d" context="{'search_default_trip_id':id,'default_trip_id':id}" class="btn btn-link" string="الركاب" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="trip_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.trip.trip_calendar</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <calendar string="النقل المدرسي" date_start="departure" mode="week" color="vehicle_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="available"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="trip_search" model="ir.ui.view">
+        <field name="name">mk.edu.trip.trip_search</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <filter name="period" date="departure" string="الفترة"/>
+                <group>
+                    <filter name="by_vehicle_id" string="المركبة" context="{'group_by':'vehicle_id'}"/>
+                    <filter name="by_driver_id" string="السائق" context="{'group_by':'driver_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="trip_form" model="ir.ui.view">
+        <field name="name">mk.edu.trip.trip_form</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_trip" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="directions_bus" role="img" aria-label="النقل المدرسي"/>
+                    <div>
+                        <span>النقل المدرسي</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <button type="action" name="%(mk_edu_school.passenger_action)d" context="{'search_default_trip_id':id,'default_trip_id':id}" class="btn btn-link" string="الركاب" invisible="not id"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="الركاب">
+                        <field name="passenger_ids" readonly="1"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.trip_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="trip_list" model="ir.ui.view">
+        <field name="name">mk.edu.trip.trip_list</field>
+        <field name="model">mk.edu.trip</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_trip" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.trip_list"/>
+    </record>
+    <record id="mk_edu_school.trip_action" model="ir.actions.act_window">
+        <field name="name">النقل المدرسي</field>
+        <field name="res_model">mk.edu.trip</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="trip_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد المركبة وخط السير وموعد التحرك</p>
+        </field>
+    </record>
+    <record id="passenger_cards" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.passenger_cards</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_passenger" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="confirmation_number" role="img" aria-label="ركاب الرحلات"/>
+                                <div>
+                                    <small>ركاب الرحلات</small>
+                                    <strong>
+                                        <field name="enrollment_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الرحلة</span>
+                                <field name="trip_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المحطة</span>
+                                <field name="stop"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المقعد</span>
+                                <field name="seat"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="passenger_search" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.passenger_search</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="enrollment_id"/>
+                <field name="trip_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_trip_id" string="الرحلة" context="{'group_by':'trip_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="passenger_form" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.passenger_form</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_passenger" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="confirmation_number" role="img" aria-label="ركاب الرحلات"/>
+                    <div>
+                        <span>ركاب الرحلات</span>
+                        <h2>
+                            <field name="enrollment_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.passenger_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="passenger_list" model="ir.ui.view">
+        <field name="name">mk.edu.passenger.passenger_list</field>
+        <field name="model">mk.edu.passenger</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_passenger" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.passenger_list"/>
+    </record>
+    <record id="mk_edu_school.passenger_action" model="ir.actions.act_window">
+        <field name="name">ركاب الرحلات</field>
+        <field name="res_model">mk.edu.passenger</field>
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
+        <field name="search_view_id" ref="passenger_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">احجز مقعداً على إحدى الرحلات</p>
+        </field>
+    </record>
+    <record id="book_cards" model="ir.ui.view">
+        <field name="name">mk.edu.book.book_cards</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_book" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="book" role="img" aria-label="المكتبة الورقية"/>
+                                <div>
+                                    <small>المكتبة الورقية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>المؤلف</span>
+                                <field name="author"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الرف</span>
+                                <field name="shelf"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الرمز</span>
+                                <field name="barcode"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الإتاحة</span>
+                                <field name="availability" widget="badge"/>
+                            </div>
+                            <footer>
+                                <button type="action" name="%(mk_edu_school.loan_action)d" context="{'search_default_book_id':id,'default_book_id':id}" class="btn btn-link" string="الإعارات" invisible="not id"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="book_search" model="ir.ui.view">
+        <field name="name">mk.edu.book.book_search</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="barcode"/>
+                <field name="shelf"/>
+                <group>
+                    <filter name="by_author" string="المؤلف" context="{'group_by':'author'}"/>
+                    <filter name="by_shelf" string="الرف" context="{'group_by':'shelf'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="book_form" model="ir.ui.view">
+        <field name="name">mk.edu.book.book_form</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_book" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="book" role="img" aria-label="المكتبة الورقية"/>
+                    <div>
+                        <span>المكتبة الورقية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+                <button type="action" name="%(mk_edu_school.loan_action)d" context="{'search_default_book_id':id,'default_book_id':id}" class="btn btn-link" string="الإعارات" invisible="not id"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="الإعارات">
+                        <field name="loan_ids" readonly="1"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.book_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="book_list" model="ir.ui.view">
+        <field name="name">mk.edu.book.book_list</field>
+        <field name="model">mk.edu.book</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_book" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.book_list"/>
+    </record>
+    <record id="mk_edu_school.book_action" model="ir.actions.act_window">
+        <field name="name">المكتبة الورقية</field>
+        <field name="res_model">mk.edu.book</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="book_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف نسخة برمز مستقل إلى الفهرس</p>
+        </field>
+    </record>
+    <record id="loan_cards" model="ir.ui.view">
+        <field name="name">mk.edu.loan.loan_cards</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_loan" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="sync_alt" role="img" aria-label="الإعارات والمرتجعات"/>
+                                <div>
+                                    <small>الإعارات والمرتجعات</small>
+                                    <strong>
+                                        <field name="book_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>قيد الطالب</span>
+                                <field name="enrollment_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الإعارة</span>
+                                <field name="issued"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الاستحقاق</span>
+                                <field name="due"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="loan_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.loan.loan_calendar</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <calendar string="الإعارات والمرتجعات" date_start="due" mode="month" color="state" quick_create="0" event_open_popup="true">
+                <field name="book_id"/>
+                <field name="enrollment_id"/>
+                <field name="issued"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="loan_search" model="ir.ui.view">
+        <field name="name">mk.edu.loan.loan_search</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="book_id"/>
+                <field name="enrollment_id"/>
+                <field name="state"/>
+                <field name="due"/>
+                <filter name="today" string="اليوم" domain="[('due', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="overdue" string="متأخر" domain="[('state','=','draft'),('due','&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="by_book_id" string="الكتاب" context="{'group_by':'book_id'}"/>
+                    <filter name="by_due" string="الاستحقاق" context="{'group_by':'due'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="loan_form" model="ir.ui.view">
+        <field name="name">mk.edu.loan.loan_form</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_loan" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="sync_alt" role="img" aria-label="الإعارات والمرتجعات"/>
+                    <div>
+                        <span>الإعارات والمرتجعات</span>
+                        <h2>
+                            <field name="book_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.loan_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="loan_list" model="ir.ui.view">
+        <field name="name">mk.edu.loan.loan_list</field>
+        <field name="model">mk.edu.loan</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_loan" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.loan_list"/>
+    </record>
+    <record id="mk_edu_school.loan_action" model="ir.actions.act_window">
+        <field name="name">الإعارات والمرتجعات</field>
+        <field name="res_model">mk.edu.loan</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="loan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الكتاب وحدد موعد الرد</p>
+        </field>
+    </record>
+    <record id="resource_cards" model="ir.ui.view">
+        <field name="name">mk.edu.resource.resource_cards</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_resource" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="category">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="folder_open" role="img" aria-label="المكتبة الرقمية"/>
+                                <div>
+                                    <small>المكتبة الرقمية</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>التصنيف</span>
+                                <field name="category"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشعبة</span>
+                                <field name="section_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النشر</span>
+                                <field name="published" widget="boolean" readonly="1"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="resource_search" model="ir.ui.view">
+        <field name="name">mk.edu.resource.resource_search</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="section_id"/>
+                <field name="published"/>
+                <group>
+                    <filter name="by_category" string="التصنيف" context="{'group_by':'category'}"/>
+                    <filter name="by_section_id" string="الشعبة" context="{'group_by':'section_id'}"/>
+                    <filter name="by_published" string="النشر" context="{'group_by':'published'}"/>
+                </group>
+                <searchpanel>
+                    <field name="section_id" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="resource_form" model="ir.ui.view">
+        <field name="name">mk.edu.resource.resource_form</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_resource" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="folder_open" role="img" aria-label="المكتبة الرقمية"/>
+                    <div>
+                        <span>المكتبة الرقمية</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.resource_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="resource_list" model="ir.ui.view">
+        <field name="name">mk.edu.resource.resource_list</field>
+        <field name="model">mk.edu.resource</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_resource" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.resource_list"/>
+    </record>
+    <record id="mk_edu_school.resource_action" model="ir.actions.act_window">
+        <field name="name">المكتبة الرقمية</field>
+        <field name="res_model">mk.edu.resource</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="resource_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف رابطاً تعليمياً وحدد التصنيف والشعبة</p>
+        </field>
+    </record>
+    <record id="meal_cards" model="ir.ui.view">
+        <field name="name">mk.edu.meal.meal_cards</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_meal" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="restaurant" role="img" aria-label="طلبات الوجبات"/>
+                                <div>
+                                    <small>طلبات الوجبات</small>
+                                    <strong>
+                                        <field name="enrollment_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الوجبة</span>
+                                <field name="product_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الكمية</span>
+                                <field name="quantity"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>التاريخ</span>
+                                <field name="date"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="meal_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.meal.meal_calendar</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <calendar string="طلبات الوجبات" date_start="date" mode="month" color="product_id" quick_create="0" event_open_popup="true">
+                <field name="enrollment_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="meal_search" model="ir.ui.view">
+        <field name="name">mk.edu.meal.meal_search</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="enrollment_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="date"/>
+                <filter name="today" string="اليوم" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_product_id" string="الوجبة" context="{'group_by':'product_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                    <filter name="by_date" string="التاريخ" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="meal_form" model="ir.ui.view">
+        <field name="name">mk.edu.meal.meal_form</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_meal" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="restaurant" role="img" aria-label="طلبات الوجبات"/>
+                    <div>
+                        <span>طلبات الوجبات</span>
+                        <h2>
+                            <field name="enrollment_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.meal_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="meal_list" model="ir.ui.view">
+        <field name="name">mk.edu.meal.meal_list</field>
+        <field name="model">mk.edu.meal</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_meal" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.meal_list"/>
+    </record>
+    <record id="mk_edu_school.meal_action" model="ir.actions.act_window">
+        <field name="name">طلبات الوجبات</field>
+        <field name="res_model">mk.edu.meal</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="meal_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الطالب والوجبة المطلوبة</p>
+        </field>
+    </record>
+    <record id="stay_cards" model="ir.ui.view">
+        <field name="name">mk.edu.stay.stay_cards</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_stay" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="bed" role="img" aria-label="التسكين والإخلاء"/>
+                                <div>
+                                    <small>التسكين والإخلاء</small>
+                                    <strong>
+                                        <field name="enrollment_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>المكان</span>
+                                <field name="room_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>السرير</span>
+                                <field name="bed"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>التسكين</span>
+                                <field name="arrival"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="stay_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.stay.stay_calendar</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <calendar string="التسكين والإخلاء" date_start="arrival" mode="month" color="room_id" quick_create="0" event_open_popup="true">
+                <field name="enrollment_id"/>
+                <field name="room_id"/>
+                <field name="bed"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="stay_search" model="ir.ui.view">
+        <field name="name">mk.edu.stay.stay_search</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="enrollment_id"/>
+                <field name="room_id"/>
+                <field name="state"/>
+                <filter name="today" string="اليوم" domain="[('arrival', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_room_id" string="المكان" context="{'group_by':'room_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="stay_form" model="ir.ui.view">
+        <field name="name">mk.edu.stay.stay_form</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_stay" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="bed" role="img" aria-label="التسكين والإخلاء"/>
+                    <div>
+                        <span>التسكين والإخلاء</span>
+                        <h2>
+                            <field name="enrollment_id" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.stay_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="stay_list" model="ir.ui.view">
+        <field name="name">mk.edu.stay.stay_list</field>
+        <field name="model">mk.edu.stay</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_stay" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.stay_list"/>
+    </record>
+    <record id="mk_edu_school.stay_action" model="ir.actions.act_window">
+        <field name="name">التسكين والإخلاء</field>
+        <field name="res_model">mk.edu.stay</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="stay_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الغرفة والسرير</p>
+        </field>
+    </record>
+    <record id="review_cards" model="ir.ui.view">
+        <field name="name">mk.edu.review.review_cards</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_review" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="balance" role="img" aria-label="التظلمات والدور الثاني"/>
+                                <div>
+                                    <small>التظلمات والدور الثاني</small>
+                                    <strong>
+                                        <field name="assessment"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>المادة</span>
+                                <field name="subject"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الدرجة</span>
+                                <field name="grade_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النوع</span>
+                                <field name="kind"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="review_search" model="ir.ui.view">
+        <field name="name">mk.edu.review.review_search</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="assessment"/>
+                <field name="subject"/>
+                <field name="grade_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_kind" string="النوع" context="{'group_by':'kind'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="review_form" model="ir.ui.view">
+        <field name="name">mk.edu.review.review_form</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_review" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="balance" role="img" aria-label="التظلمات والدور الثاني"/>
+                    <div>
+                        <span>التظلمات والدور الثاني</span>
+                        <h2>
+                            <field name="assessment" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.review_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="review_list" model="ir.ui.view">
+        <field name="name">mk.edu.review.review_list</field>
+        <field name="model">mk.edu.review</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_review" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.review_list"/>
+    </record>
+    <record id="mk_edu_school.review_action" model="ir.actions.act_window">
+        <field name="name">التظلمات والدور الثاني</field>
+        <field name="res_model">mk.edu.review</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="review_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد الدرجة التي تحتاج إلى مراجعة</p>
+        </field>
+    </record>
+    <record id="quality_cards" model="ir.ui.view">
+        <field name="name">mk.edu.quality.quality_cards</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_quality" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="star" role="img" aria-label="الجودة والاعتماد"/>
+                                <div>
+                                    <small>الجودة والاعتماد</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الفرع</span>
+                                <field name="campus_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المسؤول</span>
+                                <field name="responsible_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الاستحقاق</span>
+                                <field name="due"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="quality_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.quality.quality_calendar</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <calendar string="الجودة والاعتماد" date_start="due" mode="month" color="campus_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="campus_id"/>
+                <field name="responsible_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="quality_search" model="ir.ui.view">
+        <field name="name">mk.edu.quality.quality_search</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="campus_id"/>
+                <field name="responsible_id"/>
+                <field name="year_id"/>
+                <field name="state"/>
+                <filter name="today" string="اليوم" domain="[('due', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_campus_id" string="الفرع" context="{'group_by':'campus_id'}"/>
+                    <filter name="by_year_id" string="العام" context="{'group_by':'year_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="quality_form" model="ir.ui.view">
+        <field name="name">mk.edu.quality.quality_form</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_quality" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="star" role="img" aria-label="الجودة والاعتماد"/>
+                    <div>
+                        <span>الجودة والاعتماد</span>
+                        <h2>
+                            <field name="name" readonly="1" nolabel="1"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.quality_form"/>
+        <field name="priority">80</field>
+    </record>
+    <record id="quality_list" model="ir.ui.view">
+        <field name="name">mk.edu.quality.quality_list</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_quality" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.quality_list"/>
+    </record>
+    <record id="mk_edu_school.quality_action" model="ir.actions.act_window">
+        <field name="name">الجودة والاعتماد</field>
+        <field name="res_model">mk.edu.quality</field>
+        <field name="view_mode">kanban,list,calendar,pivot,form</field>
+        <field name="search_view_id" ref="quality_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">سجّل بند المراجعة والمسؤول عنه</p>
+        </field>
+    </record>
+    <record id="project_cards" model="ir.ui.view">
+        <field name="name">mk.edu.project.project_cards</field>
+        <field name="model">mk.edu.project</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_project" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="school" role="img" aria-label="مشروعات التخرج"/>
+                                <div>
+                                    <small>مشروعات التخرج</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>قيد الطالب</span>
+                                <field name="enrollment_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المشرف</span>
+                                <field name="supervisor_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الاستحقاق</span>
+                                <field name="due"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="project_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.project.project_calendar</field>
+        <field name="model">mk.edu.project</field>
+        <field name="arch" type="xml">
+            <calendar string="مشروعات التخرج" date_start="due" mode="month" color="supervisor_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="enrollment_id"/>
+                <field name="supervisor_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="project_search" model="ir.ui.view">
+        <field name="name">mk.edu.project.project_search</field>
+        <field name="model">mk.edu.project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="enrollment_id"/>
+                <field name="supervisor_id"/>
+                <field name="state"/>
+                <filter name="today" string="اليوم" domain="[('due', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_supervisor_id" string="المشرف" context="{'group_by':'supervisor_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="project_form" model="ir.ui.view">
+        <field name="name">mk.edu.project.project_form</field>
+        <field name="model">mk.edu.project</field>
+        <field name="arch" type="xml">
+            <form class="mk_school mk_project">
+                <sheet>
+                    <div class="mk_title">
+                        <i class="oi" data-icon="school" role="img" aria-label="مشروعات التخرج"/>
+                        <div>
+                            <span>مشروعات التخرج</span>
+                            <h2>
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </h2>
+                        </div>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="enrollment_id"/>
+                        <field name="supervisor_id"/>
+                        <field name="due"/>
+                        <field name="state"/>
+                        <field name="notes"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="project_list" model="ir.ui.view">
+        <field name="name">mk.edu.project.project_list</field>
+        <field name="model">mk.edu.project</field>
+        <field name="arch" type="xml">
+            <list class="mk_school mk_project">
+                <field name="name"/>
+                <field name="enrollment_id"/>
+                <field name="supervisor_id"/>
+                <field name="due"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="project_action" model="ir.actions.act_window">
+        <field name="name">مشروعات التخرج</field>
+        <field name="res_model">mk.edu.project</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="project_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">سجّل موضوع المشروع وموعد المناقشة</p>
+        </field>
+    </record>
+    <record id="sheet_cards" model="ir.ui.view">
+        <field name="name">mk.edu.sheet.sheet_cards</field>
+        <field name="model">mk.edu.sheet</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_sheet" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="view_module" role="img" aria-label="نماذج أوراق الإجابة"/>
+                                <div>
+                                    <small>نماذج أوراق الإجابة</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>التكليف</span>
+                                <field name="task_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>عدد الأسئلة</span>
+                                <field name="questions"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الاختيارات</span>
+                                <field name="choices"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="sheet_search" model="ir.ui.view">
+        <field name="name">mk.edu.sheet.sheet_search</field>
+        <field name="model">mk.edu.sheet</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="choices"/>
+                <group>
+                    <filter name="by_task_id" string="التكليف" context="{'group_by':'task_id'}"/>
+                    <filter name="by_choices" string="الاختيارات" context="{'group_by':'choices'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="sheet_form" model="ir.ui.view">
+        <field name="name">mk.edu.sheet.sheet_form</field>
+        <field name="model">mk.edu.sheet</field>
+        <field name="arch" type="xml">
+            <form class="mk_school mk_sheet">
+                <sheet>
+                    <div class="mk_title">
+                        <i class="oi" data-icon="view_module" role="img" aria-label="نماذج أوراق الإجابة"/>
+                        <div>
+                            <span>نماذج أوراق الإجابة</span>
+                            <h2>
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </h2>
+                        </div>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="task_id"/>
+                        <field name="questions"/>
+                        <field name="choices"/>
+                        <field name="file"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="sheet_list" model="ir.ui.view">
+        <field name="name">mk.edu.sheet.sheet_list</field>
+        <field name="model">mk.edu.sheet</field>
+        <field name="arch" type="xml">
+            <list class="mk_school mk_sheet">
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="questions"/>
+                <field name="choices"/>
+            </list>
+        </field>
+    </record>
+    <record id="sheet_action" model="ir.actions.act_window">
+        <field name="name">نماذج أوراق الإجابة</field>
+        <field name="res_model">mk.edu.sheet</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="sheet_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اربط نموذج الورقة باختبار وحدد عدد الأسئلة والاختيارات</p>
+        </field>
+    </record>
+    <record id="placement_cards" model="ir.ui.view">
+        <field name="name">mk.edu.placement.placement_cards</field>
+        <field name="model">mk.edu.placement</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_placement" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="work" role="img" aria-label="فرص التدريب"/>
+                                <div>
+                                    <small>فرص التدريب</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الجهة</span>
+                                <field name="partner_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>البداية</span>
+                                <field name="start"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>النهاية</span>
+                                <field name="end"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الحالة</span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="placement_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.placement.placement_calendar</field>
+        <field name="model">mk.edu.placement</field>
+        <field name="arch" type="xml">
+            <calendar string="فرص التدريب" date_start="start" date_stop="end" mode="month" color="partner_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="end"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="placement_search" model="ir.ui.view">
+        <field name="name">mk.edu.placement.placement_search</field>
+        <field name="model">mk.edu.placement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+                <filter name="today" string="اليوم" domain="[('start', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="draft" string="المرحلة الأولى" domain="[('state','=','draft')]"/>
+                <group>
+                    <filter name="by_partner_id" string="الجهة" context="{'group_by':'partner_id'}"/>
+                    <filter name="by_state" string="الحالة" context="{'group_by':'state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="partner_id" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="placement_form" model="ir.ui.view">
+        <field name="name">mk.edu.placement.placement_form</field>
+        <field name="model">mk.edu.placement</field>
+        <field name="arch" type="xml">
+            <form class="mk_school mk_placement">
+                <sheet>
+                    <div class="mk_title">
+                        <i class="oi" data-icon="work" role="img" aria-label="فرص التدريب"/>
+                        <div>
+                            <span>فرص التدريب</span>
+                            <h2>
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </h2>
+                        </div>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="start"/>
+                        <field name="end"/>
+                        <field name="state"/>
+                        <field name="student_ids" widget="many2many_tags"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="placement_list" model="ir.ui.view">
+        <field name="name">mk.edu.placement.placement_list</field>
+        <field name="model">mk.edu.placement</field>
+        <field name="arch" type="xml">
+            <list class="mk_school mk_placement">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="start"/>
+                <field name="end"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="placement_action" model="ir.actions.act_window">
+        <field name="name">فرص التدريب</field>
+        <field name="res_model">mk.edu.placement</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="placement_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف جهة التدريب وفترة الفرصة والطلاب</p>
+        </field>
+    </record>
+    <record id="document_cards" model="ir.ui.view">
+        <field name="name">mk.edu.document.document_cards</field>
+        <field name="model">mk.edu.document</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_document" quick_create="0" records_draggable="0" group_create="0" group_delete="0" group_edit="0" default_group_by="folder">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="description" role="img" aria-label="مستندات المدرسة"/>
+                                <div>
+                                    <small>مستندات المدرسة</small>
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>المجلد</span>
+                                <field name="folder" widget="badge"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>الطالب</span>
+                                <field name="student_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>طلب الالتحاق</span>
+                                <field name="admission_id"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>انتهاء الصلاحية</span>
+                                <field name="expires"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="document_calendar" model="ir.ui.view">
+        <field name="name">mk.edu.document.document_calendar</field>
+        <field name="model">mk.edu.document</field>
+        <field name="arch" type="xml">
+            <calendar string="مستندات المدرسة" date_start="expires" mode="month" color="student_id" quick_create="0" event_open_popup="true">
+                <field name="name"/>
+                <field name="folder"/>
+                <field name="student_id"/>
+                <field name="admission_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="document_search" model="ir.ui.view">
+        <field name="name">mk.edu.document.document_search</field>
+        <field name="model">mk.edu.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="admission_id"/>
+                <field name="folder"/>
+                <filter name="today" string="اليوم" domain="[('expires', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_folder" string="المجلد" context="{'group_by':'folder'}"/>
+                    <filter name="by_student_id" string="الطالب" context="{'group_by':'student_id'}"/>
+                    <filter name="by_admission_id" string="طلب الالتحاق" context="{'group_by':'admission_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="folder" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="document_form" model="ir.ui.view">
+        <field name="name">mk.edu.document.document_form</field>
+        <field name="model">mk.edu.document</field>
+        <field name="arch" type="xml">
+            <form class="mk_school mk_document">
+                <sheet>
+                    <div class="mk_title">
+                        <i class="oi" data-icon="description" role="img" aria-label="مستندات المدرسة"/>
+                        <div>
+                            <span>مستندات المدرسة</span>
+                            <h2>
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </h2>
+                        </div>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="folder"/>
+                        <field name="student_id"/>
+                        <field name="admission_id"/>
+                        <field name="expires"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="file" filename="filename"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="document_list" model="ir.ui.view">
+        <field name="name">mk.edu.document.document_list</field>
+        <field name="model">mk.edu.document</field>
+        <field name="arch" type="xml">
+            <list class="mk_school mk_document">
+                <field name="name"/>
+                <field name="folder"/>
+                <field name="student_id"/>
+                <field name="admission_id"/>
+                <field name="expires"/>
+            </list>
+        </field>
+    </record>
+    <record id="document_action" model="ir.actions.act_window">
+        <field name="name">مستندات المدرسة</field>
+        <field name="res_model">mk.edu.document</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="document_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حمّل مستنداً واختر مجلده وملف الطالب المرتبط به</p>
+        </field>
+    </record>
+</odoo>

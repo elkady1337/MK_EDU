@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+year_company,year company,mk.edu.year,,crud,"[('company_id','in',company_ids)]"
+year_manager,year manager,mk.edu.year,mk_edu.group_manager,cru,
+year_teacher,year teacher,mk.edu.year,mk_edu.group_teacher,r,
+section_company,section company,mk.edu.section,,crud,"[('company_id','in',company_ids)]"
+section_manager,section manager,mk.edu.section,mk_edu.group_manager,cru,
+section_teacher,section teacher,mk.edu.section,mk_edu.group_teacher,r,"[('teacher_id','=',user.id)]"
+student_company,student company,mk.edu.student,,crud,"[('company_id','in',company_ids)]"
+student_manager,student manager,mk.edu.student,mk_edu.group_manager,cru,
+student_teacher,student teacher,mk.edu.student,mk_edu.group_teacher,r,"[('enrollment_ids.section_id.teacher_id','=',user.id)]"
+enrollment_company,enrollment company,mk.edu.enrollment,,crud,"[('company_id','in',company_ids)]"
+enrollment_manager,enrollment manager,mk.edu.enrollment,mk_edu.group_manager,cru,
+enrollment_teacher,enrollment teacher,mk.edu.enrollment,mk_edu.group_teacher,r,"[('section_id.teacher_id','=',user.id)]"
+attendance_company,attendance company,mk.edu.attendance,,crud,"[('company_id','in',company_ids)]"
+attendance_manager,attendance manager,mk.edu.attendance,mk_edu.group_manager,cru,
+attendance_teacher,attendance teacher,mk.edu.attendance,mk_edu.group_teacher,cru,"[('enrollment_id.section_id.teacher_id','=',user.id)]"
+grade_company,grade company,mk.edu.grade,,crud,"[('company_id','in',company_ids)]"
+grade_manager,grade manager,mk.edu.grade,mk_edu.group_manager,cru,
+grade_teacher,grade teacher,mk.edu.grade,mk_edu.group_teacher,cru,"[('enrollment_id.section_id.teacher_id','=',user.id)]"

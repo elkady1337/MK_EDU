@@ -1,0 +1,327 @@
+<odoo>
+    <record id="inquiry_list" model="ir.ui.view">
+        <field name="name">mk.edu.inquiry.list</field>
+        <field name="model">mk.edu.inquiry</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" decoration-muted="handled">
+                <field name="create_date"/>
+                <field name="name" readonly="1"/>
+                <field name="phone" readonly="1" widget="phone"/>
+                <field name="stage" readonly="1"/>
+                <field name="handled"/>
+            </list>
+        </field>
+    </record>
+    <record id="inquiry_action" model="ir.actions.act_window">
+        <field name="name">استفسارات القبول من الموقع</field>
+        <field name="res_model">mk.edu.inquiry</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="inquiry_menu" parent="mk_edu.school_menu" action="inquiry_action" sequence="11" groups="mk_edu.group_manager"/>
+    <template id="school_home" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <div class="d-flex gap-2 mb-3" groups="base.group_portal">
+                <a class="btn btn-primary" href="/my/student">بوابة الطالب</a>
+                <a class="btn btn-outline-primary" href="/my/parent">بوابة ولي الأمر</a>
+            </div>
+        </xpath>
+    </template>
+    <template id="nile_layout">
+        <html lang="ar" dir="rtl">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-out="title"/> | مدرسة النيل</title>
+                <link rel="stylesheet" href="/mk_edu_school/static/site/nile.css?v=3"/>
+                <script defer="defer" src="/mk_edu_school/static/site/portal.js?v=2"></script>
+            </head>
+            <body t-att-class="'public' if public_page else 'dashboard'">
+                <header>
+                    <div class="wrap bar">
+                        <a class="logo" href="/school">
+                            <svg viewBox="0 0 56 56" width="48" height="48" aria-hidden="true">
+                                <rect width="56" height="56" rx="17" fill="#075451"/>
+                                <circle cx="28" cy="16" r="6" fill="#ffc863"/>
+                                <path d="M10 19 Q19 19 26 26V43Q20 37 10 37Z M46 19Q37 19 30 26V43Q36 37 46 37Z" fill="#fffdf3"/>
+                                <path d="M10 30Q19 30 26 36M30 36Q37 30 46 30" stroke="#55cbb0" stroke-width="3" fill="none"/>
+                            </svg>
+                            <span>مدرسة النيل<small>NILE SCHOOL</small></span>
+                        </a>
+                        <nav t-if="public_page">
+                            <a href="#about">عن المدرسة</a><a href="#life">الحياة المدرسية</a><a href="#apply">القبول والتسجيل</a>
+                        </nav>
+                        <div t-if="public_page" class="actions">
+                            <a href="/my/teacher">بوابة المدرس</a>
+                            <a class="soft" href="/my/parent">ولي الأمر</a>
+                            <a class="btn" href="/my/student">بوابة الطالب <i></i></a>
+                        </div>
+                        <div t-else="" class="actions">
+                            <a href="/my">حسابي</a>
+                            <a class="soft" href="/web/session/logout?redirect=/school">تسجيل الخروج <i></i></a>
+                        </div>
+                    </div>
+                </header>
+                <t t-out="0"/>
+                <footer><div class="wrap bar"><strong>مدرسة النيل</strong>
+                    <a href="/school">الرئيسية</a><a href="/my/student">بوابة الطالب</a>
+                    <a href="/my/parent">بوابة ولي الأمر</a><a href="/my/teacher">بوابة المدرس</a><a href="/school#apply">تواصل معنا</a>
+                </div></footer>
+            </body>
+        </html>
+    </template>
+    <template id="school_site">
+        <t t-call="mk_edu_school.nile_layout">
+            <main>
+                <section id="about" class="wrap hero">
+                    <div class="intro">
+                        <span class="eyebrow"><em></em> من المرحلة الابتدائية حتى الثانوية</span>
+                        <h1>هنا يبدأ الفضول،<br/><span>ويكبر الشغف.</span></h1>
+                        <p>في مدرسة النيل، نبدأ بسؤال يطرحه الطالب ونمنحه فرصة ليجرّب ويكتشف. وتشارك الأسرة في الرحلة، من أول واجب حتى يوم التخرج.</p>
+                        <div class="actions"><a class="btn" href="#apply">استفسر عن القبول <i></i></a>
+                            <a class="textlink" href="#life">اكتشف المدرسة <i></i></a></div>
+                    </div>
+                    <div class="scene">
+                        <img src="/mk_edu_school/static/site/campus.png" alt="رسم لطلاب يتجهون إلى مبنى المدرسة بين أشجار النخيل" width="1536" height="1024"/>
+                        <span class="stamp"><i></i> مدرسة النيل</span>
+                    </div>
+                </section>
+                <section id="life">
+                    <div class="wrap">
+                        <span class="eyebrow"><em></em> الحياة المدرسية</span>
+                        <h2>يوم في مدرسة النيل</h2>
+                        <div class="features">
+                            <article><i></i><h3>داخل الفصل</h3><p>راجع مواعيد الحصص، اقرأ تعليمات المعلم، وسلّم واجبك من بوابة الطالب.</p><a href="/my/student">متابعة مهامي ←</a></article>
+                            <article><i></i><h3>وقت الاكتشاف</h3><p>استكشف مصادر المكتبة الرقمية التي اختارها معلمك وتعرّف على أنشطة الفصل من لوحة الإعلانات.</p><a href="/my/student#library">تصفّح المكتبة ←</a></article>
+                            <article><i></i><h3>الأسرة شريك</h3><p>تابع حضور أبنائك وواجباتهم والنتائج بعد نشرها، وراجع المصروفات من حساب ولي الأمر.</p><a href="/my/parent">متابعة الأبناء ←</a></article>
+                        </div>
+                    </div>
+                </section>
+                <section id="apply" class="wrap apply">
+                    <div><span class="eyebrow"><em></em> القبول والتسجيل</span>
+                        <h2>نفكّر معًا في الخطوة القادمة</h2>
+                        <p>اترك بيانات ولي الأمر ليتمكن فريق القبول من التواصل معك بشأن المرحلة المطلوبة والأوراق وموعد المقابلة.</p>
+                        <small>هذا طلب تواصل فقط. يُفتح ملف الطالب عند التقديم لدى إدارة المدرسة.</small>
+                    </div>
+                    <div class="box" t-if="message == 'ok'" role="status"><h3>استلمنا طلب التواصل</h3>
+                        <p>وصلت بياناتك إلى فريق القبول.</p><a href="/school">العودة للرئيسية ←</a></div>
+                    <form t-else="" class="box" action="/school/inquiry#apply" method="post">
+                        <p t-if="message" role="alert">راجع الاسم ورقم الهاتف والمرحلة الدراسية.</p>
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input name="fax" hidden="hidden" autocomplete="off" tabindex="-1"/>
+                        <label>اسم ولي الأمر<input name="contact" required="required" autocomplete="name" minlength="2" maxlength="80"/></label>
+                        <label>رقم الهاتف<input type="tel" name="phone" required="required" autocomplete="tel" maxlength="23" dir="ltr"/></label>
+                        <label>المرحلة المطلوبة<select name="stage" required="required">
+                            <option value="">اختر المرحلة</option><option value="primary">الابتدائية</option>
+                            <option value="middle">الإعدادية</option><option value="secondary">الثانوية</option>
+                        </select></label>
+                        <button class="btn">إرسال طلب التواصل <i></i></button>
+                    </form>
+                </section>
+            </main>
+        </t>
+    </template>
+    <template id="school_portal">
+        <t t-call="mk_edu_school.nile_layout">
+            <t t-set="path" t-value="'/my/parent' if parent else '/my/student'"/>
+            <main class="wrap portal">
+                <div t-if="not c" class="box no-access">
+                    <h1 t-out="title"/><h2>لا يوجد ملف مرتبط بهذا الحساب</h2>
+                    <p>استخدم حساب البوابة المفوّض من إدارة المدرسة. لو انتهت صلاحية التفويض، تواصل مع شؤون الطلاب لتجديده.</p>
+                    <a class="btn" t-att-href="'/my/student' if parent else '/my/parent'" t-out="'بوابة الطالب' if parent else 'بوابة ولي الأمر'"/>
+                    <a href="/web/session/logout?redirect=/school">تغيير الحساب</a>
+                </div>
+                <t t-else="">
+                    <aside>
+                        <section class="box identity">
+                            <div class="cover"></div><span class="avatar" t-out="c['student'][0]"/>
+                            <h3 t-out="c['student']"/><small dir="ltr" t-out="c['number']"/>
+                            <p t-out="c['section']"/>
+                            <details t-if="len(options) > 1">
+                                <summary t-out="'تغيير الابن أو السنة' if parent else 'تغيير العام الدراسي'"/>
+                                <a t-foreach="options" t-as="o" t-att-href="path + '?enrollment=%s' % o[0]" t-att-class="'current' if o[0] == c['id'] else ''">
+                                    <strong t-out="o[1]"/><small t-out="o[2]"/>
+                                </a>
+                            </details>
+                        </section>
+                        <nav class="box links">
+                            <a href="#work"><i></i> الواجبات والاختبارات</a>
+                            <a href="#calendar"><i></i> جدول الحصص</a>
+                            <a href="#attendance"><i></i> سجل الحضور</a>
+                            <a href="#results"><i></i> النتائج والشهادات</a>
+                            <a href="#library"><i></i> المكتبة والإعارات</a>
+                            <a t-if="parent" href="#services"><i></i> النقل والسكن والوجبات</a>
+                            <a t-if="parent" href="#requests"><i></i> طلبات الأسرة</a>
+                            <a t-if="parent" href="#fees"><i></i> المصروفات</a>
+                        </nav>
+                        <section class="box profile">
+                            <small>الفرع</small><strong t-out="c['campus'] or 'مدرسة النيل'"/>
+                            <small>معلم الفصل</small><strong t-out="c['teacher']"/>
+                        </section>
+                    </aside>
+                    <div class="workspace">
+                        <section class="welcome">
+                            <div><small t-out="title"/><h1><t t-out="'متابعة' if parent else 'أهلاً،'"/> <t t-out="c['student'].split()[0]"/></h1>
+                            <span t-out="'القيد الحالي' if c['active'] else 'سجل عام سابق'"/> · <t t-out="c['section']"/></div>
+                            <a href="#notices"><i></i> الإعلانات <b t-out="len(c['notices'])"/></a>
+                        </section>
+                        <section class="box" t-if="c['active'] and (c['urgent'] or c['absent_today'])" id="today">
+                            <h2>متابعة اليوم</h2>
+                            <a t-if="c['absent_today']" href="#attendance">تم تسجيل غياب اليوم · راجع سجل الحضور</a>
+                            <a class="line" t-foreach="c['urgent']" t-as="w" t-att-href="'#task-%s' % w['id']">
+                                <b t-out="w['name']"/><span>الموعد اليوم ←</span>
+                            </a>
+                        </section>
+                        <div class="metrics">
+                            <a href="#work"><i></i><span>واجبات مطلوبة<strong t-out="c['pending']"/></span></a>
+                            <a href="#work"><i></i><span>اختبارات قادمة<strong t-out="c['exams']"/></span></a>
+                            <a href="#attendance"><i></i><span>نسبة الحضور<strong t-out="str(c['rate']) + '%' if c['rate'] is not None else '—'"/></span></a>
+                        </div>
+                        <section class="box" id="work">
+                            <div class="split"><h2 t-out="'متابعة المهام' if parent else 'مهامي الدراسية'"/>
+                                <small>تم تسليم <b t-out="c['sent']"/> من <t t-out="len(c['tasks'])"/></small></div>
+                            <div class="filters" hidden="hidden" t-if="c['tasks']">
+                                <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+                                <button type="button" data-filter="open">المطلوب</button>
+                                <button type="button" data-filter="sent">التسليمات</button>
+                                <button type="button" data-filter="late">فات موعدها</button>
+                            </div>
+                            <p t-if="not c['tasks']" class="empty">لا توجد مهام لهذا الفصل.</p>
+                            <p id="no-match" class="empty" hidden="hidden">لا توجد مهام في هذا التصنيف.</p>
+                            <details t-foreach="c['tasks']" t-as="task" class="task" t-att-id="'task-%s' % task['id']"
+                                     t-att-data-state="task['state']">
+                                <summary>
+                                    <span class="subject"><strong t-out="task['name']"/>
+                                        <small><t t-out="task['subject']"/> · <t t-out="{'homework':'واجب','quiz':'اختبار قصير','exam':'امتحان'}[task['kind']]"/></small></span>
+                                    <span class="date"><i></i> <bdi t-out="task['due'].strftime('%d/%m/%Y')"/></span>
+                                    <span class="badge" t-out="{'open':'مطلوب','late':'فات الموعد','sent':'تم التسليم','marked':'تم التصحيح'}[task['state']]"/>
+                                    <i></i>
+                                </summary>
+                                <div class="task-body">
+                                    <p t-out="task['instructions'] or 'لا توجد تعليمات إضافية.'"/>
+                                    <p t-if="task['answer']"><b>إجابتك</b> · <t t-out="task['answer']"/></p>
+                                    <p t-if="task['feedback']"><b>تعليق المعلم</b> · <t t-out="task['feedback']"/></p>
+                                    <form t-if="task['submit']" method="post" action="/my/school/submit">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="enrollment" t-att-value="c['id']"/>
+                                        <input type="hidden" name="task" t-att-value="task['id']"/>
+                                        <label>إجابتك<textarea name="answer" required="required" maxlength="8000" rows="4" placeholder="اكتب إجابتك هنا…"></textarea></label>
+                                        <button class="btn">تسليم الإجابة <i></i></button>
+                                    </form>
+                                </div>
+                            </details>
+                        </section>
+                        <div class="duo">
+                            <section class="box" id="calendar">
+                                <a t-if="c['active']" t-att-href="'/my/school/calendar/%s' % c['id']">تنزيل الحصص ومواعيد التكليفات للتقويم (ICS)</a>
+                                <small t-if="c['active']">نسخة بالمواعيد من اليوم، دون ساعات محددة. أعد التنزيل عند تغيير الجدول.</small>
+                                <h2>الحصص القادمة</h2>
+                                <p t-if="not c['lessons']" class="empty">لا توجد حصص قادمة.</p>
+                                <div class="line" t-foreach="c['lessons']" t-as="lesson">
+                                    <span><strong t-out="lesson[2]"/><small>الحصة <t t-out="lesson[1]"/> · <t t-out="lesson[3]"/></small></span>
+                                    <bdi t-out="'اليوم' if lesson[0] == today else lesson[0].strftime('%d/%m')"/>
+                                </div>
+                            </section>
+                            <section class="box" id="attendance">
+                                <h2>سجل الحضور</h2>
+                                <t t-set="statuses" t-value="{'present':'حاضر','late':'متأخر','absent':'غائب','excused':'بعذر'}"/>
+                                <div class="attendance">
+                                    <div class="ring" t-att-style="'--rate: %s' % (c['rate'] or 0)">
+                                        <bdi t-out="str(c['rate']) + '%' if c['rate'] is not None else '—'"/>
+                                    </div>
+                                    <div><div t-foreach="statuses" t-as="status" class="split">
+                                        <span t-out="statuses[status]"/><strong t-out="c['counts'][status]"/></div></div>
+                                </div>
+                                <details t-if="c['attendance']"><summary>آخر أيام الحضور</summary>
+                                    <div class="line" t-foreach="c['attendance']" t-as="a">
+                                        <bdi t-out="a[0].strftime('%d/%m/%Y')"/><b t-out="statuses[a[1]]"/>
+                                    </div>
+                                </details>
+                            </section>
+                        </div>
+                        <section t-if="parent" class="box" id="services">
+                            <h2>النقل والسكن والوجبات</h2>
+                            <p t-if="not (c['trips'] or c['meals'] or c['stays'])" class="empty">لا توجد خدمات مسجلة.</p>
+                            <h3 t-if="c['trips']">آخر عشر رحلات حسب موعد المغادرة</h3>
+                            <div class="line" t-foreach="c['trips']" t-as="ride">
+                                <b t-out="ride[0]"/><bdi t-out="ride[1]"/><span>مقعد <t t-out="ride[2]"/></span>
+                                <strong t-out="{'draft':'محجوز','aboard':'على الحافلة','done':'تم التسليم'}[ride[3]]"/>
+                            </div>
+                            <p t-foreach="c['stays']" t-as="arrival">مقيم بالسكن منذ <bdi t-out="arrival"/></p>
+                            <h3 t-if="c['meals']">آخر عشر وجبات</h3>
+                            <div class="line" t-foreach="c['meals']" t-as="meal">
+                                <bdi t-out="meal[0]"/><span><t t-out="meal[1]"/> × <t t-out="meal[2]"/></span>
+                                <strong t-out="{'draft':'مطلوب','done':'تم التسليم','rejected':'ملغى'}[meal[3]]"/>
+                            </div>
+                        </section>
+                        <section t-if="parent" class="box" id="requests">
+                            <h2>طلبات الأسرة</h2>
+                            <p role="status" t-if="feedback" t-out="feedback"/>
+                            <form t-if="c['active']" method="post" action="/my/parent/request" class="family-request">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="enrollment" t-att-value="c['id']"/>
+                                <label>نوع الطلب<select name="kind"><option value="leave">إجازة أو عذر غياب</option>
+                                    <option value="complaint">شكوى</option><option value="support">طلب دعم</option>
+                                </select></label>
+                                <label>تاريخ الطلب أو يوم الغياب<input type="date" name="day" required="required" t-att-value="today"/></label>
+                                <label>التفاصيل<textarea name="note" required="required" maxlength="1500" rows="3"/></label>
+                                <button type="submit">إرسال للإدارة</button>
+                            </form>
+                            <p class="empty" t-if="not c['tickets']">لا توجد طلبات سابقة لهذا الحساب.</p>
+                            <details t-foreach="c['tickets']" t-as="ticket" class="task">
+                                <summary>
+                                    <b t-out="{'leave':'إجازة','complaint':'شكوى','support':'دعم'}[ticket[1]]"/>
+                                    <bdi t-out="ticket[0]"/>
+                                    <span t-out="{'draft':'قيد المراجعة','done':'معتمد','rejected':'مرفوض'}[ticket[2]]"/>
+                                </summary>
+                                <div class="task-body"><p t-out="ticket[3]"/><p t-if="ticket[4]">رد الإدارة · <t t-out="ticket[4]"/></p></div>
+                            </details>
+                        </section>
+                        <section t-if="parent" class="box" id="fees">
+                            <h2>المصروفات الدراسية</h2>
+                            <t t-set="bill" t-value="c['bill']"/>
+                            <p class="empty" t-if="not bill">لا توجد فاتورة منشورة متاحة لهذا الحساب.</p>
+                            <p t-elif="not bill[0]">لا توجد رسوم دراسية مستحقة.</p>
+                            <t t-else="">
+                                <div class="line"><bdi t-out="bill[0]"/><strong t-out="'مدفوعة' if not bill[2] else 'مستحقة'"/></div>
+                                <div class="line"><span>الإجمالي</span><bdi><t t-out="'%.2f' % bill[1]"/> <t t-out="bill[3]"/></bdi></div>
+                                <div class="line"><span>المتبقي</span><bdi><t t-out="'%.2f' % bill[2]"/> <t t-out="bill[3]"/></bdi></div>
+                                <h3 t-if="c['schedule']">مواعيد السداد</h3>
+                                <div class="line" t-foreach="c['schedule']" t-as="part">
+                                    <bdi t-out="part[0]"/>
+                                    <span>المتبقي <bdi t-out="'%.2f / %.2f %s' % (part[2], part[1], bill[3])"/></span>
+                                    <strong t-out="{'paid':'مسدد','overdue':'متأخر','due':'مستحق'}[part[3]]"/>
+                                </div>
+                            </t>
+                        </section>
+                        <section class="box" id="results">
+                            <div class="split"><h2>النتائج والشهادات</h2>
+                                <strong t-if="c['published']">المعدل <bdi><t t-out="c['average']"/>%</bdi></strong></div>
+                            <p t-if="not c['published']" class="empty">تظهر الدرجات هنا بعد اعتماد النتيجة ونشرها.</p>
+                            <div class="line" t-foreach="c['grades']" t-as="g">
+                                <span><t t-out="g[0]"/> · <t t-out="g[1]"/></span>
+                                <bdi><t t-out="g[2]"/> / <t t-out="g[3]"/></bdi>
+                            </div>
+                            <p t-if="c['certificate']">رقم شهادة التخرج <bdi t-out="c['certificate']"/></p>
+                        </section>
+                        <section class="box" id="notices"><h2>إعلانات المدرسة</h2>
+                            <p t-if="not c['notices']" class="empty">لا توجد إعلانات جديدة.</p>
+                            <article t-foreach="c['notices']" t-as="n"><strong t-out="n[0]"/><p t-out="n[1]"/></article>
+                        </section>
+                        <section class="box" id="library">
+                            <h2>الكتب المستعارة</h2>
+                            <p t-if="not c['loans']" class="empty">لا توجد كتب مطلوب إرجاعها.</p>
+                            <div class="line" t-foreach="c['loans']" t-as="book">
+                                <b t-out="book[0]"/><span>الرد في <bdi t-out="book[1]"/></span>
+                                <strong t-if="book[2]">متأخر</strong>
+                            </div>
+                            <h2>المكتبة الرقمية</h2>
+                            <p t-if="not c['resources']" class="empty">لم ينشر المعلم مصادر بعد.</p>
+                            <a class="line" t-foreach="c['resources']" t-as="r" t-att-href="r[1]" target="_blank" rel="noopener noreferrer">
+                                <span t-out="r[0]"/><i></i></a>
+                        </section>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>

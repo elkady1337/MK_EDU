@@ -1,0 +1,169 @@
+<odoo>
+    <record id="quality_list" model="ir.ui.view">
+        <field name="name">mk.edu.quality.list</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="due &lt; today and state != 'done'">
+                <field name="name"/>
+                <field name="campus_id"/>
+                <field name="year_id"/>
+                <field name="responsible_id"/>
+                <field name="due"/>
+                <field name="reviewer_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="quality_form" model="ir.ui.view">
+        <field name="name">mk.edu.quality.form</field>
+        <field name="model">mk.edu.quality</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_submit" string="إرسال" invisible="state not in ['draft','revise']"/>
+                    <button type="object" name="action_revise" string="إعادة للتصحيح" invisible="state != 'review'"/>
+                    <button type="object" name="action_sign" string="اعتماد" invisible="state != 'review'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group readonly="state != 'draft'">
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="campus_id"/>
+                            <field name="year_id"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="due"/>
+                            <field name="evidence"/>
+                            <field name="reviewer_id"/>
+                            <field name="review_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="finding"/>
+                        <field name="correction"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="quality_action" model="ir.actions.act_window">
+        <field name="name">الجودة والاعتماد</field>
+        <field name="res_model">mk.edu.quality</field>
+        <field name="view_mode">list,form,pivot</field>
+    </record>
+    <menuitem id="quality_menu" parent="mk_edu.school_menu" action="quality_action" sequence="92"/>
+    <record id="indicator_list" model="ir.ui.view">
+        <field name="name">mk.edu.section.indicators</field>
+        <field name="model">mk.edu.section</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" default_order="year_id desc, name">
+                <field name="campus_id"/>
+                <field name="year_id"/>
+                <field name="name"/>
+                <field name="capacity" sum="السعة"/>
+                <field name="occupied" sum="المستخدم"/>
+                <field name="remaining" sum="المتاح" decoration-danger="remaining == 0"/>
+                <field name="attendance_rate" widget="progressbar"/>
+                <field name="pass_rate" widget="progressbar"/>
+                <field name="graduates" sum="الخريجون"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="collected_due" groups="account.group_account_invoice"/>
+            </list>
+        </field>
+    </record>
+    <record id="indicators" model="ir.actions.act_window">
+        <field name="name">مؤشرات الشعب</field>
+        <field name="res_model">mk.edu.section</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="indicator_list"/>
+    </record>
+    <menuitem id="indicators_menu" parent="mk_edu.school_menu" action="indicators" sequence="91" groups="mk_edu.group_manager"/>
+    <record id="section_extra" model="ir.ui.view">
+        <field name="name">mk.edu.section.school</field>
+        <field name="model">mk.edu.section</field>
+        <field name="inherit_id" ref="mk_edu.section_view_form"/>
+        <field name="arch" type="xml">
+            <field name="capacity" position="after">
+                <field name="campus_id"/>
+                <field name="pass_mark"/>
+                <field name="terminal"/>
+                <field name="weighted"/>
+            </field>
+        </field>
+    </record>
+    <record id="enrollment_extra" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.school</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="inherit_id" ref="mk_edu.enrollment_view_form"/>
+        <field name="arch" type="xml">
+            <field name="tuition" position="after">
+                <field name="discount" readonly="state != 'draft'"/>
+                <field name="term_id" readonly="state != 'draft'"/>
+                <field name="published"/>
+                <field name="result_revision" invisible="not published"/>
+                <field name="next_section_id" invisible="not published or certificate" readonly="successor_id"/>
+                <field name="successor_id" invisible="not successor_id"/>
+                <field name="certificate" invisible="not certificate"/>
+                <field name="graduated_on" invisible="not certificate"/>
+            </field>
+            <button name="action_complete" position="after">
+                <button name="action_publish" string="نشر النتيجة" type="object" groups="mk_edu.group_manager" invisible="state != 'done' or published"/>
+                <button name="action_promote" string="إنشاء القيد التالي" type="object" groups="mk_edu.group_manager" invisible="not published or not next_section_id or successor_id or certificate"/>
+                <button name="action_graduate" string="اعتماد التخرج" type="object" groups="mk_edu.group_manager" invisible="not published or successor_id or certificate" confirm="اعتماد التخرج وإصدار رقم الشهادة؟"/>
+                <button name="action_refund" string="طلب إشعار دائن" type="object" groups="mk_edu.group_manager" invisible="not invoice_id"/>
+            </button>
+        </field>
+    </record>
+    <record id="alumni" model="ir.actions.act_window">
+        <field name="name">الخريجون</field>
+        <field name="res_model">mk.edu.enrollment</field>
+        <field name="domain">[('certificate','!=',False)]</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <menuitem id="alumni_menu" parent="mk_edu.school_menu" action="alumni" sequence="90"/>
+    <record id="certificate_action" model="ir.actions.report">
+        <field name="name">شهادة التخرج</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="binding_model_id" ref="mk_edu.model_mk_edu_enrollment"/>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mk_edu_school.certificate</field>
+    </record>
+    <template id="certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page p-4 text-center" dir="rtl" style="border: 5px double #175b58; color: #173a40;">
+                    <t t-if="doc.certificate">
+                        <t t-set="data" t-value="doc.certificate_data or doc._certificate_values()"/>
+                        <div style="border-bottom: 1px solid #bc9758; padding: 14px 0 18px;">
+                            <h3 t-out="data['school']"/>
+                            <span>العام الدراسي </span><bdi t-out="data['year']"/>
+                        </div>
+                        <h1 class="my-4" style="font-size: 36px; color: #175b58;">شهادة التخرج</h1>
+                        <div>تشهد إدارة المدرسة بأن</div>
+                        <h2 class="my-3" t-out="data['student']"/>
+                        <p>أتمّ الدراسة بنجاح في <strong t-out="data['section']"/></p>
+                        <table class="table my-4" style="text-align: right;">
+                            <thead><tr><th>المادة</th><th>التقييم</th><th>الدرجة</th><th>النهاية الكبرى</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="data['grades']" t-as="g">
+                                    <td t-out="g[0]"/><td t-out="g[1]"/><td t-out="g[2]"/><td t-out="g[3]"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mb-4">المعدل العام <bdi dir="ltr"><span t-out="'%.2f' % data['average']"/>%</bdi></h4>
+                        <div class="d-flex justify-content-between pt-3" style="border-top: 1px solid #bc9758;">
+                            <span>رقم الشهادة <bdi dir="ltr" t-out="doc.certificate"/></span>
+                            <span>رقم الطالب <bdi dir="ltr" t-out="data['number']"/></span>
+                            <span>تاريخ الاعتماد <bdi dir="ltr" t-out="doc.graduated_on.isoformat()"/></span>
+                        </div>
+                    </t>
+                    <p t-else="">لم يعتمد التخرج بعد.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

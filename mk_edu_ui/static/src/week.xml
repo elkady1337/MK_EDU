@@ -1,0 +1,43 @@
+<templates xml:space="preserve">
+    <t t-name="mk_edu_ui.Week">
+        <main class="o_action mk_overview overflow-auto" dir="rtl">
+            <t t-set="week" t-value="this.state.week"/>
+            <div class="mk_wrap">
+                <header>
+                    <h1>جدول الأسبوع</h1>
+                    <button t-on-click="() => this.actions.doAction('mk_edu_school.lesson_action')">تقويم الحصص</button>
+                </header>
+                <div class="mk_controls">
+                    <select class="form-select" aria-label="الشعبة" t-on-change="(ev) => this.load(week.start, ev.target.value)">
+                        <option value="">كل الشعب</option>
+                        <option t-foreach="week.sections" t-as="s" t-key="s.id" t-att-value="s.id" t-out="s.name"/>
+                    </select>
+                    <button class="mk_prev" t-on-click="() => this.load(week.prev)">السابق</button>
+                    <button class="mk_now" t-on-click="() => this.load(false)">اليوم</button>
+                    <button class="mk_next" t-on-click="() => this.load(week.next)">التالي</button>
+                    <input type="date" aria-label="أسبوع التاريخ" class="form-control" t-att-value="week.start"
+                           t-on-change="(ev) => this.load(ev.target.value)"/>
+                </div>
+                <div class="table-responsive">
+                    <table class="mk_week">
+                        <thead><tr><th>الحصة</th>
+                            <th t-foreach="week.days" t-as="day" t-key="day.day" t-att-class="day.today ? 'mk_today' : ''">
+                                <t t-out="day.label"/><small dir="ltr" t-out="day.day"/>
+                            </th>
+                        </tr></thead>
+                        <tbody><tr t-foreach="week.rows" t-as="row" t-key="row.period">
+                            <th t-out="row.period"/>
+                            <td t-foreach="row.cells" t-as="cell" t-key="cell_index">
+                                <button t-foreach="cell" t-as="lesson" t-key="lesson.id" t-on-click="() => this.open(lesson.id)">
+                                    <strong t-out="lesson.subject"/><small t-out="lesson.section"/>
+                                    <small t-out="lesson.teacher"/><small t-out="lesson.room"/>
+                                </button>
+                            </td>
+                        </tr></tbody>
+                    </table>
+                </div>
+                <p class="p-4 text-center fs-5" t-if="!week.rows.length">لا توجد حصص في هذا الأسبوع للشعب المحددة.</p>
+            </div>
+        </main>
+    </t>
+</templates>

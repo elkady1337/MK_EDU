@@ -1,0 +1,27 @@
+00-tour.pdf | pages 9
+01-teacher.pdf | pages 11
+02-student.pdf | pages 12
+03-parent.pdf | pages 18
+04-campus.pdf | pages 10
+05-admissions.pdf | pages 13
+06-learning.pdf | pages 13
+07-optical.pdf | pages 9
+08-services.pdf | pages 16
+09-community.pdf | pages 13
+10-care.pdf | pages 12
+11-finance.pdf | pages 11
+12-graduation.pdf | pages 10
+MK-EDU.pdf | pages 150
+00-tour.mp4 | H.264 1920x1080 | no audio | decoded 54s
+01-teacher.mp4 | H.264 1920x1080 | no audio | decoded 137s
+02-student.mp4 | H.264 1920x1080 | no audio | decoded 146s
+03-parent.mp4 | H.264 1920x1080 | no audio | decoded 211s
+04-campus.mp4 | H.264 1920x1080 | no audio | decoded 113s
+05-admissions.mp4 | H.264 1920x1080 | no audio | decoded 150s
+06-learning.mp4 | H.264 1920x1080 | no audio | decoded 137s
+07-optical.mp4 | H.264 1920x1080 | no audio | decoded 107s
+08-services.mp4 | H.264 1920x1080 | no audio | decoded 173s
+09-community.mp4 | H.264 1920x1080 | no audio | decoded 136s
+10-care.mp4 | H.264 1920x1080 | no audio | decoded 139s
+11-finance.mp4 | H.264 1920x1080 | no audio | decoded 127s
+12-graduation.mp4 | H.264 1920x1080 | no audio | decoded 120s

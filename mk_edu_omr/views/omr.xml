@@ -1,0 +1,92 @@
+<odoo>
+    <record id="sheet_optical" model="ir.ui.view">
+        <field name="name">mk.edu.sheet.optical</field>
+        <field name="model">mk.edu.sheet</field>
+        <field name="inherit_id" ref="mk_edu_ui.sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button type="object" name="action_issue" string="إصدار أوراق الشعبة" class="btn-primary"
+                            invisible="not answer_key" confirm="بعد الإصدار يُقفل المفتاح. هل راجعت الإجابات؟"/>
+                </header>
+            </xpath>
+            <field name="choices" position="after">
+                <field name="answer_key" dir="ltr" placeholder="ABCDABCD" readonly="scan_ids"/>
+            </field>
+            <xpath expr="//sheet" position="inside">
+                <p class="text-muted">أدخل مفتاحاً من ١ إلى ١٠٠ حرفاً بالترتيب. اطبع الورقة المخصصة لكل طالب من القائمة أدناه. ملف النموذج المرفق للأرشفة فقط.</p>
+                <field name="scan_ids" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="scan_list" model="ir.ui.view">
+        <field name="name">mk.edu.scan.list</field>
+        <field name="model">mk.edu.scan</field>
+        <field name="arch" type="xml">
+            <list class="mk_school">
+                <header>
+                    <button name="action_read_selected" type="object" string="تصحيح المحدد" confirm="قراءة المسودات فقط؟ سيتم تخطي الأوراق المقروءة ولن تُرصد أي درجات."/>
+                </header>
+                <field name="sheet_id"/>
+                <field name="enrollment_id"/>
+                <field name="filename" column_invisible="True"/>
+                <field name="paper" widget="binary" filename="filename"/>
+                <field name="detected" class="o_force_ltr"/>
+                <field name="score"/>
+                <field name="maximum"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'review'" decoration-info="state == 'ready'"/>
+            </list>
+        </field>
+    </record>
+    <record id="scan_form" model="ir.ui.view">
+        <field name="name">mk.edu.scan.form</field>
+        <field name="model">mk.edu.scan</field>
+        <field name="arch" type="xml">
+            <form class="mk_school" duplicate="0">
+                <header>
+                    <button name="action_read" type="object" string="التصحيح الضوئي" class="btn-primary" invisible="not image or state == 'done'"/>
+                    <button name="action_post" type="object" string="اعتماد ورصد الدرجة" class="btn-primary"
+                            confirm="تسجيل النتيجة في دفتر الدرجات وإغلاق الورقة؟" invisible="state not in ['review','ready']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="mk_title"><i class="oi" data-icon="checklist" title="تصحيح"/><h2>ورقة إجابة الطالب</h2></div>
+                    <group>
+                        <group string="الطباعة والمسح">
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="sheet_id" readonly="id"/>
+                            <field name="section_id" invisible="1"/>
+                            <field name="enrollment_id" readonly="id" domain="[('section_id','=',section_id),('state','=','active')]"/>
+                            <field name="code"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="paper" filename="filename" invisible="not id"/>
+                            <field name="image" readonly="state == 'done'" invisible="not id"/>
+                        </group>
+                        <group string="نتيجة القراءة" invisible="state == 'draft'">
+                            <label for="detected"/><div dir="ltr"><field name="detected" class="o_force_ltr"/></div>
+                            <label for="corrected"/><div dir="ltr"><field name="corrected" readonly="state == 'done'"/></div>
+                            <field name="reason" readonly="state == 'done'"/>
+                            <field name="score" invisible="not corrected"/>
+                            <field name="maximum"/>
+                            <field name="submission_id" invisible="state != 'done'"/>
+                            <field name="grade_id" invisible="state != 'done'"/>
+                            <field name="reviewer_id" invisible="state != 'done'"/>
+                            <field name="reviewed_at" invisible="state != 'done'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="state != 'draft'">احفظ أولاً لتنزيل الورقة. ارفع صورة JPG أو PNG أو ملف PDF لصفحة واحدة مع ظهور الزوايا الأربع والرمز بوضوح.</div>
+                    <div class="alert alert-warning" role="status" invisible="state != 'review'">علامة الاستفهام تعني قراءة غير مؤكدة والشرطة تعني إجابة متروكة. اكتب الإجابات بالترتيب وسجّل سبب القرار. لا تُعتمد الدرجة قبل المراجعة.</div>
+                    <field name="preview" widget="image" invisible="not preview" class="w-100"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="scan_action" model="ir.actions.act_window">
+        <field name="name">التصحيح الضوئي</field>
+        <field name="res_model">mk.edu.scan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">ابدأ من أوراق الإجابة وأصدر أوراق الشعبة بعد مراجعة المفتاح.</p></field>
+    </record>
+    <menuitem id="scan_menu" name="التصحيح الضوئي" parent="mk_edu_ui.assessment" action="scan_action" sequence="14" groups="mk_edu.group_manager"/>
+</odoo>
+

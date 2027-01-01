@@ -1,0 +1,327 @@
+<odoo>
+    <record id="deep_task" model="ir.ui.view">
+        <field name="name">mk.edu.task.progress</field>
+        <field name="model">mk.edu.task</field>
+        <field name="inherit_id" ref="links_task"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_publish_homework" type="object" string="نشر الواجب" class="btn-primary" invisible="not id or kind != 'homework' or delivery_state != 'draft'"/>
+                <button name="action_close_homework" type="object" string="إغلاق التسليم" invisible="not id or kind != 'homework' or delivery_state != 'open'" confirm="سيتوقف استلام الحلول والمحاولات الإضافية. هل راجعت قائمة من لم يسلّموا؟"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group invisible="kind != 'homework'">
+                    <field name="delivery_state" readonly="id"/>
+                    <field name="closed_by" invisible="not closed_by"/>
+                    <field name="closed_at" invisible="not closed_at"/>
+                </group>
+                <notebook>
+                    <page string="متابعة التسليم" invisible="kind != 'homework'">
+                        <p>تشمل القائمة طلاب الشعبة النشطين المكلّفين بهذا الواجب. تظل المهلة متاحة حتى نهاية يوم التسليم مع الأيام الإضافية.</p>
+                        <field name="missing_ids" readonly="1">
+                            <list><field name="seat"/><field name="student_id"/><field name="section_id"/></list>
+                        </field>
+                        <group groups="mk_edu.group_manager">
+                            <field name="override_note" readonly="delivery_state == 'closed'"/>
+                        </group>
+                    </page>
+                    <page string="محاولات فردية" invisible="kind != 'homework'">
+                        <p>أضف منحة لطالب سلّم واجبه ولم يُصحح بعد. تُضاف إلى العدد العام ضمن نفس المهلة، وتُحفظ في السجل بعد التأكيد.</p>
+                        <field name="retry_ids" readonly="not id or delivery_state != 'open'">
+                            <list editable="bottom" delete="0">
+                                <field name="enrollment_id" readonly="id" domain="[('section_id','=',parent.section_id),('state','=','active')]"/>
+                                <field name="attempts" readonly="id"/><field name="reason" readonly="id"/>
+                                <field name="create_uid" readonly="1"/><field name="create_date" readonly="1"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="نواتج التعلم">
+                        <field name="outcome_ids" readonly="delivery_state == 'closed'">
+                            <list editable="bottom"><field name="name"/><field name="weight" sum="مجموع الأوزان"/></list>
+                        </field>
+                    </page>
+                    <page string="تحليل الدرجات">
+                        <group>
+                            <field name="grade_count"/>
+                            <field name="grade_min" invisible="not grade_count"/>
+                            <field name="grade_max" invisible="not grade_count"/>
+                            <field name="grade_span" invisible="not grade_count"/>
+                            <field name="grade_mean" invisible="not grade_count"/>
+                            <field name="grade_median" invisible="not grade_count"/>
+                            <field name="grade_variance" invisible="grade_count &lt; 2"/>
+                            <field name="grade_deviation" invisible="grade_count &lt; 2"/>
+                        </group>
+                        <p invisible="grade_count">لم تُرصد درجات لهذا التقييم بعد.</p>
+                        <group invisible="not grade_count"><field name="grade_distribution"/></group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+    <record id="deep_student" model="ir.ui.view">
+        <field name="name">mk.edu.student.progress</field>
+        <field name="model">mk.edu.student</field>
+        <field name="inherit_id" ref="links_student"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='skill_ids']/list/field[@name='progress']" position="before">
+                <field name="source"/><field name="level"/>
+            </xpath>
+            <xpath expr="//page[field[@name='skill_ids']]" position="after">
+                <page string="دفتر الدرجات" groups="mk_edu.group_teacher">
+                    <button name="action_gradebook_file" type="object" groups="base.group_allow_export" string="تنزيل الدرجات Excel" icon="fa-download" invisible="not id" class="btn-primary"/>
+                    <field name="book_grade_ids" readonly="1">
+                        <list create="0" edit="0" delete="0"><field name="enrollment_id"/><field name="subject"/><field name="assessment"/><field name="final_score"/><field name="maximum"/></list>
+                    </field>
+                </page>
+                <page string="سجل الإنجازات" groups="mk_edu.group_manager">
+                    <field name="achievement_ids" readonly="1">
+                        <list><field name="date"/><field name="note"/><field name="response"/><field name="state"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="deep_section" model="ir.ui.view">
+        <field name="name">mk.edu.section.template</field>
+        <field name="model">mk.edu.section</field>
+        <field name="inherit_id" ref="online_admission"/>
+        <field name="arch" type="xml">
+            <field name="intake_label" position="before">
+                <field name="web_template_id" groups="mk_edu.group_manager"/>
+                <field name="minimum_students"/>
+            </field>
+        </field>
+    </record>
+    <record id="deep_lead" model="ir.ui.view">
+        <field name="name">mk.edu.inquiry.answers</field>
+        <field name="model">mk.edu.inquiry</field>
+        <field name="inherit_id" ref="online_lead"/>
+        <field name="arch" type="xml">
+            <field name="intake_id" position="after">
+                <field name="student_name"/><field name="birth"/><field name="contact_email" optional="hide"/>
+                <field name="city" optional="hide"/><field name="extra_question" optional="hide"/><field name="extra_answer" optional="hide"/><field name="custom_answers" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="template_list" model="ir.ui.view">
+        <field name="name">mk.edu.intake.template.list</field>
+        <field name="model">mk.edu.intake.template</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="ask_student"/><field name="ask_email"/><field name="ask_birth"/><field name="ask_city"/><field name="question"/></list>
+        </field>
+    </record>
+    <record id="template_form" model="ir.ui.view">
+        <field name="name">mk.edu.intake.template.form</field>
+        <field name="model">mk.edu.intake.template</field>
+        <field name="arch" type="xml">
+            <form class="mk_school"><sheet>
+                <div class="mk_title"><h2>قالب التقديم الإلكتروني</h2></div>
+                <group><field name="name"/><field name="intro"/><field name="submit_label"/></group>
+                <p>يظهر اسم ولي الأمر والهاتف دائمًا. الحقول التالية مطلوبة عند تفعيلها. اجمع الحد الأدنى اللازم للتقديم.</p>
+                <group><field name="ask_student"/><field name="ask_email"/><field name="ask_birth"/><field name="ask_city"/><field name="question"/></group>
+                <separator string="حقول إضافية مرتبة بعد بيانات الطالب"/>
+                <field name="item_ids">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle"/><field name="name"/><field name="kind"/>
+                        <field name="mandatory"/><field name="choices" readonly="kind != 'select'" required="kind == 'select'"/>
+                    </list>
+                </field>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="template_action" model="ir.actions.act_window">
+        <field name="name">قوالب التقديم</field>
+        <field name="res_model">mk.edu.intake.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="template_menu" parent="mk_edu.school_menu" action="template_action" sequence="10"/>
+    <record id="route_list" model="ir.ui.view">
+        <field name="name">mk.edu.bus.route.list</field>
+        <field name="model">mk.edu.bus.route</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="remaining == 0"><field name="name"/><field name="vehicle_id"/><field name="start"/><field name="end"/><field name="cost"/><field name="seats"/><field name="confirmed"/><field name="remaining"/></list>
+        </field>
+    </record>
+    <record id="route_form" model="ir.ui.view">
+        <field name="name">mk.edu.bus.route.form</field>
+        <field name="model">mk.edu.bus.route</field>
+        <field name="arch" type="xml">
+            <form class="mk_school">
+                <header><button name="action_staff" type="object" string="طلب نقل موظف" invisible="not id"/><button name="action_apply" type="object" string="إضافة طلب اشتراك" class="btn-primary" invisible="not id"/></header>
+                <sheet>
+                    <div class="mk_title"><h2>سجل خط النقل</h2></div>
+                    <group>
+                        <group><field name="name"/><field name="vehicle_id"/><field name="start"/><field name="end"/></group>
+                        <group><field name="currency_id" invisible="1"/><field name="cost"/><field name="product_id"/><field name="payment_term_id"/><field name="seats"/><field name="confirmed"/><field name="remaining"/></group>
+                    </group>
+                    <separator string="الموظفون"/>
+                    <field name="staff_ids" readonly="1">
+                        <list><field name="employee_id"/><field name="pickup_point"/><field name="state"/><field name="invoice_id" groups="account.group_account_invoice"/></list>
+                    </field>
+                    <separator string="الطلاب"/>
+                    <field name="agreement_ids" readonly="1">
+                        <list><field name="enrollment_id"/><field name="pickup_point"/><field name="create_date"/><field name="state"/><field name="invoice_id" groups="account.group_account_invoice"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="route_action" model="ir.actions.act_window">
+        <field name="name">سجلات خطوط النقل</field>
+        <field name="res_model">mk.edu.bus.route</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="route_menu" parent="mk_edu_school.transport" action="route_action" sequence="7"/>
+    <record id="agreement_route" model="ir.ui.view">
+        <field name="name">mk.edu.agreement.route</field>
+        <field name="model">mk.edu.agreement</field>
+        <field name="inherit_id" ref="agreement_form"/>
+        <field name="arch" type="xml">
+            <field name="enrollment_id" position="after">
+                <field name="route_id" readonly="id"/><field name="pickup_point" readonly="state != 'draft'" required="route_id"/>
+            </field>
+        </field>
+    </record>
+    <record id="formula_list" model="ir.ui.view">
+        <field name="name">mk.edu.metric.formula.list</field>
+        <field name="model">mk.edu.metric.formula</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/><field name="numerator"/><field name="operator"/><field name="denominator"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="formula_action" model="ir.actions.act_window">
+        <field name="name">مؤشراتي المحسوبة</field>
+        <field name="res_model">mk.edu.metric.formula</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="formula_menu" parent="mk_edu.school_menu" action="formula_action" sequence="28" groups="mk_edu.group_teacher"/>
+    <template id="my_skills" inherit_id="mk_edu_school.school_portal">
+        <xpath expr="//section[@id='notices']" position="before">
+            <section id="my-skills" class="box" t-if="'my_skills' in c">
+                <h2>مهاراتي</h2>
+                <div t-foreach="c['my_skills']" t-as="skill" class="line">
+                    <span t-out="skill[0]"/>
+                    <small t-out="'تقييم ذاتي' if skill[3] == 'self' else 'تقييم المدرسة'"/>
+                    <b><t t-out="skill[1]"/> · <t t-out="skill[2]"/>٪</b>
+                </div>
+                <details>
+                    <summary>إضافة تقييم ذاتي أو تحديثه</summary>
+                    <p>اكتب نفس اسم المهارة لتحديث تقييمك. يبقى تقييم المدرسة مستقلًا.</p>
+                    <form t-att-action="'/my/student/skill/%s' % c['id']" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <label>المهارة<input name="skill" required="required" maxlength="72"/></label>
+                        <label>تقييمي<select name="progress">
+                            <option value="0">لم أبدأ</option><option value="25">مبتدئ</option>
+                            <option value="50">متوسط</option><option value="75">متقدم</option>
+                            <option value="100">متقن</option>
+                        </select></label>
+                        <button class="btn">حفظ التقييم</button>
+                    </form>
+                </details>
+            </section>
+        </xpath>
+    </template>
+    <record id="omr_breakdown" model="ir.ui.view">
+        <field name="name">mk.edu.scan.breakdown</field>
+        <field name="model">mk.edu.scan</field>
+        <field name="inherit_id" ref="mk_edu_omr.scan_list"/>
+        <field name="arch" type="xml">
+            <field name="score" position="before">
+                <field name="correct_count"/><field name="wrong_count"/><field name="blank_count"/><field name="unclear_count"/>
+            </field>
+        </field>
+    </record>
+    <record id="omr_review" model="ir.ui.view">
+        <field name="name">mk.edu.scan.review</field>
+        <field name="model">mk.edu.scan</field>
+        <field name="inherit_id" ref="mk_edu_omr.scan_form"/>
+        <field name="arch" type="xml">
+            <field name="score" position="before">
+                <field name="correct_count"/><field name="wrong_count"/><field name="blank_count"/><field name="unclear_count"/>
+                <field name="issues" invisible="not issues"/>
+            </field>
+        </field>
+    </record>
+    <record id="exam_timing" model="ir.ui.view">
+        <field name="name">mk.edu.task.timing</field>
+        <field name="model">mk.edu.task</field>
+        <field name="inherit_id" ref="deep_task"/>
+        <field name="arch" type="xml">
+            <field name="exam_session_id" position="after">
+                <field name="exam_code" invisible="kind != 'exam'"/>
+                <field name="pass_score" invisible="kind != 'exam'"/>
+                <field name="exam_start" invisible="kind != 'exam'"/>
+                <field name="exam_end" invisible="kind != 'exam'"/>
+            </field>
+        </field>
+    </record>
+    <record id="session_details" model="ir.ui.view">
+        <field name="name">mk.edu.exam.session.details</field>
+        <field name="model">mk.edu.exam.session</field>
+        <field name="inherit_id" ref="session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header><button name="action_exams" type="object" string="فتح الامتحانات" class="btn-primary" invisible="not id"/></header>
+            </xpath>
+            <field name="name" position="after"><field name="code"/><field name="category"/></field>
+            <field name="due" position="after"><field name="exam_start"/><field name="exam_end"/><field name="pass_score"/></field>
+        </field>
+    </record>
+    <record id="panel_details" model="ir.ui.view">
+        <field name="name">mk.edu.project.panel</field>
+        <field name="model">mk.edu.project</field>
+        <field name="inherit_id" ref="links_project"/>
+        <field name="arch" type="xml">
+            <field name="committee_ids" position="after">
+                <field name="area"/><field name="department"/><field name="registered"/>
+                <field name="panel_ids" colspan="2">
+                    <list editable="bottom">
+                        <field name="member_id" domain="[('id','in',parent.committee_ids)]"/>
+                        <field name="role"/>
+                    </list>
+                </field>
+            </field>
+        </field>
+    </record>
+    <record id="library_action" model="ir.actions.client">
+        <field name="name">متابعة المكتبة</field>
+        <field name="tag">mk_edu_navigation.library</field>
+        <field name="path">school-library</field>
+    </record>
+    <menuitem id="library_board" name="متابعة المكتبة" action="library_action" parent="mk_edu_school.library" sequence="1" groups="mk_edu.group_manager"/>
+    <record id="profile_family" model="ir.ui.view">
+        <field name="name">mk.edu.delegation.family</field>
+        <field name="model">mk.edu.delegation</field>
+        <field name="inherit_id" ref="links_delegation"/>
+        <field name="arch" type="xml">
+            <field name="role" position="after">
+                <field name="kinship" invisible="role == 'student'"/>
+            </field>
+            <xpath expr="//sheet" position="inside">
+                <group string="الأبناء بتفويض ولي أمر ساري" invisible="role != 'guardian' or not id">
+                    <field name="family_links" readonly="1" nolabel="1" colspan="2">
+                        <list create="0" delete="0" edit="0">
+                            <field name="student_id"/><field name="kinship"/><field name="expires"/><field name="collect"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="teacher_totals" model="ir.ui.view">
+        <field name="name">mk.edu.teacher.totals</field>
+        <field name="model">mk.edu.teacher</field>
+        <field name="inherit_id" ref="teacher_form"/>
+        <field name="arch" type="xml">
+            <field name="subjects" position="after">
+                <group>
+                    <field name="assigned_hours"/>
+                    <field name="load_currency_id" invisible="1"/>
+                    <field name="assigned_cost" groups="mk_edu.group_manager"/>
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

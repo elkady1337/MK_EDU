@@ -1,0 +1,256 @@
+<odoo>
+    <record id="student_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.student.list</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="english_name"/>
+                <field name="birth_date"/>
+                <field name="guardian_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="student_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.student.form</field>
+        <field name="model">mk.edu.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="number" readonly="id"/>
+                        <field name="name"/>
+                        <field name="english_name"/>
+                        <field name="birth_date"/>
+                        <field name="guardian_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <notebook>
+                        <page string="Enrollments" name="enrollment_ids">
+                            <field name="enrollment_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="student_action" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">mk.edu.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="enrollment_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.list</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="section_id"/>
+                <field name="seat"/>
+                <field name="average"/>
+                <field name="tuition" readonly="state != 'draft'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="invoice_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+            </list>
+        </field>
+    </record>
+    <record id="enrollment_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.form</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enroll" type="object" string="Enroll" class="btn-primary" groups="mk_edu.group_manager" invisible="state != 'draft'"/>
+                    <button name="action_invoice" type="object" string="Create invoice" groups="mk_edu.group_manager" invisible="state != 'active' or invoice_id or not tuition"/>
+                    <button name="action_complete" type="object" string="Complete year" groups="mk_edu.group_manager" invisible="state != 'active'" confirm="Lock attendance and grades?"/>
+                    <button name="action_withdraw" type="object" string="انسحاب أو تحويل" groups="mk_edu.group_manager" invisible="state != 'active'" confirm="إخلاء المقعد وإيقاف القيد مع حفظ المستحقات والسجل؟"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="student_id" readonly="id"/>
+                        <field name="section_id" readonly="id"/>
+                        <field name="seat"/>
+                        <field name="exit_reason" invisible="state not in ['active','withdrawn']" readonly="state != 'active'"/>
+                        <field name="average"/>
+                        <field name="tuition" readonly="state != 'draft'"/>
+                        <field name="currency_id" invisible="True"/>
+                        <field name="invoice_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <notebook>
+                        <page string="Attendance" name="attendance_ids">
+                            <field name="attendance_ids" readonly="1"/>
+                        </page>
+                        <page string="Grades" name="grade_ids">
+                            <field name="grade_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="enrollment_action" model="ir.actions.act_window">
+        <field name="name">Enrollments</field>
+        <field name="res_model">mk.edu.enrollment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="attendance_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.list</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="enrollment_id"/>
+                <field name="date"/>
+                <field name="status" widget="badge" decoration-danger="status == 'absent'" decoration-success="status == 'present'"/>
+                <field name="note"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="attendance_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.attendance.form</field>
+        <field name="model">mk.edu.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="enrollment_id" readonly="id"/>
+                        <field name="date"/>
+                        <field name="status" widget="badge" decoration-danger="status == 'absent'" decoration-success="status == 'present'"/>
+                        <field name="note"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="attendance_action" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">mk.edu.attendance</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="grade_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.grade.list</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="enrollment_id"/>
+                <field name="date"/>
+                <field name="subject"/>
+                <field name="assessment"/>
+                <field name="score"/>
+                <field name="maximum"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="grade_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.grade.form</field>
+        <field name="model">mk.edu.grade</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="enrollment_id" readonly="id"/>
+                        <field name="date"/>
+                        <field name="subject"/>
+                        <field name="assessment"/>
+                        <field name="score"/>
+                        <field name="maximum"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="grade_action" model="ir.actions.act_window">
+        <field name="name">Grades</field>
+        <field name="res_model">mk.edu.grade</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="year_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.year.list</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="year_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.year.form</field>
+        <field name="model">mk.edu.year</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_start" readonly="id"/>
+                        <field name="date_end" readonly="id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="year_action" model="ir.actions.act_window">
+        <field name="name">Academic years</field>
+        <field name="res_model">mk.edu.year</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="section_view_list" model="ir.ui.view">
+        <field name="name">mk.edu.section.list</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="teacher_id"/>
+                <field name="capacity"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="section_view_form" model="ir.ui.view">
+        <field name="name">mk.edu.section.form</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="year_id"/>
+                        <field name="teacher_id"/>
+                        <field name="capacity" readonly="id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <notebook>
+                        <page string="Enrollments" name="enrollment_ids">
+                            <field name="enrollment_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="section_action" model="ir.actions.act_window">
+        <field name="name">Sections</field>
+        <field name="res_model">mk.edu.section</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="school_menu" name="Schools" groups="group_teacher" sequence="5"/>
+    <menuitem id="student_menu" parent="school_menu" action="student_action" sequence="20"/>
+    <menuitem id="enrollment_menu" parent="school_menu" action="enrollment_action" sequence="30"/>
+    <menuitem id="attendance_menu" parent="school_menu" action="attendance_action" sequence="40"/>
+    <menuitem id="grade_menu" parent="school_menu" action="grade_action" sequence="50"/>
+    <menuitem id="year_menu" parent="school_menu" action="year_action" sequence="60"/>
+    <menuitem id="section_menu" parent="school_menu" action="section_action" sequence="70"/>
+</odoo>

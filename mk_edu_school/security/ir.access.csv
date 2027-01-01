@@ -1,0 +1,52 @@
+id,name,model_id,group_id/id,operation,domain
+admission_company,admission company,mk.edu.admission,,crud,"[('company_id','in',company_ids)]"
+admission_manager,admission manager,mk.edu.admission,mk_edu.group_manager,cru,
+campus_company,campus company,mk.edu.campus,,crud,"[('company_id','in',company_ids)]"
+campus_manager,campus manager,mk.edu.campus,mk_edu.group_manager,cru,
+campus_teacher,campus teacher,mk.edu.campus,mk_edu.group_teacher,r,
+term_company,term company,mk.edu.term,,crud,"[('company_id','in',company_ids)]"
+term_manager,term manager,mk.edu.term,mk_edu.group_manager,cru,
+term_teacher,term teacher,mk.edu.term,mk_edu.group_teacher,r,
+room_company,room company,mk.edu.room,,crud,"[('company_id','in',company_ids)]"
+room_manager,room manager,mk.edu.room,mk_edu.group_manager,cru,
+room_teacher,room teacher,mk.edu.room,mk_edu.group_teacher,r,"[('kind','=','class')]"
+lesson_company,lesson company,mk.edu.lesson,,crud,"[('company_id','in',company_ids)]"
+lesson_manager,lesson manager,mk.edu.lesson,mk_edu.group_manager,cru,
+lesson_teacher,lesson teacher,mk.edu.lesson,mk_edu.group_teacher,r,"[('section_id.teacher_id','=',user.id)]"
+task_company,task company,mk.edu.task,,crud,"[('company_id','in',company_ids)]"
+task_manager,task manager,mk.edu.task,mk_edu.group_manager,cru,
+task_teacher,task teacher,mk.edu.task,mk_edu.group_teacher,cru,"[('section_id.teacher_id','=',user.id)]"
+submission_company,submission company,mk.edu.submission,,crud,"[('company_id','in',company_ids)]"
+submission_manager,submission manager,mk.edu.submission,mk_edu.group_manager,cru,
+submission_teacher,submission teacher,mk.edu.submission,mk_edu.group_teacher,cru,"[('enrollment_id.section_id.teacher_id','=',user.id)]"
+delegation_company,delegation company,mk.edu.delegation,,crud,"[('company_id','in',company_ids)]"
+delegation_manager,delegation manager,mk.edu.delegation,mk_edu.group_manager,cru,
+notice_company,notice company,mk.edu.notice,,crud,"[('company_id','in',company_ids)]"
+notice_manager,notice manager,mk.edu.notice,mk_edu.group_manager,cru,
+notice_teacher,notice teacher,mk.edu.notice,mk_edu.group_teacher,cru,"[('section_id.teacher_id','=',user.id)]"
+care_company,care company,mk.edu.care,,crud,"[('company_id','in',company_ids)]"
+care_manager,care manager,mk.edu.care,mk_edu.group_manager,cru,
+clinic_company,clinic company,mk.edu.clinic,,crud,"[('company_id','in',company_ids)]"
+clinic_clinic,clinic clinic,mk.edu.clinic,mk_edu_school.group_clinic,cru,
+trip_company,trip company,mk.edu.trip,,crud,"[('company_id','in',company_ids)]"
+trip_manager,trip manager,mk.edu.trip,mk_edu.group_manager,cru,
+passenger_company,passenger company,mk.edu.passenger,,crud,"[('company_id','in',company_ids)]"
+passenger_manager,passenger manager,mk.edu.passenger,mk_edu.group_manager,cru,
+book_company,book company,mk.edu.book,,crud,"[('company_id','in',company_ids)]"
+book_manager,book manager,mk.edu.book,mk_edu.group_manager,cru,
+loan_company,loan company,mk.edu.loan,,crud,"[('company_id','in',company_ids)]"
+loan_manager,loan manager,mk.edu.loan,mk_edu.group_manager,cru,
+resource_company,resource company,mk.edu.resource,,crud,"[('company_id','in',company_ids)]"
+resource_manager,resource manager,mk.edu.resource,mk_edu.group_manager,cru,
+resource_teacher,resource teacher,mk.edu.resource,mk_edu.group_teacher,cru,"[('section_id.teacher_id','=',user.id)]"
+meal_company,meal company,mk.edu.meal,,crud,"[('company_id','in',company_ids)]"
+meal_manager,meal manager,mk.edu.meal,mk_edu.group_manager,cru,
+stay_company,stay company,mk.edu.stay,,crud,"[('company_id','in',company_ids)]"
+stay_manager,stay manager,mk.edu.stay,mk_edu.group_manager,cru,
+clinic_students,clinic students,mk.edu.student,mk_edu_school.group_clinic,r,
+quality_company,quality company,mk.edu.quality,,crud,"[('company_id','in',company_ids)]"
+quality_manager,quality manager,mk.edu.quality,mk_edu.group_manager,cru,
+review_company,School review company,mk.edu.review,,crud,"[('company_id','in',company_ids)]"
+review_manager,School review decision,mk.edu.review,mk_edu.group_manager,cru,
+inquiry_company,School inquiry company,mk.edu.inquiry,,crud,"[('company_id','in',company_ids)]"
+inquiry_manager,School inquiry manager,mk.edu.inquiry,mk_edu.group_manager,ru,

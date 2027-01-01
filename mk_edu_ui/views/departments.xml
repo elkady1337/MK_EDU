@@ -1,0 +1,632 @@
+<odoo>
+    <menuitem id="office" parent="mk_edu.school_menu" name="الإدارة" sequence="80"/>
+    <menuitem id="development" parent="mk_edu.school_menu" name="الأنشطة والتأهيل" sequence="78"/>
+    <menuitem id="assessment" parent="mk_edu.school_menu" name="التقييم والاختبارات" sequence="77"/>
+    <record id="homework" model="ir.actions.act_window">
+        <field name="name">الواجبات</field>
+        <field name="res_model">mk.edu.task</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="domain">[('kind', '=', 'homework')]</field>
+        <field name="context">{'default_kind': 'homework'}</field>
+        <field name="search_view_id" ref="task_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد موعد التسليم وأضف تعليمات الواجب</p>
+        </field>
+    </record>
+    <menuitem id="homework_menu" parent="assessment" name="الواجبات" sequence="5" action="homework"/>
+    <record id="exam" model="ir.actions.act_window">
+        <field name="name">الامتحانات</field>
+        <field name="res_model">mk.edu.task</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="domain">[('kind', '=', 'exam')]</field>
+        <field name="context">{'default_kind': 'exam'}</field>
+        <field name="search_view_id" ref="task_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">حدد المادة وموعد الامتحان</p>
+        </field>
+    </record>
+    <menuitem id="exam_menu" parent="assessment" name="الامتحانات" sequence="6" action="exam"/>
+    <record id="quiz" model="ir.actions.act_window">
+        <field name="name">الاختبارات القصيرة</field>
+        <field name="res_model">mk.edu.task</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="domain">[('kind', '=', 'quiz')]</field>
+        <field name="context">{'default_kind': 'quiz'}</field>
+        <field name="search_view_id" ref="task_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اختر الاختبار الإلكتروني أو أدخل التقييم القصير</p>
+        </field>
+    </record>
+    <menuitem id="quiz_menu" parent="assessment" name="الاختبارات القصيرة" sequence="7" action="quiz"/>
+    <menuitem id="project_menu" parent="development" name="مشروعات التخرج" sequence="10" action="project_action" groups="mk_edu.group_manager"/>
+    <menuitem id="placement_menu" parent="development" name="فرص التدريب" sequence="11" action="placement_action" groups="mk_edu.group_manager"/>
+    <menuitem id="sheet_menu" parent="assessment" name="أوراق الإجابة" sequence="12" action="sheet_action" groups="mk_edu.group_manager"/>
+    <menuitem id="document_menu" parent="office" name="المستندات" sequence="13" action="document_action" groups="mk_edu.group_manager"/>
+    <record id="approvals" model="ir.actions.act_window">
+        <field name="name">الموافقات الطلابية</field>
+        <field name="res_model">mk.edu.care</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="context">{'search_default_draft':1}</field>
+        <field name="search_view_id" ref="care_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">لا توجد طلبات معلقة. أزل مرشح الطلبات المفتوحة لمراجعة القرارات السابقة.</p>
+        </field>
+    </record>
+    <menuitem id="approvals_menu" parent="office" name="الموافقات" sequence="14" action="approvals" groups="mk_edu.group_manager"/>
+    <record id="indicator_style" model="ir.ui.view">
+        <field name="name">mk.edu.section.indicator_style</field>
+        <field name="model">mk.edu.section</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_metrics" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.indicator_list"/>
+    </record>
+    <record id="inquiry_style" model="ir.ui.view">
+        <field name="name">mk.edu.inquiry.inquiry_style</field>
+        <field name="model">mk.edu.inquiry</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_inquiry" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="mk_edu_school.inquiry_list"/>
+    </record>
+    <record id="mk_edu_school.indicators" model="ir.actions.act_window">
+        <field name="name">مؤشرات الأداء</field>
+        <field name="res_model">mk.edu.section</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="section_search"/>
+    </record>
+    <record id="graduates" model="ir.ui.view">
+        <field name="name">mk.edu.enrollment.graduates</field>
+        <field name="model">mk.edu.enrollment</field>
+        <field name="arch" type="xml">
+            <kanban class="mk_school mk_graduates" default_group_by="year_id" create="0" records_draggable="0" group_create="0" group_edit="0" group_delete="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="mk_body">
+                            <div class="mk_card_top">
+                                <i class="oi mk_symbol" data-icon="school" title="خريج"/>
+                                <div>
+                                    <small>
+                                        <field name="section_id"/>
+                                    </small>
+                                    <strong>
+                                        <field name="student_id"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="mk_line">
+                                <span>الشهادة</span>
+                                <field name="certificate"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>تاريخ التخرج</span>
+                                <field name="graduated_on"/>
+                            </div>
+                            <div class="mk_line">
+                                <span>المعدل</span>
+                                <field name="average"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+        <field name="priority">80</field>
+    </record>
+    <record id="mk_edu_school.alumni" model="ir.actions.act_window">
+        <field name="name">دفعات الخريجين</field>
+        <field name="res_model">mk.edu.enrollment</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="view_id" ref="graduates"/>
+        <field name="search_view_id" ref="enrollment_search"/>
+    </record>
+    <record id="all_rooms" model="ir.actions.act_window">
+        <field name="name">مرافق المدرسة</field>
+        <field name="res_model">mk.edu.room</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="room_search"/>
+        <field name="context">{'search_default_by_kind': 1}</field>
+    </record>
+    <menuitem id="facilities_menu" parent="mk_edu_school.academic" name="المرافق" sequence="9" action="all_rooms"/>
+    <record id="mk_edu_school.bedroom_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <record id="courses_board" model="ir.ui.view">
+        <field name="name">slide.channel.courses_board</field>
+        <field name="model">slide.channel</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_courses" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="website_slides.slide_channel_view_kanban"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="courses" model="ir.actions.act_window">
+        <field name="name">التعلم الإلكتروني</field>
+        <field name="res_model">slide.channel</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="courses_board"/>
+    </record>
+    <menuitem id="courses_menu" parent="mk_edu_school.academic" name="التعلم الإلكتروني" sequence="30" action="courses" groups="website_slides.group_website_slides_officer"/>
+    <record id="events_board" model="ir.ui.view">
+        <field name="name">event.event.events_board</field>
+        <field name="model">event.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_events" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="event.view_event_kanban"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="events" model="ir.actions.act_window">
+        <field name="name">الفعاليات</field>
+        <field name="res_model">event.event</field>
+        <field name="view_mode">kanban,calendar,list,form,pivot,graph,activity</field>
+        <field name="view_id" ref="events_board"/>
+    </record>
+    <menuitem id="events_menu" parent="development" name="الفعاليات" sequence="31" action="events" groups="event.group_event_user"/>
+    <record id="people_board" model="ir.ui.view">
+        <field name="name">hr.employee.people_board</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_people" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="people" model="ir.actions.act_window">
+        <field name="name">الموارد البشرية</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,list,form,activity,graph,pivot</field>
+        <field name="view_id" ref="people_board"/>
+        <field name="context">{'chat_icon':True}</field>
+        <field name="domain">[('company_id','in',allowed_company_ids)]</field>
+    </record>
+    <menuitem id="people_menu" parent="office" name="الموارد البشرية" sequence="32" action="people" groups="hr.group_hr_user"/>
+    <record id="fleet_board" model="ir.ui.view">
+        <field name="name">fleet.vehicle.fleet_board</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_fleet" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_kanban"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="fleet" model="ir.actions.act_window">
+        <field name="name">أسطول المركبات</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">kanban,list,form,pivot,activity</field>
+        <field name="view_id" ref="fleet_board"/>
+    </record>
+    <menuitem id="fleet_menu" parent="mk_edu_school.transport" name="أسطول المركبات" sequence="33" action="fleet" groups="fleet.fleet_group_user"/>
+    <record id="accounts_board" model="ir.ui.view">
+        <field name="name">account.journal.accounts_board</field>
+        <field name="model">account.journal</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_accounts" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="accounts" model="ir.actions.act_window">
+        <field name="name">المحاسبة</field>
+        <field name="res_model">account.journal</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_id" ref="accounts_board"/>
+        <field name="context">{'search_default_dashboard':1}</field>
+    </record>
+    <menuitem id="accounts_menu" parent="office" name="المحاسبة" sequence="34" action="accounts" groups="account.group_account_invoice"/>
+    <record id="surveys_board" model="ir.ui.view">
+        <field name="name">survey.survey.surveys_board</field>
+        <field name="model">survey.survey</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="mk_school mk_native mk_surveys" separator=" "/>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="survey.survey_survey_view_kanban"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="surveys" model="ir.actions.act_window">
+        <field name="name">بنك الاختبارات</field>
+        <field name="res_model">survey.survey</field>
+        <field name="view_mode">kanban,list,form,activity</field>
+        <field name="view_id" ref="surveys_board"/>
+    </record>
+    <menuitem id="surveys_menu" parent="assessment" name="بنك الاختبارات" sequence="35" action="surveys" groups="survey.group_survey_user"/>
+    <record id="school_calendar" model="ir.ui.view">
+        <field name="name">calendar.event.school_calendar</field>
+        <field name="model">calendar.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//calendar" position="attributes">
+                <attribute name="mode">week</attribute>
+                <attribute name="string">مواعيد المدرسة</attribute>
+            </xpath>
+        </field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_calendar"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+    </record>
+    <record id="meetings" model="ir.actions.act_window">
+        <field name="name">التقويم والاجتماعات</field>
+        <field name="res_model">calendar.event</field>
+        <field name="view_mode">calendar,list,form,activity</field>
+        <field name="view_id" ref="school_calendar"/>
+    </record>
+    <menuitem id="meetings_menu" parent="mk_edu_school.academic" name="التقويم" sequence="35" action="meetings" groups="mk_edu.group_teacher"/>
+    <record id="overview" model="ir.actions.client">
+        <field name="name">لوحة المدرسة</field>
+        <field name="tag">mk_edu_ui.overview</field>
+        <field name="path">school-overview</field>
+    </record>
+    <menuitem id="overview_menu" parent="mk_edu.school_menu" name="لوحة المدرسة" sequence="1" action="overview" groups="mk_edu.group_teacher"/>
+    <record id="week" model="ir.actions.client">
+        <field name="name">جدول الأسبوع</field>
+        <field name="tag">mk_edu_ui.week</field>
+        <field name="path">school-week</field>
+    </record>
+    <menuitem id="week_menu" parent="mk_edu_school.academic" name="جدول الأسبوع" sequence="10" action="week" groups="mk_edu.group_teacher"/>
+    <record id="people_details_list" model="ir.ui.view">
+        <field name="name">hr.employee.people_details_list</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_people" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+    </record>
+    <record id="people_details" model="ir.ui.view">
+        <field name="name">hr.employee.people_details</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_people" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="badge" title="الموارد البشرية"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>الموارد البشرية</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+    </record>
+    <record id="people_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="people_board"/>
+        <field name="act_window_id" ref="people"/>
+    </record>
+    <record id="people_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="people_details_list"/>
+        <field name="act_window_id" ref="people"/>
+    </record>
+    <record id="people_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="people_details"/>
+        <field name="act_window_id" ref="people"/>
+    </record>
+    <record id="events_details_list" model="ir.ui.view">
+        <field name="name">event.event.events_details_list</field>
+        <field name="model">event.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_events" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="event.view_event_tree"/>
+    </record>
+    <record id="events_details" model="ir.ui.view">
+        <field name="name">event.event.events_details</field>
+        <field name="model">event.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_events" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="confirmation_number" title="الفعاليات"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>الفعاليات</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="event.view_event_form"/>
+    </record>
+    <record id="events_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="events_board"/>
+        <field name="act_window_id" ref="events"/>
+    </record>
+    <record id="events_open_calendar" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="event.view_event_calendar"/>
+        <field name="act_window_id" ref="events"/>
+    </record>
+    <record id="events_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="events_details_list"/>
+        <field name="act_window_id" ref="events"/>
+    </record>
+    <record id="events_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">4</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="events_details"/>
+        <field name="act_window_id" ref="events"/>
+    </record>
+    <record id="fleet_details_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.fleet_details_list</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_fleet" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+    </record>
+    <record id="fleet_details" model="ir.ui.view">
+        <field name="name">fleet.vehicle.fleet_details</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_fleet" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="directions_car" title="أسطول المركبات"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>أسطول المركبات</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+    </record>
+    <record id="fleet_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="fleet_board"/>
+        <field name="act_window_id" ref="fleet"/>
+    </record>
+    <record id="fleet_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="fleet_details_list"/>
+        <field name="act_window_id" ref="fleet"/>
+    </record>
+    <record id="fleet_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="fleet_details"/>
+        <field name="act_window_id" ref="fleet"/>
+    </record>
+    <record id="courses_details_list" model="ir.ui.view">
+        <field name="name">slide.channel.courses_details_list</field>
+        <field name="model">slide.channel</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_courses" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="website_slides.slide_channel_view_tree"/>
+    </record>
+    <record id="courses_details" model="ir.ui.view">
+        <field name="name">slide.channel.courses_details</field>
+        <field name="model">slide.channel</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_courses" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="laptop" title="التعلم الإلكتروني"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>التعلم الإلكتروني</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+    </record>
+    <record id="courses_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="courses_board"/>
+        <field name="act_window_id" ref="courses"/>
+    </record>
+    <record id="courses_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="courses_details_list"/>
+        <field name="act_window_id" ref="courses"/>
+    </record>
+    <record id="courses_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="courses_details"/>
+        <field name="act_window_id" ref="courses"/>
+    </record>
+    <record id="accounts_details" model="ir.ui.view">
+        <field name="name">account.journal.accounts_details</field>
+        <field name="model">account.journal</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_accounts" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="calculate" title="المحاسبة"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>المحاسبة</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+    </record>
+    <record id="accounts_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="accounts_board"/>
+        <field name="act_window_id" ref="accounts"/>
+    </record>
+    <record id="accounts_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="accounts_details"/>
+        <field name="act_window_id" ref="accounts"/>
+    </record>
+    <record id="surveys_details_list" model="ir.ui.view">
+        <field name="name">survey.survey.surveys_details_list</field>
+        <field name="model">survey.survey</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_surveys" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="survey.survey_survey_view_tree"/>
+    </record>
+    <record id="surveys_details" model="ir.ui.view">
+        <field name="name">survey.survey.surveys_details</field>
+        <field name="model">survey.survey</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_surveys" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="check_circle" title="بنك الاختبارات"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>بنك الاختبارات</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+    </record>
+    <record id="surveys_open_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="surveys_board"/>
+        <field name="act_window_id" ref="surveys"/>
+    </record>
+    <record id="surveys_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="surveys_details_list"/>
+        <field name="act_window_id" ref="surveys"/>
+    </record>
+    <record id="surveys_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="surveys_details"/>
+        <field name="act_window_id" ref="surveys"/>
+    </record>
+    <record id="meetings_details_list" model="ir.ui.view">
+        <field name="name">calendar.event.meetings_details_list</field>
+        <field name="model">calendar.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="mk_school mk_meetings" separator=" "/>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_tree"/>
+    </record>
+    <record id="meetings_details" model="ir.ui.view">
+        <field name="name">calendar.event.meetings_details</field>
+        <field name="model">calendar.event</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="mk_school mk_meetings" separator=" "/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="mk_title">
+                    <i class="oi" data-icon="calendar_today" title="التقويم والاجتماعات"/>
+                    <div>
+                        <span>إدارة المدرسة</span>
+                        <h2>التقويم والاجتماعات</h2>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+    </record>
+    <record id="meetings_open_calendar" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="school_calendar"/>
+        <field name="act_window_id" ref="meetings"/>
+    </record>
+    <record id="meetings_open_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="meetings_details_list"/>
+        <field name="act_window_id" ref="meetings"/>
+    </record>
+    <record id="meetings_open_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="meetings_details"/>
+        <field name="act_window_id" ref="meetings"/>
+    </record>
+</odoo>

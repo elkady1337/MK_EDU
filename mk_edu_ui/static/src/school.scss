@@ -1,0 +1,212 @@
+.mk_overview, .mk_school {
+    --mk-ink: #163853;
+    --mk-accent: #00756c;
+    --mk-wash: #def5ef;
+    --mk-edge: #dce6ea;
+    --mk-paper: #fff;
+    --mk-bg: #f3f7fa;
+    --mk-muted: #51697a;
+    &.mk_admission, &.mk_grade, &.mk_accounts, section:nth-of-type(2) {
+        --mk-accent: #4255a1;
+        --mk-wash: #e9edff;
+    }
+    &.mk_care, &.mk_trip, &.mk_loan, section:nth-of-type(3) {
+        --mk-accent: #95500d;
+        --mk-wash: #fff1da;
+    }
+    &.mk_student, &.mk_people, &.mk_placement, section:nth-of-type(4) {
+        --mk-accent: #734b94;
+        --mk-wash: #f4eaff;
+    }
+}
+.mk_overview {
+    background: var(--mk-bg);
+    color: var(--mk-ink);
+    .mk_wrap { width: 94%; max-width: 1440px; margin: 24px auto 48px; }
+    header {
+        background: linear-gradient(115deg, #087c78, #123851 75%);
+        color: white;
+        border-radius: 20px;
+        padding: 22px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        i { --oi-font-size: 40px; margin-inline-start: auto; margin-inline-end: 20px; color: #a7e9dd; }
+        small { font-size: 15px; color: #ccf0eb; }
+        h1 { margin: 6px 0 0; color: inherit; font-size: 27px; font-weight: bold; }
+    }
+    h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 24px 0 14px;
+        border-inline-start: 4px solid var(--mk-accent);
+        padding-inline-start: 10px;
+        color: var(--mk-ink);
+    }
+    .mk_tiles {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(205px,1fr));
+    }
+    button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: start;
+        background: var(--mk-paper);
+        border: 1px solid var(--mk-edge);
+        border-radius: 14px;
+        min-height: 76px;
+        padding: 12px;
+        color: var(--mk-ink);
+        font-size: 15px;
+        font-weight: 600;
+        transition: border-color .15s, box-shadow .15s;
+        &:hover, &:focus-visible {
+            border-color: var(--mk-accent);
+            box-shadow: 0 4px 14px #18394b14;
+        }
+        i:first-child {
+            color: var(--mk-accent);
+            background: var(--mk-wash);
+            width: 40px;
+            line-height: 40px;
+            flex-shrink: 0;
+            text-align: center;
+            font-size: 19px;
+            border-radius: 12px;
+        }
+        > :last-child { margin-inline-start: auto; font-size: 20px; color: var(--mk-accent); }
+    }
+}
+.mk_school {
+    .o_kanban_record {
+        border-radius: 14px !important;
+        border: 1px solid var(--mk-edge) !important;
+        box-shadow: 0 2px 6px #142f4208;
+        &:hover { border-color: var(--mk-accent) !important; }
+    }
+    .mk_body {
+        width: 100%;
+        padding: 4px;
+        color: var(--mk-ink);
+        footer { margin-top: 8px; border-top: 1px solid var(--mk-edge); }
+    }
+    .mk_card_top, .mk_title {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        margin-bottom: 12px;
+        line-height: 1.6;
+        small, span { color: var(--mk-muted); }
+        strong { display: block; font-size: 17px; overflow-wrap: anywhere; }
+        > i {
+            width: 43px;
+            line-height: 43px;
+            font-size: 20px;
+            border-radius: 13px;
+            text-align: center;
+            flex-shrink: 0;
+            color: var(--mk-accent);
+            background: var(--mk-wash);
+        }
+        img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+    }
+    .mk_line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-block: 4px;
+        > span:first-child { color: var(--mk-muted); flex-shrink: 0; }
+        > :last-child { overflow-wrap: anywhere; text-align: end; font-weight: 600; }
+    }
+    .mk_title {
+        background: var(--mk-bg);
+        border-inline-start: 4px solid var(--mk-accent);
+        border-radius: 14px;
+        margin-bottom: 20px;
+        padding: 16px;
+        h2, h2 span { color: var(--mk-ink); margin: 0; }
+        .o_field_widget { margin-bottom: 0; }
+    }
+    .o_list_table thead th { background: var(--mk-wash); color: var(--mk-ink); }
+    .o_list_table tbody tr:hover { background-color: var(--mk-bg); }
+    .o_list_table td { padding-block: 10px; }
+    &.mk_native .o_kanban_record { border-top: 3px solid var(--mk-accent) !important; }
+}
+
+
+.mk_overview {
+    header button, .mk_controls button {
+        min-height: 42px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+    button i:first-child { --oi-font-size: 21px; }
+    .mk_controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-block: 20px;
+        select { max-width: 320px; }
+        input { max-width: 155px; }
+    }
+    .mk_focus {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        margin-top: 16px;
+        button {
+            border-inline-start: 4px solid var(--mk-accent);
+            min-height: 60px;
+            padding-inline: 20px;
+        }
+    }
+    .mk_week {
+        width: 100%;
+        min-width: 1050px;
+        table-layout: fixed;
+        background: white;
+        th, td { padding: 10px; text-align: center; border: 1px solid var(--mk-edge); }
+        th { background: #e6eef4; font-size: 16px; }
+        th:first-child { width: 80px; }
+        small { display: block; font-size: 13px; font-weight: 400; margin-top: 5px; }
+        .mk_today { background: var(--mk-accent); color: white; }
+        td { vertical-align: top; }
+        button {
+            display: block;
+            padding: 10px;
+            background: var(--mk-wash);
+            width: 100%;
+            border: none;
+            border-inline-start: 3px solid var(--mk-accent);
+            + button { margin-top: 10px; }
+            > :last-child { font-size: 13px; }
+        }
+    }
+}
+.mk_school {
+    .o_kanban_group .o_kanban_record { margin-bottom: 10px; }
+    .mk_title > i, .mk_symbol { --oi-font-size: 21px; }
+    .mk_body .mk_card_top strong span { color: var(--mk-ink); }
+}
+@media (max-width: 580px) {
+    .mk_overview header { padding: 16px; gap: 8px; }
+    .mk_overview header h1 { font-size: 20px; }
+    .mk_overview header i { display: none; }
+    .mk_overview .mk_focus { grid-template-columns: 1fr 1fr; }
+    .mk_overview .mk_focus button { padding: 9px; font-size: 13px; }
+}
+@media (min-width: 992px) {
+    .mk_admission .o_kanban_group:not(:has(.mk_body)) {
+        flex: 0 0 146px !important;
+        min-width: 146px !important;
+        width: 146px !important;
+        background: #ecf1f7;
+        border-radius: 12px;
+        margin-inline-end: 8px;
+    }
+    .mk_admission .o_kanban_group:has(.mk_body) { max-width: 340px; }
+}
